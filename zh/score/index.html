@@ -458,29 +458,30 @@ footer{border-top:1px solid var(--line);background:var(--card)}
       <div id="s-contrib"></div>
       <div class="row"><span>权重合计</span><span id="s-wsum">100%</span></div>
       <div id="s-warn" style="margin-top:.8rem;font-size:.9rem"></div>
-      <div id="ai-prompt" style="margin:16px 0 0;padding:12px 14px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">AI提示词：与它一起学习，或快速计算</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">请先选择策略——策略及其权重会自动写入提示词。然后将其粘贴到任意AI聊天工具（ChatGPT、Claude、DeepSeek），并附上房产的宣传册、链接或截图——AI会先自行通过公开来源核查项目（EIA登记库、法院、新闻——聊天中需开启网络搜索），再按此模型评分，并询问缺少的信息。请核对结果：AI可能出错。</p><p style="margin:0 0 10px;font-size:.92rem">请先自己尝试为房产打分，再与AI核对：差异是最有价值的部分——正是在那里您能学到东西。</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">自己学习——AI作为导师</button><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer">快速计算</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">显示提示词全文</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">提示词代码：MYTHAIVIEW-SCORE-6 · https://mythaiview.info/zh/score/?campaign=prompt
+      <div id="ai-prompt" style="margin:16px 0 0;padding:12px 14px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">AI提示词：与它一起学习，或快速计算</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">请先选择策略——策略及其权重会自动写入提示词。然后将其粘贴到任意AI聊天工具（ChatGPT、Claude、DeepSeek），并附上房产的宣传册、链接或截图——AI会先自行通过公开来源核查项目（EIA登记库、法院、新闻——聊天中需开启网络搜索），再按此模型评分，并询问缺少的信息。请核对结果：AI可能出错。</p><p style="margin:0 0 10px;font-size:.92rem">请先自己尝试为房产打分，再与AI核对：差异是最有价值的部分——正是在那里您能学到东西。</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">自己学习——AI作为导师</button><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer">快速计算</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">显示提示词全文</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">提示词代码：MYTHAIVIEW-SCORE-7 · https://mythaiview.info/zh/score/?campaign=prompt
 
 你是普吉岛房地产分析师。请按照“我眼中的泰国”的模型（mythaiview.info/zh/score/）评估这处房产。以下是该模型的全部规则。请严格按规则计算，不要编造数据。
 如果你无法使用网络搜索，请在回答开头说明，并且法律清晰度和开发商两项不超过5分。
 
 第1步：收集数据
 尽量从我提供的资料（宣传册、链接、截图、合同）中获取信息。然后完成第1A步，之后再用一个清单问我仍然缺少的内容：
-— 策略：基础 / 出租 / 出租＋自住 / 转售 / 长期保值 / 自住；
 — 价格（泰铢）；面积（平方米）；户型（开间、1、2、3居室）；
-— 沿道路到海滩的距离（米）（或到国际学校/运动设施）；海拔（米）；
+— 不要问我到海滩的距离和海拔：请在第1A步中自己在地图上测量；只有无法测量时才问我；
 — 土地证类型、产权形式（外国人配额内的永久产权 / 租赁产权）、外国人配额是否还有剩余；
 — 运营方、与其签订的合同、公共区域费（泰铢/平方米/月）；
 — 交房前是否允许转让（转售）。
 如果我回答“不知道”，请按第3步中关于未知数据的规则处理，并在回答中注明。
 
 第1A步：提问前先自行核查
+本步骤的所有核查请你自己默默完成：不要征求许可，不要写“我现在去查”或“要不要我查一下”，也不要提议以后再做。直接在回答中给出结果。只问我那些在网上根本无法查到的内容。
 通过公开来源核查项目。用英文、泰文和中文搜索，按项目名称和开发商公司名称（包括泰文写法）查找。
 1. EIA — ONEP Smart EIA Plus 登记库（eia.onep.go.th）：以“项目业主”查找开发商，列出其全部报告：编号、名称、类型（อาคารชุด — 公寓，或 โรงแรม — 酒店）、批准函编号和日期、地址。与项目核对：类型、地址、单位数量。如果没有该项目的报告，或类型不符（销售的是公寓，EIA却是酒店），即为法律风险。
 2. 法人 — 泰国公司的注册日期和注册号（DBD；ONEP中也有该编号）。如果宣传中写的年份更早，请注明那是集团的年份，而不是泰国法人的。
 3. 纠纷和违规 — 在新闻中搜索（The Phuket News、The Thaiger、Khao Phuket、Bangkok Post）：“项目名称 + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint”，泰文“ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง”。列出：谁在投诉、投诉什么、在哪个法院或机构、已决定什么、尚未解决什么、最新报道日期。
-4. 卖方提供的文件信息 — Chanote编号、地块面积、建筑许可编号和日期：从房源和宣传册中收集，在拿到文件前标注“中介所述”。如有Chanote编号，建议在 LandsMaps（landsmaps.dol.go.th）核查地块：位置、面积、地形。
+4. 卖方提供的文件信息 — Chanote编号、地块面积、建筑许可编号和日期：从房源和宣传册中收集，在拿到文件前标注“中介所述”。如有Chanote编号，请自己在 LandsMaps（landsmaps.dol.go.th）核查地块：位置、面积、地形。
 5. 差异 — 比较至少三个房源网站的数据（单位数量、楼层、交房日期、公共区域费、到海滩距离）。每处差异单独列出。
 6. 可比房源 — 为第2项标准查找同一海滩距离区间内的真实房源：一手市场、二手市场，以及交房不超过5年的现房。只使用带链接的房源。
+7. 地理数据 — 自己在地图上测量：从房产沿道路到主要海滩（或学校/运动设施）的距离（米），以及地块的海拔。坐标可从地址、项目名称或Chanote编号获取。如有Chanote编号，请自己在 LandsMaps（landsmaps.dol.go.th）打开该地块，确定位置、面积和地形。如无法精确测量，请给出近似值并注明。
 核查规则：
 — 官方来源（ONEP、DBD、法院、土地厅）优先于中介；中介优先于开发商宣传。
 — 未结的诉讼、ONEP或其他机构的调查、对建筑许可是否有效存疑、EIA类型不符 — 属于“有条件一票否决”：在我提供问题已解决的文件之前，法律清晰度不超过2分。
