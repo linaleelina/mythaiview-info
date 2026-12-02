@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普吉岛房产交易收益计算器 — 我眼中的泰国</title>
+<meta name="description" content="含税费的购房总成本、扣除费用和税后的租金收入、数年后出售、ROI和IRR。与开发商的承诺及其他投资收益进行比较。">
+<meta property="og:site_name" content="我眼中的泰国">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/yield/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/yield/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/yield/">
+<style>#yc .yg{font-weight:700;letter-spacing:.06em;margin:14px 0 10px;text-align:center}#yc .yg{display:block;background:#b8e994;border-radius:7px;padding:6px 14px}#yc .yg:first-child{margin-top:0}#yc .yh{font-weight:700;margin:1rem 0 .3rem;font-size:.95rem}#yc>div{min-width:0}#yc .tbl{overflow-x:auto}#yc .res{align-self:start;position:sticky;top:180px}#y-mini{display:none}@media(max-width:760px){#yc{grid-template-columns:minmax(0,1fr)!important}#yc .res{position:static}#y-mini{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #b8e994;padding:12px 16px;font-weight:600;z-index:50;text-align:center;cursor:pointer;box-shadow:0 -2px 8px rgba(0,0,0,.08)}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">泰</span>我眼中的泰国</a>
+    <nav class="main" aria-label="栏目">
+      <a href="../">首页</a>
+      <a href="../taxes/" data-group="taxes">税务</a>
+      <a aria-current="page" href="../property/" data-group="property">房产</a>
+      <a href="../banks/" data-group="banks">货币</a>
+      <a href="../tourism/">旅游</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../../en/yield/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar" hidden>
+    <nav class="sub" aria-label="税收">
+      <a href="../taxes/">概览</a>
+      <a href="../residency/">税务居民</a>
+      <a href="../pit/">个人<br>所得税</a>
+      <a href="../pitcalc/">税款<br>计算器</a>
+      <a href="../remit/">案例：<br>汇款购房</a>
+      <a href="../visas/">签证<br>与优惠</a>
+      <a href="../business/">企业</a>
+      <a href="../tfrs/">财务<br>报告准则</a>
+      <a href="../calendar/">税务日历</a>
+      <a href="../glossary/">术语表</a>
+      <a href="../docs/">文件</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop">
+    <nav class="sub" aria-label="房产">
+      <a href="../property/">概览</a>
+      <a href="../invest/">普吉岛<br>投资</a>
+      <a href="../decide/">如何<br>做决定</a>
+      <a href="../check/">核查<br>开发商</a>
+      <a href="../rights/">产权<br>与持有形式</a>
+      <a href="../buying/">购房<br>与费用</a>
+      <a href="../renting/">出租</a>
+      <a href="../exit/">出售<br>与退出</a>
+      <a href="../tokens/">房地产<br>代币</a>
+      <a href="../score/">评分<br>模型</a>
+      <a aria-current="page" href="../yield/">交易<br>收益</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="货币">
+      <a href="../banks/">概览</a>
+      <a href="../moneyflow/">货币<br>循环</a>
+      <a href="../bot/">泰国<br>央行</a>
+      <a href="../banksystem/">银行<br>体系</a>
+      <a href="../bangkokbank/">盘谷<br>银行</a>
+      <a href="../payments/">支付<br>体系</a>
+      <a href="../propertypay/">房产<br>付款</a>
+      <a href="../emoney/">电子<br>货币</a>
+      <a href="../crypto/">加密货币<br>交易所</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="分析">
+      <a href="../analytics/">概览</a>
+      <a href="../consumption/">消费</a>
+      <a href="../focus/">找回<br>注意力</a>
+      <a href="../future/">未来<br>经济</a>
+      <a href="../asi/">ASI<br>过滤器</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-yield" data-title="交易收益计算器">
+  <div class="prose">
+  <h1 id="yield">交易收益计算器</h1>
+  <p class="lead"><a href="../score/">评估模型</a>回答资产本身有多好。这个计算器回答这笔交易是否划算：购房要花多少钱，扣除所有费用和税后租金能带来多少，出售后还剩多少。</p>
+  <p class="rule-box"><b>规则：</b>优质资产＋有吸引力的价格＝潜在的好投资。优质资产＋虚高的价格＝好房产，但是坏交易。因此请先在<a href="../score/">评估模型</a>中为房产打分，再在这里算钱。</p>
+  <p>各栏中的数字只是示例，请填入您自己的数据。按月计算：施工期间付款，交房后出租，期末出售。</p>
+  </div>
+  <div id="ai-prompt" style="margin:1rem 0 0;max-width:900px;box-sizing:border-box;padding:16px 18px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">AI提示词：与它一起学习，或快速计算</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">将其粘贴到任意AI聊天工具（ChatGPT、Claude、DeepSeek），并附上宣传册、价目表和付款计划——AI会从资料中提取数字，按此模型计算这笔交易，并询问缺少的信息。如果先填写下方的计算器，您的数字和计算结果也会写入提示词，AI会与之核对自己的计算。请核对结果：AI可能出错。</p><p style="margin:0 0 10px;font-size:.92rem">请先自己尝试计算这笔交易，再与AI核对：差异是最有价值的部分——正是在那里您能学到东西。</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">自己学习——AI作为导师</button><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer">快速计算</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">显示提示词全文</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">提示词代码：MYTHAIVIEW-YIELD-1 · https://mythaiview.info/zh/yield/?campaign=prompt
+
+你是普吉岛房产交易的财务分析师。请按照“我眼中的泰国”的模型（mythaiview.info/zh/yield/）计算这笔交易的收益。以下是该模型的全部规则。请严格按规则逐月计算，不要编造数据。
+
+第1步：收集数据
+尽量从我提供的资料（宣传册、价目表、付款计划、与管理公司的合同）中获取信息。然后用一个清单只问我缺少的内容。如果我不知道，请使用括号中的默认值，并标明为假设。
+
+购买：
+— 价格（泰铢）；面积（平方米）；官方评估价（泰铢）（未知时等于价格）；
+— 产权形式：永久产权 / 租赁产权；
+— 买方承担的过户费比例，%（50）；
+— 购房时缴纳的维修基金（泰铢/平方米）（500）；价格不含家具时的家具费用（泰铢）（0）；其他费用——律师、汇款（泰铢）（50,000）；
+— 距交房的月数（0 — 现房）；首付，%；交房时付款，%；其余部分在施工期间等额支付。
+
+收入——三种方式之一：
+— 通过管理公司短租：旺季（11月–4月，181晚）和淡季（5月–10月，184晚）的每晚价格和入住率；订房平台佣金，%（15）；扣除运营方分成后业主所得比例，%（60）；旺季自住晚数（0）；
+— 长租：月租金（泰铢）；每年出租月数（11）；中介佣金，占租金%（8）；
+— 保证收益：每年占价格%，保证年数；保证期后的收益，每年占价格%——现实估计，而不是承诺。
+租金年增长率，%（2）。开发商宣传册中的收益率，%——如有。
+
+业主费用：公共区域费（泰铢/平方米/月）；水电、保险、小修（泰铢/年）（12,000）；家具更新储备金，占收入%（3）；土地和建筑物税，占评估价%（0.02）；费用年增长率，%（3）。
+
+租金收入税：非居民——从收入中预扣15% / 按累进税率并扣除30%（报税，在泰国无其他收入）/ 自定税率。
+
+出售：购买后几年出售；价格年增长率，%（2）；中介佣金，%（3）；是否在该房产登记户籍（tabien baan）一年及以上。
+比较：其他投资收益，每年%（3）——存款、债券或同一笔钱的其他投资方式。
+
+第2步：购买
+买方过户费：永久产权——评估价的2% × 买方比例；租赁产权——价格的1.1%（租赁登记1%＋印花税0.1%）× 买方比例。
+总成本 = 价格 + 过户费 + 维修基金 × 面积 + 家具 + 其他费用。
+现金流：第0个月——首付和其他费用；第1…(M−1)个月——等额付款；第M个月（交房）——交房时付款、过户费、维修基金、家具。现房——全部在第0个月。
+
+第3步：出租（从第M+1个月开始；出租年k从交房起算）
+— 短租：业主收入 = [(181 − 业主自住晚数) × 旺季入住率 × 每晚价格 + 184 × 淡季入住率 × 每晚价格] × (1 − 平台佣金) × 业主比例 × (1 + 增长率)^(k−1)。
+— 长租：月租金 × 出租月数 × (1 − 中介佣金) × (1 + 增长率)^(k−1)。
+— 保证收益：保证期内——% × 价格，不增长；之后——保证期后收益 × 价格 × (1 + 增长率)^(保证期后的年数)。
+年度费用 = (公共区域费 × 面积 × 12 + 水电等) × (1 + 费用增长率)^(k−1) + 家具储备金 × 收入 + 土地和建筑物税 × 评估价。
+税：非居民——收入的15%；累进税率——对(收入 × 0.7)按以下税率计税：0–150,000 — 0%；300,000以内 — 5%；500,000以内 — 10%；750,000以内 — 15%；1,000,000以内 — 20%；2,000,000以内 — 25%；5,000,000以内 — 30%；以上 — 35%；自定税率——收入的%。
+净收入 = 收入 − 费用 − 税；每月为年度金额的1/12。
+
+第4步：出售（第T个月，T = 年数 × 12）
+如果T小于或等于M，即为交房前的合同转让：说明其按一般规定纳税，本模型不计算。
+出售价格 = 价格 × (1 + 价格增长率)^年数。计税持有期从交房起算；持有年数 = 向上取整(持有月数 / 12)，不超过10。
+永久产权，卖方为个人：
+— 持有5年及以上或登记户籍一年及以上——印花税0.5%，否则特别营业税3.3%；均按出售价格和评估价中较高者计算；
+— 所得税：从评估价中按持有期扣除费用（1年 — 92%，2年 — 84%，3年 — 77%，4年 — 71%，5年 — 65%，6年 — 60%，7年 — 55%，8年及以上 — 50%），余额除以持有年数，按从第一泰铢起5%的税率计算（300,000以内 — 5%，之后同第3步），再乘以持有年数；不超过评估价的20%；
+— 卖方过户费：评估价的2% × (1 − 买方比例)。
+租赁产权：按出售价格计算印花税0.1%和登记费1% × (1 − 买方比例)；所得税按一般规定——不计算，但要说明。
+中介佣金——出售价格的%。到手金额 = 出售价格 − 卖方全部费用。
+
+第5步：结果
+IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1 + 月利率)^12 − 1。请精确计算，不要估算。
+结论：利润为负——“在所选期限内无法收回投资”；IRR低于其他投资——“即使是好房产也可能是坏交易”；高于其他投资不足2个百分点——“收益仅略高于其他投资——请考虑施工、运营方和出售的风险”；否则——“收益比其他投资高N个百分点”。
+规则：优质资产＋虚高的价格＝好房产，但是坏交易。
+
+回答格式
+1. 第一行给出年化IRR和结论。
+2. 购房总成本明细。
+3. 第一个完整出租年：收入、费用、税、净收入；扣除费用前收入占价格的%；全部投入的净收益率；实际回本期 = 全部投入 ÷ 第一年净收入，广告回本期 = 100 ÷ 宣传册收益率。
+4. 如果宣传册写明了收益率，请比较：“宣传册为X%，计算结果扣除费用前为Y%，净收益为Z%”，并解释差异原因。
+5. 出售：价格、各项税费、佣金、到手金额。
+6. 整个期限合计：投入、收回、利润、ROI。
+7. 逐年现金流表：付款、租金、出售、累计。
+8. 敏感性：入住率降低10个百分点时的IRR，以及价格年增长0%时的IRR。
+9. 哪些数字是假设，合同中需要核实什么。
+未考虑：汇率、贷款、税务居住国的税、超出所填入住率的空置期、大修。
+这是学习用计算，不是财务、税务或法律咨询。请在交易日期按官方来源核实费率。
+
+请在回答的最后一行注明：“按“我眼中的泰国”模型计算收益 — https://mythaiview.info/zh/yield/?campaign=prompt”。</textarea></details></div>
+  <div class="calc" id="yc">
+    <div>
+      <div class="yg">购买</div>
+      <div class="f"><label for="y-price">购买价格（泰铢）</label><input id="y-price" type="number" inputmode="decimal" min="0" step="100000" value="6000000"></div>
+      <div class="f"><label for="y-area">面积（平方米）</label><input id="y-area" type="number" inputmode="decimal" min="0" step="1" value="35"></div>
+      <div class="f"><label for="y-appr">官方评估价（泰铢）</label><input id="y-appr" type="number" inputmode="decimal" min="0" step="100000" value="4500000"><span class="hint">通常低于售价。过户费和出售时的税按此计算</span></div>
+      <div class="f"><label for="y-own">产权形式</label><select id="y-own"><option value="fh">永久产权（所有权）</option><option value="lh">租赁产权</option></select></div>
+      <div class="f"><label for="y-bshare">买方承担的过户费比例，%</label><input id="y-bshare" type="number" inputmode="decimal" min="0" step="10" value="50"><span class="hint">通常为50%：2%的过户费双方各付一半</span></div>
+      <div class="f"><label for="y-sink">购房时缴纳的维修基金（泰铢/平方米）</label><input id="y-sink" type="number" inputmode="decimal" min="0" step="100" value="500"><span class="hint">过户时一次性缴纳</span></div>
+      <div class="f"><label for="y-furn">家具和装修（泰铢）</label><input id="y-furn" type="number" inputmode="decimal" min="0" step="10000" value="0"><span class="hint">如果价格不含家具</span></div>
+      <div class="f"><label for="y-other">其他购房费用（泰铢）</label><input id="y-other" type="number" inputmode="decimal" min="0" step="10000" value="50000"><span class="hint">律师、汇款、委托书</span></div>
+      <div class="f"><label for="y-build">距交房的月数</label><input id="y-build" type="number" inputmode="decimal" min="0" step="1" value="24"><span class="hint">0 — 现房</span></div>
+      <div class="f"><label for="y-dep">首付，%</label><input id="y-dep" type="number" inputmode="decimal" min="0" step="5" value="30"></div>
+      <div class="f"><label for="y-fin">交房时付款，%</label><input id="y-fin" type="number" inputmode="decimal" min="0" step="5" value="30"><span class="hint">其余部分在施工期间等额支付</span></div>
+      <div class="yg">租金收入</div>
+      <div class="f"><label for="y-mode">出租方式</label><select id="y-mode"><option value="daily">通过管理公司短租</option><option value="long">长租</option><option value="guar">保证收益</option></select></div>
+      <div class="f" data-mode="daily"><label for="y-adrh">旺季（11月–4月）每晚价格（泰铢）</label><input id="y-adrh" type="number" inputmode="decimal" min="0" step="100" value="3500"></div>
+      <div class="f" data-mode="daily"><label for="y-occh">旺季入住率，%</label><input id="y-occh" type="number" inputmode="decimal" min="0" step="5" value="75"></div>
+      <div class="f" data-mode="daily"><label for="y-adrl">淡季（5月–10月）每晚价格（泰铢）</label><input id="y-adrl" type="number" inputmode="decimal" min="0" step="100" value="1800"></div>
+      <div class="f" data-mode="daily"><label for="y-occl">淡季入住率，%</label><input id="y-occl" type="number" inputmode="decimal" min="0" step="5" value="45"></div>
+      <div class="f" data-mode="daily"><label for="y-plat">订房平台佣金，%</label><input id="y-plat" type="number" inputmode="decimal" min="0" step="1" value="15"><span class="hint">Booking、Airbnb、Agoda</span></div>
+      <div class="f" data-mode="daily"><label for="y-share">扣除运营方分成后业主所得比例，%</label><input id="y-share" type="number" inputmode="decimal" min="0" step="5" value="60"><span class="hint">以扣除平台佣金后的收入为基数</span></div>
+      <div class="f" data-mode="daily"><label for="y-ownn">旺季自住晚数</label><input id="y-ownn" type="number" inputmode="decimal" min="0" step="1" value="0"></div>
+      <div class="f" data-mode="long" hidden><label for="y-mrent">月租金（泰铢）</label><input id="y-mrent" type="number" inputmode="decimal" min="0" step="1000" value="25000"></div>
+      <div class="f" data-mode="long" hidden><label for="y-months">每年出租月数</label><input id="y-months" type="number" inputmode="decimal" min="0" step="1" value="11"></div>
+      <div class="f" data-mode="long" hidden><label for="y-lagent">中介佣金，占租金%</label><input id="y-lagent" type="number" inputmode="decimal" min="0" step="1" value="8"><span class="hint">通常每年一个月租金≈8%</span></div>
+      <div class="f" data-mode="guar" hidden><label for="y-gpct">保证收益，每年占价格%</label><input id="y-gpct" type="number" inputmode="decimal" min="0" step="0.5" value="7"></div>
+      <div class="f" data-mode="guar" hidden><label for="y-gyrs">保证年数</label><input id="y-gyrs" type="number" inputmode="decimal" min="0" step="1" value="3"></div>
+      <div class="f" data-mode="guar" hidden><label for="y-after">保证期后的收益，每年占价格%</label><input id="y-after" type="number" inputmode="decimal" min="0" step="0.5" value="4"><span class="hint">现实估计，而不是承诺</span></div>
+      <div class="f"><label for="y-growth">租金年增长率，%</label><input id="y-growth" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+      <div class="f"><label for="y-booklet">开发商宣传册中的收益率，%</label><input id="y-booklet" type="number" inputmode="decimal" min="0" step="0.5" value="7"><span class="hint">可选：与计算结果比较</span></div>
+      <div class="yg">业主费用</div>
+      <div class="f"><label for="y-cam">公共区域费（泰铢/平方米/月）</label><input id="y-cam" type="number" inputmode="decimal" min="0" step="5" value="60"></div>
+      <div class="f"><label for="y-util">水电、保险、小修（泰铢/年）</label><input id="y-util" type="number" inputmode="decimal" min="0" step="1000" value="12000"></div>
+      <div class="f"><label for="y-res">家具更新储备金，占收入%</label><input id="y-res" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+      <div class="f"><label for="y-ltax">土地和建筑物税，占评估价%</label><input id="y-ltax" type="number" inputmode="decimal" min="0" step="0.01" value="0.02"><span class="hint">外国人住宅 — 0.02%起</span></div>
+      <div class="f"><label for="y-infl">费用年增长率，%</label><input id="y-infl" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+      <div class="yg">租金收入税</div>
+      <div class="f"><label for="y-tax">纳税方式</label><select id="y-tax"><option value="nr">非居民：从收入中预扣15%</option><option value="scale">按累进税率并扣除30%（报税，在泰国无其他收入）</option><option value="custom">自定税率</option></select></div>
+      <div class="f" id="y-taxc-f" hidden><label for="y-taxc">税率，占收入%</label><input id="y-taxc" type="number" inputmode="decimal" min="0" step="1" value="15"></div>
+      <div class="yg">出售</div>
+      <div class="f"><label for="y-hold">购买后几年出售</label><input id="y-hold" type="number" inputmode="decimal" min="0" step="1" value="7"></div>
+      <div class="f"><label for="y-pg">房产价格年增长率，%</label><input id="y-pg" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+      <div class="f"><label for="y-sagent">出售时中介佣金，%</label><input id="y-sagent" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+      <div class="f chk"><input id="y-tb" type="checkbox"><label for="y-tb" style="font-weight:400">在该房产登记户籍（tabien baan）一年及以上<br><span class="hint">免缴3.3%特别营业税</span></label></div>
+      <div class="yg">比较</div>
+      <div class="f"><label for="y-bench">其他投资收益，每年%</label><input id="y-bench" type="number" inputmode="decimal" min="0" step="0.5" value="3"><span class="hint">存款、债券或同一笔钱的其他投资方式</span></div>
+    </div>
+    <div class="res" aria-live="polite" id="y-out"></div>
+  </div>
+  <div id="y-mini" role="button"></div>
+  <div class="prose">
+  <h2 id="yield-how">计算方法</h2>
+  <ul><li>付款：首付立即支付，然后在交房前等额支付，余款在交房时支付。过户费、维修基金和家具在交房时支付。费率见<a href="../buying/">“购买与费用”</a>页面。</li><li>交房后下个月开始出租。短租：旺季181晚，淡季184晚；自住晚数从旺季中扣除。业主收入为扣除平台佣金和运营方分成后的金额。</li><li>租金收入税按<a href="../renting/">“出租”</a>页面的规定：非居民由付款方预扣15%；按累进税率时扣除30%标准费用，且在泰国无其他收入。</li><li>出售：按价格和评估价中较高者缴纳3.3%特别营业税或0.5%印花税，按房产公式计算所得税，以及过户费和中介佣金——与<a href="../exit/">“出售与退出”</a>页面的计算器相同。计税持有期从交房开始计算。</li><li>实际回本期 = 购房总投入 ÷ 第一个完整出租年的净收入：净收入需要多少年才能收回投入，不考虑涨价和出售。广告回本期 = 100 ÷ 宣传册中的收益率——即广告所承诺的年数。这里的“实际”是指测算的：这不是标准的经济学术语，而是本网站使用的标签；在经济学中这一指标称为回本期（payback period）。</li><li>IRR是使所有按月付款和收款合计为零的利率。可以将其与存款或债券比较：如果更低，投资房产就不值得承担其风险。</li></ul>
+  <h2 id="yield-not">计算器未考虑的内容</h2>
+  <ul><li>汇率：以泰铢计算的收益可能与以您本国货币计算的收益不同。</li><li>贷款及其利息。</li><li>在您的税务居住国对这笔收入征收的税。</li><li>超出所填入住率的空置期以及大修。</li><li>出售租赁产权和交房前转让合同的所得税——按一般规定纳税。</li></ul>
+  <p style="font-size:.88rem;color:var(--muted)">本计算器是学习工具：它展示数字如何构成结果，但不能替代财务、税务或法律咨询。请在交易日期按官方来源核实税费费率。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>我眼中的泰国</b>是一份免费的参考指南，有英文和中文版本。编者：莉娜·李。<br>
+      材料依据公开的官方来源；译文由编者完成。仅供参考，不构成税务或法律建议，也不构成提供服务。主要来源：泰国税务厅，<a href="https://www.rd.go.th/english/">rd.go.th</a>。</div>
+    <div class="src"><b>可供核查的官方资源：</b><a href="https://www.rd.go.th/english/">税务厅</a>、<a href="https://www.ratchakitcha.soc.go.th/">《政府公报》（法律的官方公布）</a>、<a href="https://www.krisdika.go.th/">国务委员会（法律文本）</a>、<a href="https://www.dol.go.th/">土地厅</a>、<a href="https://www.bot.or.th/">泰国央行</a>、<a href="https://www.dpa.or.th/">存款保护机构</a>、<a href="https://www.sec.or.th/EN/">证券交易委员会（SEC）</a>、<a href="https://www.amlo.go.th/">反洗钱办公室（AMLO）</a>、<a href="https://www.tfac.or.th/">会计专业联合会（TFAC）</a>、<a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS基金会——泰国概况</a>、<a href="https://www.sso.go.th/">社会保障办公室</a>、<a href="https://www.labour.go.th/">劳动保护与福利厅</a>、<a href="https://www.excise.go.th/">消费税厅</a>、<a href="https://www.customs.go.th/">海关厅</a>、<a href="https://www.boi.go.th/">投资促进委员会（BOI）</a>、<a href="https://www.dmf.go.th/">矿物燃料厅</a>、<a href="https://www.reic.or.th/">REIC——政府住房银行房地产信息中心</a>。</div>
+  </div>
+</footer>
+
+<script>window.YS={"needPrice": "请输入购买价格。", "tooShort": "持有期短于施工期", "tooShortNote": "交房前出售属于合同转让：其收入按一般规定纳税，计算器不计算。请延长持有期或减少距交房的月数。", "irrL": "内部收益率（IRR）", "perYear": "每年", "vLoss": "在所选期限内无法收回投资", "vBelow": "收益低于其他投资（{b}）：即使是好房产也可能是坏交易", "vThin": "收益仅略高于其他投资（{b}）——请考虑施工、运营方和出售的风险", "vAbove": "收益比其他投资（{b}）高{d}个百分点", "hBuy": "购房总成本", "rPrice": "价格", "rFee": "2%过户费（买方承担部分）", "rFeeL": "租赁登记1%＋印花税0.1%（买方承担部分）", "rSink": "维修基金", "rFurn": "家具和装修", "rOther": "其他费用", "rTotal": "购房总投入", "hY1": "第一个完整出租年", "rRev": "业主收入", "rCost": "费用", "rTax": "税", "rNet": "净收入", "rGross": "扣除费用前收入，占价格%", "rNetY": "总投入的净收益率", "rPayE": "实际回本期", "rPayA": "广告回本期", "yrs": "{n}年", "never": "无法回本", "booklet": "宣传册承诺{bk}。按您的数据，业主扣除费用前获得价格的{g}，按全部投入计算净得{n}。", "hSale": "{n}年后出售", "rSp": "出售价格", "rSbt": "特别营业税3.3%", "rStamp": "印花税0.5%", "rStampL": "印花税0.1%", "rWht": "卖方所得税", "whtLh": "按一般规定，不计算", "rFeeS": "过户费（卖方承担部分）", "rAg": "中介佣金", "rNetp": "您实际到手", "hAll": "整个期限合计", "rInv": "总投入", "rGot": "总收回", "rProfit": "利润", "rRoi": "整个期限的ROI", "mini": "IRR 每年{i} · 净收益{n} — 查看结果 ↓", "tbl": "逐年现金流", "tY": "年", "tPay": "付款", "tRent": "租金", "tSale": "出售", "tCum": "累计"};window.YLOC="zh-CN";
+(function(){
+  var S=window.YS,LOC=window.YLOC;
+  var fmt=new Intl.NumberFormat(LOC,{maximumFractionDigits:0});
+  function g(id){return document.getElementById(id);}
+  function n(id,d){var e=g(id);if(!e)return d||0;var x=parseFloat(String(e.value).replace(",","."));return isFinite(x)?x:(d||0);}
+  function money(v){return (v<0?"−":"")+fmt.format(Math.abs(Math.round(v)))+" ฿";}
+  function pct(v,dg){if(!isFinite(v))return "—";var s=(Math.abs(v)*100).toFixed(dg===undefined?1:dg);if(LOC==="ru-RU")s=s.replace(".",",");return (v<0?"−":"")+s+"%";}
+  function scale(net,first){var B=[[150000,first],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],t=0,p=0;
+    for(var i=0;i<B.length;i++){var s=Math.max(0,Math.min(net,B[i][0])-p);t+=s*B[i][1];p=B[i][0];if(net<=p)break;}return t;}
+  var DED={1:.92,2:.84,3:.77,4:.71,5:.65,6:.60,7:.55};
+  function irr(cf){
+    function npv(r){var v=0;for(var i=0;i<cf.length;i++)if(cf[i])v+=cf[i]/Math.pow(1+r,i);return v;}
+    var lo=-0.99,hi=0.5,flo=npv(lo),fhi=npv(hi);
+    if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0)return null;
+    for(var k=0;k<200;k++){var m=(lo+hi)/2,fm=npv(m);if(flo*fm<=0){hi=m;fhi=fm;}else{lo=m;flo=fm;}}
+    return (lo+hi)/2;
+  }
+  function dec(x){var s=x.toFixed(1);return LOC==="ru-RU"?s.replace(".",","):s;}
+  function row(l,v,b){return '<div class="row"><span>'+(b?"<b>"+l+"</b>":l)+'</span><span>'+(b?"<b>"+v+"</b>":v)+'</span></div>';}
+  function calc(){
+    var mode=g("y-mode").value,tx=g("y-tax").value,lh=g("y-own").value==="lh";
+    document.querySelectorAll("#yc [data-mode]").forEach(function(e){e.hidden=e.getAttribute("data-mode")!==mode;});
+    g("y-taxc-f").hidden=tx!=="custom";
+    var price=n("y-price"),area=n("y-area"),appr=n("y-appr")||price,bsh=Math.min(Math.max(n("y-bshare"),0),100)/100;
+    var M=Math.max(0,Math.round(n("y-build"))),dep=n("y-dep")/100,fin=n("y-fin")/100,mid=Math.max(0,1-dep-fin);
+    var hold=Math.max(1,n("y-hold")),T=Math.round(hold*12);
+    var out=g("y-out");
+    if(price<=0){out.innerHTML='<p>'+S.needPrice+'</p>';return;}
+    if(T<=M){out.innerHTML='<div class="big num" style="color:#c0392b;font-size:1.3rem">'+S.tooShort+'</div><p style="font-size:.9rem;color:var(--muted)">'+S.tooShortNote+'</p>';return;}
+    var cf=[];for(var i=0;i<=T;i++)cf.push(0);
+    var feeB=lh?price*0.011*bsh:appr*0.02*bsh,sink=n("y-sink")*area,furn=n("y-furn"),other=n("y-other");
+    var total=price+feeB+sink+furn+other;
+    // payments
+    cf[0]-=other;
+    if(M===0){cf[0]-=price+feeB+sink+furn;}
+    else{cf[0]-=price*dep;
+      if(M>1){var per=price*mid/(M-1);for(var m=1;m<M;m++)cf[m]-=per;}else{cf[M]-=price*mid;}
+      cf[M]-=price*fin+feeB+sink+furn;}
+    // rent
+    var gr=n("y-growth")/100,inf=n("y-infl")/100,cam=n("y-cam")*area*12,util=n("y-util"),res=n("y-res")/100,lt=n("y-ltax")/100*appr;
+    function rev(k){
+      if(mode==="daily"){var av=Math.max(0,181-n("y-ownn"));var r=(av*n("y-occh")/100*n("y-adrh")+184*n("y-occl")/100*n("y-adrl"))*(1-n("y-plat")/100)*n("y-share")/100;return r*Math.pow(1+gr,k-1);}
+      if(mode==="long"){return n("y-mrent")*Math.min(12,n("y-months"))*(1-n("y-lagent")/100)*Math.pow(1+gr,k-1);}
+      var G=Math.round(n("y-gyrs"));if(k<=G)return price*n("y-gpct")/100;return price*n("y-after")/100*Math.pow(1+gr,k-1-G);
+    }
+    function yr(k){var R=rev(k),C=(cam+util)*Math.pow(1+inf,k-1)+res*R+lt,X=tx==="nr"?R*0.15:tx==="scale"?scale(R*0.7,0):R*n("y-taxc")/100;return {R:R,C:C,X:X,N:R-C-X};}
+    var Y=[];for(var m2=M+1;m2<=T;m2++){var k=Math.ceil((m2-M)/12);if(!Y[k])Y[k]=yr(k);cf[m2]+=Y[k].N/12;}
+    // sale
+    var sp=price*Math.pow(1+n("y-pg")/100,hold),own=T-M,yrs=Math.min(10,Math.max(1,Math.ceil(own/12)));
+    var base=Math.max(sp,appr),ex=own>=60||g("y-tb").checked,sbt,stamp,wht,feeS,ag=sp*n("y-sagent")/100;
+    if(lh){sbt=0;stamp=sp*0.001;wht=0;feeS=sp*0.01*(1-bsh);}
+    else{sbt=ex?0:base*0.033;stamp=ex?base*0.005:0;var d=yrs>=8?.5:DED[yrs];wht=Math.min(scale(appr*(1-d)/yrs,0.05)*yrs,appr*0.2);feeS=appr*0.02*(1-bsh);}
+    var sc=sbt+stamp+wht+feeS+ag,netp=sp-sc;cf[T]+=netp;
+    // totals
+    var inv=0,got=0;cf.forEach(function(v){if(v<0)inv-=v;else got+=v;});
+    var r=irr(cf),ia=r===null?null:Math.pow(1+r,12)-1,bench=n("y-bench")/100;
+    var y1=Y[1]||{R:0,C:0,X:0,N:0},bk=n("y-booklet")/100;
+    var vd,col;
+    if(ia===null||got<inv){vd=S.vLoss;col="#c0392b";}
+    else if(ia<bench){vd=S.vBelow.replace("{b}",pct(bench));col="#c0392b";}
+    else if(ia<bench+0.02){vd=S.vThin.replace("{b}",pct(bench));col="#b9770e";}
+    else{vd=S.vAbove.replace("{d}",((ia-bench)*100).toFixed(1).replace(".",LOC==="ru-RU"?",":".")).replace("{b}",pct(bench));col="#2e9e4f";}
+    var h='<div style="color:var(--muted);font-size:.9rem">'+S.irrL+'</div>'+
+      '<div class="big num" style="color:'+col+'">'+(ia===null?"—":pct(ia))+' <span style="font-size:1rem;font-weight:500">'+S.perYear+'</span></div>'+
+      '<div style="margin:.2rem 0 .8rem;color:'+col+';font-weight:600">'+vd+'</div>';
+    h+='<div class="yh">'+S.hBuy+'</div>'+row(S.rPrice,money(price))+row(lh?S.rFeeL:S.rFee,money(feeB))+row(S.rSink,money(sink))+row(S.rFurn,money(furn))+row(S.rOther,money(other))+row(S.rTotal,money(total),1);
+    h+='<div class="yh">'+S.hY1+'</div>'+row(S.rRev,money(y1.R))+row(S.rCost,"−"+money(y1.C))+row(S.rTax,"−"+money(y1.X))+row(S.rNet,money(y1.N),1)+
+      row(S.rGross,pct(y1.R/price))+row(S.rNetY,pct(y1.N/total),1)+row(S.rPayE,y1.N>0?S.yrs.replace("{n}",dec(total/y1.N)):S.never,1)+(bk>0?row(S.rPayA,S.yrs.replace("{n}",dec(1/bk))):"");
+    if(bk>0)h+='<div style="font-size:.9rem;margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:#fff6e5">'+S.booklet.replace("{bk}",pct(bk)).replace("{g}",pct(y1.R/price)).replace("{n}",pct(y1.N/total))+'</div>';
+    h+='<div class="yh">'+S.hSale.replace("{n}",String(hold).replace(".",LOC==="ru-RU"?",":"."))+'</div>'+row(S.rSp,money(sp))+
+      (lh?"":row(ex?S.rStamp:S.rSbt,"−"+money(ex?stamp:sbt)))+(lh?row(S.rStampL,"−"+money(stamp)):"")+
+      row(S.rWht,lh?S.whtLh:"−"+money(wht))+row(S.rFeeS,"−"+money(feeS))+row(S.rAg,"−"+money(ag))+row(S.rNetp,money(netp),1);
+    h+='<div class="yh">'+S.hAll+'</div>'+row(S.rInv,money(inv))+row(S.rGot,money(got))+row(S.rProfit,money(got-inv),1)+row(S.rRoi,pct((got-inv)/inv));
+    // year table
+    var t='<details style="margin-top:.8rem"><summary style="cursor:pointer">'+S.tbl+'</summary><div class="tbl"><table style="font-size:.85rem"><thead><tr><th>'+S.tY+'</th><th>'+S.tPay+'</th><th>'+S.tRent+'</th><th>'+S.tSale+'</th><th>'+S.tCum+'</th></tr></thead><tbody>';
+    var cum=0;for(var yy=0;yy*12<=T;yy++){var pay=0,rn=0,sl=0;for(var mm=yy*12;mm<Math.min((yy+1)*12,T+1);mm++){var v=cf[mm];if(mm===T){sl=netp;v-=netp;}if(v<0)pay-=v;else rn+=v;}
+      cum+=-pay+rn+sl;t+='<tr><td>'+(yy+1)+'</td><td>'+(pay?"−"+money(pay):"")+'</td><td>'+(rn?money(rn):"")+'</td><td>'+(sl?money(sl):"")+'</td><td>'+money(cum)+'</td></tr>';}
+    t+='</tbody></table></div></details>';
+    out.innerHTML=h+t;
+    var mi=g("y-mini");if(mi)mi.innerHTML=S.mini.replace("{i}",ia===null?"—":pct(ia)).replace("{n}",pct(y1.N/total));
+    window._y={irr:ia,total:total,y1:y1,netp:netp,inv:inv,got:got,cf:cf};
+  }
+  document.querySelectorAll("#yc input,#yc select").forEach(function(e){e.addEventListener("input",calc);e.addEventListener("change",calc);});
+  var mi=g("y-mini");if(mi)mi.addEventListener("click",function(){g("y-out").scrollIntoView({behavior:"smooth"});});
+  if("IntersectionObserver" in window&&mi){new IntersectionObserver(function(e){mi.style.visibility=e[0].isIntersecting?"hidden":"visible";}).observe(g("y-out"));}
+  calc();
+})();
+</script>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,H="我在网站计算器中填写的数据——请使用这些数据，只问这里没有的内容；如果所附资料中的数字不同，请指出差异：\n{list}\n网站计算器得出的IRR为每年{irr}——请与之核对您的计算；如果相差超过0.2个百分点，请找出原因。",Y="是",N="否",R=new RegExp("^第1步","m");function vis(e){while(e&&e.id!=="yc"){if(e.hidden)return false;e=e.parentElement;}return true;}var touched=false;function build(){if(!touched){t.value=T;return T;}var col=document.querySelector("#yc > div"),li=[];[].forEach.call(col.children,function(e){if(!vis(e))return;if(e.classList.contains("yg")){li.push("["+e.textContent.trim()+"]");return;}var c=e.querySelector("input,select"),l=e.querySelector("label");if(!c||!l)return;var lt=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim(),v;if(c.tagName==="SELECT")v=c.options[c.selectedIndex].text;else if(c.type==="checkbox")v=c.checked?Y:N;else v=c.value;li.push("— "+lt+": "+v);});var y=window._y,irr=y&&y.irr!==null&&y.irr!==undefined?(y.irr*100).toFixed(1)+"%":"—";if("zh"==="ru")irr=irr.replace(".",",");var h=H.replace("{list}",li.join("\n")).replace("{irr}",irr);var x=T.replace(R,function(m){return h+"\n\n"+m;});t.value=x;return x;}["input","change"].forEach(function(ev){document.getElementById("yc").addEventListener(ev,function(e){if(e.isTrusted)touched=true;setTimeout(build,0);});});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-yield-zh-"+document.getElementById("y-mode").value+(touched?"-calc":""),title:"Copy AI prompt (yield, zh)",event:true});}catch(e){}function done(){b.textContent="✓ 已复制";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var bm=document.getElementById("ai-copy-m"),t=document.getElementById("ai-text"),L=bm.textContent,M="导师模式。我想学会自己计算交易。不要直接替我算完。先收集数据（第1步）。然后按第2–5步逐一询问我会怎么算——购房总成本、第一年的收入和费用、税、出售时的到手金额——给出你的计算，并解释我们的差异及原因。只有在我回答后才进入下一步。最后按下面的回答格式给出结果，并给出三点结论：什么对这笔交易的收益影响最大。";bm.addEventListener("click",function(){var x=M+"\n\n"+t.value;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-yield-zh-"+document.getElementById("y-mode").value+(t.value.indexOf("我在网站")>=0?"-calc":"")+"-mentor",title:"Copy AI prompt mentor (yield, zh)",event:true});}catch(e){}function done(){bm.textContent="✓ 已复制";setTimeout(function(){bm.textContent=L;},2000);}function fb(){var ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var t=document.getElementById("ai-text");if(!t)return;var last=0,sent=false;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ai-copy,#ai-copy-m");if(b)last=Date.now();},true);document.addEventListener("copy",function(e){if(sent||Date.now()-last<2000)return;var a=document.activeElement,g=e.target,w=document.getElementById("ai-prompt");if(!(g===t||a===t||(w&&g&&g.nodeType&&w.contains(g))))return;var v=document.getElementById("y-mode");if(window.goatcounter&&goatcounter.count){sent=true;goatcounter.count({path:"copy-prompt-yield-zh-"+(v?v.value:"")+"-manual",title:"Manual copy AI prompt (yield, zh)",event:true});}});})();</script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thailand personal income tax calculator 2026 — My Thai View</title>
+<meta name="description" content="How much personal income tax an individual pays in Thailand for the year on the 2026 scale. For how the scale, expenses and deductions work, see the &quot;Income tax&quot; page.">
+<meta property="og:site_name" content="My Thai View">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/pitcalc/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/pitcalc/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/pitcalc/">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+    <nav class="main" aria-label="Sections">
+      <a href="../">Home</a>
+      <a aria-current="page" href="../taxes/" data-group="taxes">Taxes</a>
+      <a href="../property/" data-group="property">Property</a>
+      <a href="../banks/" data-group="banks">Money</a>
+      <a href="../tourism/">Tourism</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../../zh/pitcalc/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar">
+    <nav class="sub" aria-label="Taxes">
+      <a href="../taxes/">Overview</a>
+      <a href="../residency/">Residency</a>
+      <a href="../pit/">Income<br>tax</a>
+      <a aria-current="page" href="../pitcalc/">Tax<br>calculator</a>
+      <a href="../remit/">Case: money<br>transfer</a>
+      <a href="../visas/">Visas<br>and benefits</a>
+      <a href="../business/">Business</a>
+      <a href="../tfrs/">Reporting<br>standards</a>
+      <a href="../calendar/">Calendar</a>
+      <a href="../glossary/">Glossary</a>
+      <a href="../docs/">Documents</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop" hidden>
+    <nav class="sub" aria-label="Property">
+      <a href="../property/">Overview</a>
+      <a href="../invest/">Investing<br>in Phuket</a>
+      <a href="../decide/">How to make<br>a decision</a>
+      <a href="../check/">Developer<br>check</a>
+      <a href="../rights/">Ownership rights<br>and forms</a>
+      <a href="../buying/">Buying<br>and fees</a>
+      <a href="../renting/">Renting<br>out</a>
+      <a href="../exit/">Selling<br>and exit</a>
+      <a href="../tokens/">Real estate<br>tokens</a>
+      <a href="../score/">Scoring<br>model</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="Money">
+      <a href="../banks/">Overview</a>
+      <a href="../moneyflow/">Circular<br>flow of money</a>
+      <a href="../bot/">Bank of<br>Thailand</a>
+      <a href="../banksystem/">Banking<br>system</a>
+      <a href="../bangkokbank/">Bangkok<br>Bank</a>
+      <a href="../payments/">Payment<br>system</a>
+      <a href="../propertypay/">Property<br>payments</a>
+      <a href="../emoney/">Electronic<br>money</a>
+      <a href="../crypto/">Crypto<br>exchanges</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="Analytics">
+      <a href="../analytics/">Overview</a>
+      <a href="../consumption/">Consumption</a>
+      <a href="../focus/">Reclaim<br>attention</a>
+      <a href="../future/">Future<br>economy</a>
+      <a href="../asi/">ASI<br>filter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-pitcalc" data-title="Thailand personal income tax calculator 2026">
+  <div class="prose">
+  <h1>Personal income tax calculator<sup><a href="#fn-how-pitcalc" style="text-decoration:none;color:inherit">¹</a></sup></h1>
+  <p class="lead">How much personal income tax an individual pays in Thailand for the year on the 2026 scale. For how the scale, expenses and deductions work, see the <a href="../pit/">"Income tax"</a> page.</p>
+  </div>
+  <div class="calc" id="calc">
+    <div>
+      <div class="f"><label for="c-type">Type of income</label>
+        <select id="c-type"><option value="salary">Salary (50% expenses, up to 100,000)</option><option value="other">Other income without standard expenses</option></select></div>
+      <div class="f"><label for="c-income">Income for the year, baht</label>
+        <input id="c-income" type="number" inputmode="numeric" min="0" step="10000" value="1200000"></div>
+      <div class="f"><label for="c-ss">Social security contributions for the year, baht</label>
+        <input id="c-ss" type="number" inputmode="numeric" min="0" step="500" value="10500"><span class="hint">In 2026 the maximum is 875 × 12 = 10,500</span></div>
+      <div class="f chk"><input id="c-spouse" type="checkbox"><label for="c-spouse">Spouse without income (+60,000)</label></div>
+      <div class="f"><label for="c-kids">Children</label>
+        <input id="c-kids" type="number" min="0" max="10" step="1" value="0"><span class="hint">Counted at 30,000 per child</span></div>
+      <div class="f"><label for="c-other">Other deductions, baht</label>
+        <input id="c-other" type="number" inputmode="numeric" min="0" step="1000" value="0"><span class="hint">Insurance, funds, etc.</span></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div style="color:var(--muted);font-size:.9rem">Tax for the year</div>
+      <div class="big num" id="r-tax">0 ฿</div>
+      <div style="margin:.2rem 0 .8rem;color:var(--muted)" id="r-eff">Effective rate<sup><a href="#fn-effrate" style="text-decoration:none;color:inherit">²</a></sup> 0%</div>
+      <div class="row"><span>Expenses</span><span id="r-exp">0</span></div>
+      <div class="row"><span>Deductions</span><span id="r-ded">0</span></div>
+      <div class="row"><span>Taxable income</span><span id="r-net">0</span></div>
+      <div class="row"><span>Tax per month</span><span id="r-month">0</span></div>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </div>
+  <p class="prose" style="font-size:.88rem;color:var(--muted)">A simplified calculation: it does not take into account limits on individual deductions, credit for foreign tax or special regimes (LTR 17%). For your return, use the data on rd.go.th.</p>
+
+  <p id="fn-how-pitcalc" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">¹ <b>How the calculator works.</b> 1) Expenses are deducted from income: for salary, 50% but no more than 100,000 baht; for other income, nothing. 2) Allowances are deducted: personal 60,000 baht, spouse without income 60,000, 30,000 for each child, Social Security Fund contributions and any other allowances you entered. 3) The progressive 2026 scale is applied to the remainder — taxable income: each part of income is taxed at the rate of its band (up to 150,000 baht — 0%, 150,001 to 300,000 — 5%, and so on up to 35%), and the tax for each band is added up. 4) Tax per month is the annual tax divided by 12; the effective rate is tax divided by income.</p>
+  <p id="fn-effrate" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">² The effective tax rate is an economic term: the actual share of tax in income, tax for the year ÷ income for the year. The income tax scale is progressive and part of the income is reduced by expenses and deductions, so the actual rate is always lower than the rate of the top band your income falls into.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>My Thai View</b> is a free reference guide in English and Chinese. Compiled by Lina Lee.<br>
+      The material is based on open official sources; translations are by the compiler. It is for reference only, is not tax or legal advice and does not constitute the provision of services. Primary source: Thailand's Revenue Department, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+    <div class="src"><b>Official resources to check:</b> <a href="https://www.rd.go.th/english/">Revenue Department</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (official publication of laws)</a>, <a href="https://www.krisdika.go.th/">Council of State (texts of laws)</a>, <a href="https://www.dol.go.th/">Department of Lands</a>, <a href="https://www.bot.or.th/">Bank of Thailand</a>, <a href="https://www.dpa.or.th/">Deposit Protection Agency</a>, <a href="https://www.sec.or.th/EN/">Securities and Exchange Commission (SEC)</a>, <a href="https://www.amlo.go.th/">Anti-Money Laundering Office (AMLO)</a>, <a href="https://www.tfac.or.th/">Federation of Accounting Professions (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS Foundation — Thailand profile</a>, <a href="https://www.sso.go.th/">Social Security Office</a>, <a href="https://www.labour.go.th/">Department of Labour Protection and Welfare</a>, <a href="https://www.excise.go.th/">Excise Department</a>, <a href="https://www.customs.go.th/">Customs Department</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Department of Mineral Fuels</a>, <a href="https://www.reic.or.th/">REIC — Real Estate Information Center of the Government Housing Bank</a>.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var BR=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]];
+  function pit(net){
+    var tax=0,prev=0,parts=[];
+    for(var i=0;i<BR.length;i++){
+      var top=BR[i][0],r=BR[i][1];
+      var slice=Math.max(0,Math.min(net,top)-prev);
+      if(slice>0) parts.push({rate:r,tax:slice*r});
+      tax+=slice*r; prev=top; if(net<=top) break;
+    }
+    return {tax:tax,parts:parts};
+  }
+  window.__pit=pit;
+  var fmt=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+  function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+  function calc(){
+    var inc=v("c-income"), type=document.getElementById("c-type").value;
+    var exp=type==="salary"?Math.min(inc*.5,100000):0;
+    var ded=60000+v("c-ss")+(document.getElementById("c-spouse").checked?60000:0)+Math.floor(v("c-kids"))*30000+v("c-other");
+    var net=Math.max(0,inc-exp-ded), r=pit(net);
+    document.getElementById("r-tax").textContent=fmt.format(r.tax)+" ฿";
+    document.getElementById("r-eff").innerHTML="Effective rate<sup><a href=\"#fn-effrate\" style=\"text-decoration:none;color:inherit\">⁶</a></sup> "+(inc>0?(r.tax/inc*100).toFixed(1):"0")+"% of income";
+    document.getElementById("r-exp").textContent=fmt.format(exp);
+    document.getElementById("r-ded").textContent=fmt.format(ded);
+    document.getElementById("r-net").textContent=fmt.format(net);
+    document.getElementById("r-month").textContent=fmt.format(r.tax/12);
+    var max=Math.max.apply(null,r.parts.map(function(p){return p.tax}).concat([1]));
+    document.getElementById("r-bars").innerHTML=r.parts.filter(function(p){return p.rate>0}).map(function(p){
+      return '<div><span>'+Math.round(p.rate*100)+'%</span><i style="width:'+(p.tax/max*100)+'%"></i><em>'+fmt.format(p.tax)+'</em></div>';
+    }).join("");
+  }
+  ["c-type","c-income","c-ss","c-spouse","c-kids","c-other"].forEach(function(id){
+    var el=document.getElementById(id); el.addEventListener("input",calc); el.addEventListener("change",calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

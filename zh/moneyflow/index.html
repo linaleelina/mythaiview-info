@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰国的货币循环：现金和非现金支付 — 我眼中的泰国</title>
+<meta name="description" content="商品、服务和劳动朝一个方向流动，货币朝另一个方向流动。现金在人与人之间直接传递，而非现金货币总是经过银行。">
+<meta property="og:site_name" content="我眼中的泰国">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/moneyflow/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/moneyflow/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/moneyflow/">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">泰</span>我眼中的泰国</a>
+    <nav class="main" aria-label="栏目">
+      <a href="../">首页</a>
+      <a href="../taxes/" data-group="taxes">税务</a>
+      <a href="../property/" data-group="property">房产</a>
+      <a aria-current="page" href="../banks/" data-group="banks">货币</a>
+      <a href="../tourism/">旅游</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../../en/moneyflow/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar" hidden>
+    <nav class="sub" aria-label="税收">
+      <a href="../taxes/">概览</a>
+      <a href="../residency/">税务居民</a>
+      <a href="../pit/">个人<br>所得税</a>
+      <a href="../pitcalc/">税款<br>计算器</a>
+      <a href="../remit/">案例：<br>汇款购房</a>
+      <a href="../visas/">签证<br>与优惠</a>
+      <a href="../business/">企业</a>
+      <a href="../tfrs/">财务<br>报告准则</a>
+      <a href="../calendar/">税务日历</a>
+      <a href="../glossary/">术语表</a>
+      <a href="../docs/">文件</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop" hidden>
+    <nav class="sub" aria-label="房产">
+      <a href="../property/">概览</a>
+      <a href="../invest/">普吉岛<br>投资</a>
+      <a href="../decide/">如何<br>做决定</a>
+      <a href="../check/">核查<br>开发商</a>
+      <a href="../rights/">产权<br>与持有形式</a>
+      <a href="../buying/">购房<br>与费用</a>
+      <a href="../renting/">出租</a>
+      <a href="../exit/">出售<br>与退出</a>
+      <a href="../tokens/">房地产<br>代币</a>
+      <a href="../score/">评分<br>模型</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks">
+    <nav class="sub" aria-label="货币">
+      <a href="../banks/">概览</a>
+      <a aria-current="page" href="../moneyflow/">货币<br>循环</a>
+      <a href="../bot/">泰国<br>央行</a>
+      <a href="../banksystem/">银行<br>体系</a>
+      <a href="../bangkokbank/">盘谷<br>银行</a>
+      <a href="../payments/">支付<br>体系</a>
+      <a href="../propertypay/">房产<br>付款</a>
+      <a href="../emoney/">电子<br>货币</a>
+      <a href="../crypto/">加密货币<br>交易所</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="分析">
+      <a href="../analytics/">概览</a>
+      <a href="../consumption/">消费</a>
+      <a href="../focus/">找回<br>注意力</a>
+      <a href="../future/">未来<br>经济</a>
+      <a href="../asi/">ASI<br>过滤器</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-moneyflow" data-title="泰国的货币循环：现金和非现金支付">
+  <div class="prose">
+  <h1>货币循环</h1>
+  <p class="lead">商品、服务和劳动朝一个方向流动，货币朝另一个方向流动。现金在人与人之间直接传递，而非现金货币总是经过银行。</p>
+  </div>
+<figure style="margin:1rem 0 1.5rem;max-width:960px">
+<svg viewBox="0 0 960 760" role="img" aria-labelledby="mf-t mf-d" style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;font-family:inherit">
+<title id="mf-t">泰国的货币、商品和服务循环</title>
+<desc id="mf-d">家庭和企业交换商品、服务和劳动。货币以现金和非现金形式通过商业银行回流。银行之间通过发行现金的泰国央行结算。政府收取税款，支付服务和福利费用。外部世界因出口、旅游和投资把外币带入国内，并收取进口和对外汇款的款项。</desc>
+<defs>
+<marker id="mf-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+<marker id="mf-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f56b0"/></marker>
+<marker id="mf-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+</defs>
+<style>
+.mf-box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.mf-h{font-size:17px;font-weight:700;fill:var(--ink)}
+.mf-s{font-size:12.5px;fill:var(--muted)}
+.mf-l{font-size:13px;font-weight:600}
+.mf-gl{fill:#2e8b57}.mf-bl{fill:#2f56b0}.mf-cl{fill:#d9822b}
+.mf-ga{stroke:#2e8b57;stroke-width:3;fill:none;marker-end:url(#mf-g)}
+.mf-ba{stroke:#2f56b0;stroke-width:3;fill:none;marker-end:url(#mf-b)}
+.mf-ca{stroke:#d9822b;stroke-width:3;fill:none;stroke-dasharray:8 6;marker-end:url(#mf-c)}
+@media (prefers-color-scheme:dark){.mf-bl{fill:#8fb0ff}.mf-ba{stroke:#8fb0ff}}
+</style>
+<!-- узлы -->
+<rect class="mf-box" x="30" y="40" width="240" height="140" rx="12"/>
+<text class="mf-h" x="150" y="104" text-anchor="middle">家庭</text>
+<text class="mf-s" x="150" y="126" text-anchor="middle">个人和家庭</text>
+<rect class="mf-box" x="690" y="40" width="240" height="140" rx="12"/>
+<text class="mf-h" x="810" y="104" text-anchor="middle">企业</text>
+<text class="mf-s" x="810" y="126" text-anchor="middle">公司和卖家</text>
+<rect class="mf-box" x="350" y="290" width="260" height="100" rx="12"/>
+<text class="mf-h" x="480" y="326" text-anchor="middle">商业银行</text>
+<text class="mf-s" x="480" y="348" text-anchor="middle">账户、存款、贷款、</text>
+<text class="mf-s" x="480" y="366" text-anchor="middle">PromptPay、银行卡、ATM</text>
+<rect class="mf-box" x="60" y="500" width="300" height="80" rx="12"/>
+<text class="mf-h" x="210" y="534" text-anchor="middle">泰国央行</text>
+<text class="mf-s" x="210" y="556" text-anchor="middle">发行现金，运营BAHTNET</text>
+<rect class="mf-box" x="600" y="500" width="300" height="80" rx="12"/>
+<text class="mf-h" x="750" y="534" text-anchor="middle">政府</text>
+<text class="mf-s" x="750" y="556" text-anchor="middle">税收、公共服务、福利</text>
+
+<!-- между домохозяйствами и бизнесом -->
+<path class="mf-ga" d="M688,78 L274,78"/>
+<text class="mf-l mf-gl" x="480" y="69" text-anchor="middle">商品和服务</text>
+<path class="mf-ga" d="M272,116 L686,116"/>
+<text class="mf-l mf-gl" x="480" y="107" text-anchor="middle">劳动</text>
+<path class="mf-ca" d="M272,154 L686,154"/>
+<text class="mf-l mf-cl" x="480" y="145" text-anchor="middle">现金支付</text>
+
+<!-- домохозяйства и банки -->
+<path class="mf-ba" d="M215,182 L376,288"/>
+<text class="mf-l mf-bl" x="306" y="222">刷卡支付、</text>
+<text class="mf-l mf-bl" x="306" y="238">PromptPay</text>
+<path class="mf-ba" d="M352,312 L170,182"/>
+<text class="mf-l mf-bl" x="232" y="262" text-anchor="end">工资</text>
+<path class="mf-ca" d="M352,372 L92,182"/>
+<text class="mf-l mf-cl" x="168" y="300" text-anchor="end">从ATM</text>
+<text class="mf-l mf-cl" x="168" y="316" text-anchor="end">取现</text>
+
+<!-- бизнес и банки -->
+<path class="mf-ba" d="M584,288 L745,182"/>
+<text class="mf-l mf-bl" x="654" y="222" text-anchor="end">贷款</text>
+<text class="mf-l mf-bl" x="654" y="238" text-anchor="end">付款</text>
+<path class="mf-ba" d="M790,182 L608,312"/>
+<text class="mf-l mf-bl" x="728" y="262">工资</text>
+
+<!-- банки и Банк Таиланда -->
+<path class="mf-ba" d="M400,392 L300,498"/>
+<text class="mf-l mf-bl" x="360" y="452">经由BAHTNET</text>
+<text class="mf-l mf-bl" x="360" y="468">结算</text>
+<path class="mf-ca" d="M240,498 L364,392"/>
+<text class="mf-l mf-cl" x="282" y="432" text-anchor="end">钞票</text>
+
+<!-- банки и государство -->
+<path class="mf-ba" d="M560,392 L660,498"/>
+<text class="mf-l mf-bl" x="600" y="460" text-anchor="end">税款</text>
+<path class="mf-ba" d="M720,498 L596,392"/>
+<text class="mf-l mf-bl" x="682" y="432">福利、</text>
+<text class="mf-l mf-bl" x="682" y="448">采购</text>
+
+<!-- внешний мир -->
+<rect class="mf-box" x="330" y="640" width="300" height="72" rx="12"/>
+<text class="mf-h" x="480" y="670" text-anchor="middle">外部世界</text>
+<text class="mf-s" x="480" y="692" text-anchor="middle">出口、进口、游客、投资者</text>
+<path class="mf-ba" d="M484,638 L484,394"/>
+<text class="mf-l mf-bl" x="474" y="604" text-anchor="end">出口、旅游、</text>
+<text class="mf-l mf-bl" x="474" y="620" text-anchor="end">投资、侨汇</text>
+<path class="mf-ba" d="M514,394 L514,636"/>
+<text class="mf-l mf-bl" x="524" y="604">进口付款、</text>
+<text class="mf-l mf-bl" x="524" y="620">对外汇款</text>
+
+<!-- легенда -->
+<g transform="translate(60,740)">
+<line x1="0" y1="0" x2="34" y2="0" stroke="#2e8b57" stroke-width="3"/><text class="mf-s" x="42" y="4">商品、服务、劳动</text>
+<line x1="260" y1="0" x2="294" y2="0" stroke="#2f56b0" stroke-width="3"/><text class="mf-s" x="302" y="4">非现金货币</text>
+<line x1="520" y1="0" x2="554" y2="0" stroke="#d9822b" stroke-width="3" stroke-dasharray="8 6"/><text class="mf-s" x="562" y="4">从ATM</text>
+</g>
+</svg>
+</figure>
+  <div class="prose">
+  <h2>如何读图</h2>
+  <ul>
+    <li><b>绿色箭头是商品、服务和劳动。</b>企业向家庭出售商品和服务，家庭为企业工作。</li>
+    <li><b>蓝色箭头是非现金货币。</b>刷卡、PromptPay二维码、转账或电子钱包付款从买方账户扣款并记入卖方账户。银行之间的此类付款经由ITMX系统，大额结算经由泰国央行的BAHTNET。工资、税款和福利通常也以非现金方式流动。</li>
+    <li><b>橙色虚线箭头是现金。</b>钞票只由泰国央行发行，央行把钞票供应给商业银行，商业银行再通过柜台和ATM提供给民众。现金在人与人之间直接支付，不经过银行。</li>
+    <li><b>外部世界。</b>对泰国来说这是重要的资金来源：出口、旅游、外国投资和境外汇款把外币带入国内，由银行兑换成泰铢。反方向是进口付款和对外汇款。国际汇款经由SWIFT和代理行（详见<a href="../bangkokbank/#bbl-intermediary">“盘谷银行”</a>页面）。</li>
+  </ul>
+
+  <h2>现金和非现金有何区别</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>现金</th><th>非现金</th></tr></thead>
+    <tbody>
+      <tr><td><b>由谁发行</b></td><td>泰国央行</td><td>商业银行（账户中的资金）和电子货币提供商（钱包）</td></tr>
+      <tr><td><b>付款经由什么</b></td><td>人与人之间直接传递</td><td>银行和支付系统：ITMX、PromptPay、银行卡网络、BAHTNET</td></tr>
+      <tr><td><b>付款记录</b></td><td>没有，除非开具收据</td><td>在付款方和收款方的银行都有记录</td></tr>
+      <tr><td><b>银行倒闭时的保护</b></td><td>不需要：钱在您手里</td><td>泰铢存款在每家银行最高保障100万泰铢</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+  <div class="rule-box" id="mf-principle"><p style="margin-top:0"><b>首要经济原则：</b>货币是一种交换媒介，它保证商品、服务和劳动在经济参与者之间流动。</p>
+    <ul>
+      <li>相对于商品和服务而言，货币过多可能导致物价上涨和通货膨胀。</li>
+      <li>货币和有效需求不足可能导致销售、生产和就业下降。</li>
+      <li>即使经济中的货币总量充足，货币分配不均也可能扰乱资金流动。</li>
+      <li>货币流动快本身并不代表健康。由债务和投机推动的周转可能非常活跃，最终以危机告终——泰国1997年的危机就是这样开始的。</li>
+    </ul>
+    <p style="margin-bottom:0">健康的经济不只是有大量的货币，而是货币、商品、服务和收入在所有参与者之间持续流动，并以实体生产的增长而不仅仅是债务为支撑。</p>
+  </div>
+
+  <h2 id="mf-savings">储蓄重新进入流通</h2>
+  <p>人们把钱存入银行时，钱并没有消失。它从活跃流通转入储蓄。银行向企业和居民放贷，钱又回到经济循环中。</p>
+  <p>一个重要的细节：银行发放贷款时，并不是把别人的存款贷出去，而是向借款人的账户记入新的货币。经济中大部分非现金货币就是这样创造出来的。例如，英格兰银行在其文章<a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener">《现代经济中的货币创造》</a>（2014年）中对此作了解释。银行能放多少贷款，首先受<a href="../bot/">泰国央行</a>设定的资本和流动性指标、其政策利率以及贷款需求的限制。</p>
+  </div>
+  <div class="pc-row" style="grid-template-columns:1fr">
+    <div>
+    <div class="pc-t">储蓄如何为经济融资</div>
+    <div class="pc-chain"><span class="pc-s">家庭储蓄</span> <span class="pc-a">→</span> <span class="pc-s th">银行存款</span> <span class="pc-a">→</span> <span class="pc-s th">企业贷款</span> <span class="pc-a">→</span> <span class="pc-s">投资和工资</span> <span class="pc-a">→</span> <span class="pc-s">家庭收入</span> <span class="pc-a">↺</span></div>
+    <div class="pc-note">这一环节不仅闭合了货币循环，还展示了经济的融资机制。示意图是简化的：实际上贷款本身创造新的存款，而存款对银行来说首先是稳定的流动性来源。</div>
+    </div>
+  </div>
+  <div class="prose">
+  <p>各参与者详情：<a href="../bot/">泰国央行</a>、<a href="../banksystem/">银行体系</a>、<a href="../payments/">支付体系</a>、<a href="../emoney/">电子货币</a>、<a href="../bangkokbank/#bbl-deposits">存款保险</a>。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>我眼中的泰国</b>是一份免费的参考指南，有英文和中文版本。编者：莉娜·李。<br>
+      材料依据公开的官方来源；译文由编者完成。仅供参考，不构成税务或法律建议，也不构成提供服务。主要来源：泰国税务厅，<a href="https://www.rd.go.th/english/">rd.go.th</a>。</div>
+    <div class="src"><b>可供核查的官方资源：</b><a href="https://www.rd.go.th/english/">税务厅</a>、<a href="https://www.ratchakitcha.soc.go.th/">《政府公报》（法律的官方公布）</a>、<a href="https://www.krisdika.go.th/">国务委员会（法律文本）</a>、<a href="https://www.dol.go.th/">土地厅</a>、<a href="https://www.bot.or.th/">泰国央行</a>、<a href="https://www.dpa.or.th/">存款保护机构</a>、<a href="https://www.sec.or.th/EN/">证券交易委员会（SEC）</a>、<a href="https://www.amlo.go.th/">反洗钱办公室（AMLO）</a>、<a href="https://www.tfac.or.th/">会计专业联合会（TFAC）</a>、<a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS基金会——泰国概况</a>、<a href="https://www.sso.go.th/">社会保障办公室</a>、<a href="https://www.labour.go.th/">劳动保护与福利厅</a>、<a href="https://www.excise.go.th/">消费税厅</a>、<a href="https://www.customs.go.th/">海关厅</a>、<a href="https://www.boi.go.th/">投资促进委员会（BOI）</a>、<a href="https://www.dmf.go.th/">矿物燃料厅</a>、<a href="https://www.reic.or.th/">REIC——政府住房银行房地产信息中心</a>。</div>
+  </div>
+</footer>
+
+</body>
+</html>

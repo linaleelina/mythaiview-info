@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risks in the age of AI and a survival model — My Thai View</title>
+<meta name="description" content="Why risks have become larger in scale in the age of AI, the nine main risks — from bank failures and hacks to a radiation emergency — and a survival model: assess your readiness on ten pillars.">
+<meta property="og:site_name" content="My Thai View">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/survival/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/survival/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/survival/">
+<style>#svc .f select{width:100%;white-space:normal}#svc>div{min-width:0}#svc .res{align-self:start;position:sticky;top:180px}@media(max-width:760px){#svc{grid-template-columns:minmax(0,1fr)!important}#svc .res{position:static}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+    <nav class="main" aria-label="Sections">
+      <a href="../">Home</a>
+      <a href="../taxes/" data-group="taxes">Taxes</a>
+      <a href="../property/" data-group="property">Property</a>
+      <a href="../banks/" data-group="banks">Money</a>
+      <a href="../tourism/">Tourism</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../../zh/survival/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar" hidden>
+    <nav class="sub" aria-label="Taxes">
+      <a href="../taxes/">Overview</a>
+      <a href="../residency/">Residency</a>
+      <a href="../pit/">Income<br>tax</a>
+      <a href="../pitcalc/">Tax<br>calculator</a>
+      <a href="../remit/">Case: money<br>transfer</a>
+      <a href="../visas/">Visas<br>and benefits</a>
+      <a href="../business/">Business</a>
+      <a href="../tfrs/">Reporting<br>standards</a>
+      <a href="../calendar/">Calendar</a>
+      <a href="../glossary/">Glossary</a>
+      <a href="../docs/">Documents</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop" hidden>
+    <nav class="sub" aria-label="Property">
+      <a href="../property/">Overview</a>
+      <a href="../invest/">Investing<br>in Phuket</a>
+      <a href="../decide/">How to make<br>a decision</a>
+      <a href="../check/">Developer<br>check</a>
+      <a href="../rights/">Ownership rights<br>and forms</a>
+      <a href="../buying/">Buying<br>and fees</a>
+      <a href="../renting/">Renting<br>out</a>
+      <a href="../exit/">Selling<br>and exit</a>
+      <a href="../tokens/">Real estate<br>tokens</a>
+      <a href="../score/">Scoring<br>model</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="Money">
+      <a href="../banks/">Overview</a>
+      <a href="../moneyflow/">Circular<br>flow of money</a>
+      <a href="../bot/">Bank of<br>Thailand</a>
+      <a href="../banksystem/">Banking<br>system</a>
+      <a href="../bangkokbank/">Bangkok<br>Bank</a>
+      <a href="../payments/">Payment<br>system</a>
+      <a href="../propertypay/">Property<br>payments</a>
+      <a href="../emoney/">Electronic<br>money</a>
+      <a href="../crypto/">Crypto<br>exchanges</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics">
+    <nav class="sub" aria-label="Analytics">
+      <a href="../analytics/">Overview</a>
+      <a href="../consumption/">Consumption</a>
+      <a href="../focus/">Reclaim<br>attention</a>
+      <a href="../future/">Future<br>economy</a>
+      <a href="../asi/">ASI<br>filter</a>
+      <a aria-current="page" href="../survival/">Survival<br>model</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-survival" data-title="Risks in the age of AI and a survival model">
+  <div class="prose">
+  <h1 id="survival">Risks in the age of AI and a survival model</h1>
+  <p class="lead">AI has not — at least not yet — invented new disasters. It has made the old ones cheaper, faster and larger — and made us more dependent. That is why personal readiness matters more today than it did twenty years ago.</p>
+  <h2 id="why-more">Why the risks have become larger in scale</h2>
+  <ul><li><b>Attacks have become cheap and massive.</b> AI writes flawless messages in any language, fakes voices and faces and sends thousands of personalised messages. In 2024 an employee at the Hong Kong office of engineering firm Arup transferred about $25.6 million to fraudsters after a video call in which the "CFO" and "colleagues" were deepfakes (<a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener">Fortune</a>).</li><li><b>Everything depends on a few systems.</b> Banks, communications, documents and work live in a handful of clouds and payment systems. When one breaks, a lot fails at once. In July 2024 a single faulty CrowdStrike update knocked out about 8.5 million Windows computers: airlines, banks and hospitals stopped. It was not even a hack, just an ordinary mistake (<a href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" target="_blank" rel="noopener">Microsoft</a>).</li><li><b>Failures spread faster than people can react.</b> Automated systems respond to each other in seconds, while a person needs hours to decide. This is what the <a href="../gap/">AI Gap Map</a> shows: the power of technology grows faster than the ability to govern it, and the wider the gap, the costlier any failure.</li><li><b>We can do less ourselves.</b> We hand skills over to agents — finding the way, counting, negotiating (see <a href="../focus/">"Reclaim your attention"</a>). When networks and services go down, we are more vulnerable than a generation ago.</li></ul>
+  <h2 id="nine-risks">The nine main risks</h2>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Risk</th><th>What can happen</th><th>What reduces the risk</th></tr></thead><tbody><tr><td><b>1. Bank and payment failure</b></td><td>cyberattack, technical failure, frozen accounts, sanctions</td><td>savings in different banks; cash for 3 months; cards from different payment systems; bank details on paper</td></tr><tr><td><b>2. Hacking and digital identity theft</b></td><td>AI phishing, hijacked email, phone and accounts</td><td>password manager; hardware two-factor key; a separate email for banks; paper copies of documents and recovery codes</td></tr><tr><td><b>3. Deepfakes and fraud</b></td><td>a call from a "relative" in their voice, a fake video of your boss</td><td>a family code word; the "I'll call you back" rule; no urgent transfers on a call</td></tr><tr><td><b>4. Internet and phone outage</b></td><td>days or weeks without messengers, maps and clouds</td><td>offline maps; a battery radio; a paper list of phone numbers; an agreed family meeting place</td></tr><tr><td><b>5. Power grid blackout</b></td><td>a cyberattack or failure of the power system</td><td>a portable power station and a solar panel; torches and power banks; a water reserve — pumps do not work without power</td></tr><tr><td><b>6. Supply disruptions</b></td><td>empty shelves, no medicines or fuel</td><td>non-perishable food and water for 3 months; regular medicines for 3 months; stock rotation</td></tr><tr><td><b>7. Radiation emergency or nuclear strike</b></td><td>radioactive fallout</td><td>best of all, a house with a basement: concrete walls and the earth around it weaken radiation; keep water, food, a torch and a radio in the basement; without a basement, know the nearest sturdy building with a basement or inner room; supplies for 24–72 hours in shelter</td></tr><tr><td><b>8. Pandemic or biological threat</b></td><td>quarantine, closed shops and borders, illness in the family</td><td>masks and sanitiser; food, water and hygiene supplies; medicines and a home first-aid kit; the ability to work and study remotely</td></tr><tr><td><b>9. Loss of income</b></td><td>automation of your profession, a crisis</td><td>savings for 3–5 years; several sources of income; skills AI cannot replace</td></tr></tbody></table></div>
+  <div class="prose">
+  <h2 id="radiation">Radiation emergency: three rules</h2>
+  <p class="rule-box"><b>GET INSIDE. STAY INSIDE. STAY TUNED.</b></p>
+  <ul><li>After a detonation there are usually 10 minutes or more to find shelter: go to the nearest sturdy building. A car does not protect you from radioactive material.</li><li>If your house has a basement, shelter there: concrete and earth are the best protection. Without a basement, use the innermost room of a sturdy building, away from windows and doors, for at least 24 hours — or until officials say it is safe to go outside.</li><li>Once inside, remove the clothes you wore outside and wash exposed skin. Drink bottled water and eat food from sealed packaging.</li><li>Take potassium iodide tablets only if officials tell you to. Follow news on the radio and official channels.</li></ul>
+  <p style="font-size:.88rem;color:var(--muted)">Based on guidance from the <a href="https://www.cdc.gov/radiation-emergencies/response/" target="_blank" rel="noopener">CDC</a> and <a href="https://www.ready.gov/radiation" target="_blank" rel="noopener">Ready.gov</a> (US).</p>
+  <h2 id="base-kit">The base reserve: one preparation covers many risks</h2>
+  <p>As in the Pareto rule, five simple things cover most of all nine risks:</p>
+  <ol><li>cash;</li><li>water and non-perishable food, regular medicines;</li><li>a radio, a torch, a power bank or a power station with a solar panel;</li><li>paper copies of documents and a list of phone numbers;</li><li>a family plan: a code word, a meeting place, who calls whom.</li></ol>
+  <p>In Phuket, add the local risk — tsunamis and floods: see the <a href="../tourism/#tsunami">Tourism</a> page.</p>
+  <h2 id="model">Survival model</h2>
+  <p>Assess your readiness on ten pillars. As in the <a href="../score/">property scoring model</a>, each pillar gets a score and a weight, and the result is a resilience margin out of 10. Below the result you will see which risks you have covered, which you have not, and what to do first.</p>
+  <p class="rule-box"><b>RULE:</b> a pillar scored 1–2 is a weak link: a high total does not make up for it. Start with the weakest point, not the most pleasant one.</p>
+  <h3>What 10 points looks like</h3>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Pillar</th><th>10 points</th></tr></thead><tbody><tr><td><b>Money</b></td><td>3–5 years of expenses, spread across different banks; in different countries only where you live, work or have a residence permit</td></tr><tr><td><b>Cash</b></td><td>3 months of expenses: in local currency and in the currency of your "back-up" country — where you would go if you had to; if there is no such country yet, in US dollars</td></tr><tr><td><b>Medicines</b></td><td>Regular medicines for 3 months, with expiry dates checked (or no regular medicines and a first-aid kit is ready)</td></tr><tr><td><b>Food</b></td><td>Non-perishable — for 3 months, with rotation</td></tr><tr><td><b>Water</b></td><td>For 3 months: a 2–4-week reserve plus a filter or tablets and rainwater collection</td></tr><tr><td><b>Energy</b></td><td>A LiFePO4 power station from 1 kWh with a solar panel from 200 W, power banks, torches and a solar or hand-crank radio</td></tr><tr><td><b>Digital protection</b></td><td>Password manager, hardware key, separate email for banks, paper copies of documents and recovery codes</td></tr><tr><td><b>Communication and family plan</b></td><td>Paper phone list, meeting place, code word, the "I'll call you back" rule, offline maps</td></tr><tr><td><b>Evacuation plan</b></td><td>A back-up country where you can legally live; a valid passport; a known route</td></tr><tr><td><b>Income</b></td><td>Several sources, skills AI cannot replace, the ability to work remotely</td></tr></tbody></table></div>
+  <div class="calc" id="svc">
+    <div>
+      <div class="f"><label for="sv-money">Money <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 15%</span></label><select id="sv-money"><option value="1">No savings</option><option value="3">Up to 3 months of expenses</option><option value="5">6–12 months</option><option value="7">1–3 years</option><option value="8">3–5 years, but in one bank</option><option value="10">3–5 years of expenses, spread across different banks; in different countries only where you live, work or have a residence permit</option></select></div>
+      <div class="f"><label for="sv-cash">Cash <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 10%</span></label><select id="sv-cash"><option value="1">No cash</option><option value="4">Up to 2 weeks of expenses</option><option value="6">Up to a month</option><option value="8">3 months, local currency only</option><option value="10">3 months of expenses: in local currency and in the currency of your &quot;back-up&quot; country — where you would go if you had to; if there is no such country yet, in US dollars</option></select></div>
+      <div class="f"><label for="sv-meds">Medicines <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 10%</span></label><select id="sv-meds"><option value="1">No reserve</option><option value="4">For 2 weeks</option><option value="6">For a month</option><option value="10">Regular medicines for 3 months, with expiry dates checked (or no regular medicines and a first-aid kit is ready)</option></select></div>
+      <div class="f"><label for="sv-food">Food <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 10%</span></label><select id="sv-food"><option value="1">No reserve</option><option value="4">For a week</option><option value="6">For 2 weeks</option><option value="8">For a month</option><option value="10">Non-perishable — for 3 months, with rotation</option></select></div>
+      <div class="f"><label for="sv-water">Water <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 12%</span></label><select id="sv-water"><option value="1">No reserve</option><option value="3">For 3 days</option><option value="6">For 2 weeks</option><option value="8">For 2–4 weeks + a filter or tablets</option><option value="10">For 3 months: a 2–4-week reserve plus a filter or tablets and rainwater collection</option></select></div>
+      <div class="f"><label for="sv-energy">Energy <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 8%</span></label><select id="sv-energy"><option value="1">Nothing</option><option value="4">Power banks and a torch</option><option value="6">Plus a battery or hand-crank radio</option><option value="8">A portable power station up to 1 kWh</option><option value="10">A LiFePO4 power station from 1 kWh with a solar panel from 200 W, power banks, torches and a solar or hand-crank radio</option></select></div>
+      <div class="f"><label for="sv-digital">Digital protection <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 10%</span></label><select id="sv-digital"><option value="1">Passwords are reused or written in notes</option><option value="4">A password manager</option><option value="6">Plus two-factor authentication in an app</option><option value="8">Plus a hardware key or a separate email for banks</option><option value="10">Password manager, hardware key, separate email for banks, paper copies of documents and recovery codes</option></select></div>
+      <div class="f"><label for="sv-comms">Communication and family plan <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 8%</span></label><select id="sv-comms"><option value="1">Nothing agreed</option><option value="4">A paper list of phone numbers</option><option value="6">Plus a family meeting place</option><option value="8">Plus a code word against deepfakes</option><option value="10">Paper phone list, meeting place, code word, the &quot;I&#x27;ll call you back&quot; rule, offline maps</option></select></div>
+      <div class="f"><label for="sv-evac">Evacuation plan <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 7%</span></label><select id="sv-evac"><option value="1">No plan</option><option value="4">A valid passport</option><option value="7">Plus a &quot;back-up&quot; country where you can legally live</option><option value="10">A back-up country where you can legally live; a valid passport; a known route</option></select></div>
+      <div class="f"><label for="sv-income">Income <span style="font-weight:400;color:var(--muted);font-size:.82rem">· weight 10%</span></label><select id="sv-income"><option value="2">One source, an easily automated profession</option><option value="4">One source</option><option value="6">Two sources</option><option value="8">Several sources and regular learning</option><option value="10">Several sources, skills AI cannot replace, the ability to work remotely</option></select></div>
+    </div>
+    <div class="res" aria-live="polite" id="sv-out"></div>
+  </div>
+  <div class="prose">
+  <p style="font-size:.88rem;color:var(--muted)">The model is an educational tool: it helps you see weak points but does not replace instructions from official services. In an emergency, follow the authorities' instructions. Sources on radiation safety — the CDC and Ready.gov; on digital protection — guidance from the UK National Cyber Security Centre (NCSC); see also the "Reclaim your attention" page.</p>
+  <p>Read also: <a href="../gap/">AI Gap Map</a>, <a href="../focus/">Reclaim your attention</a>, <a href="../asi/">The ASI filter: an illustrative model</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>My Thai View</b> is a free reference guide in English and Chinese. Compiled by Lina Lee.<br>
+      The material is based on open official sources; translations are by the compiler. It is for reference only, is not tax or legal advice and does not constitute the provision of services. Primary source: Thailand's Revenue Department, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+    <div class="src"><b>Official resources to check:</b> <a href="https://www.rd.go.th/english/">Revenue Department</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (official publication of laws)</a>, <a href="https://www.krisdika.go.th/">Council of State (texts of laws)</a>, <a href="https://www.dol.go.th/">Department of Lands</a>, <a href="https://www.bot.or.th/">Bank of Thailand</a>, <a href="https://www.dpa.or.th/">Deposit Protection Agency</a>, <a href="https://www.sec.or.th/EN/">Securities and Exchange Commission (SEC)</a>, <a href="https://www.amlo.go.th/">Anti-Money Laundering Office (AMLO)</a>, <a href="https://www.tfac.or.th/">Federation of Accounting Professions (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS Foundation — Thailand profile</a>, <a href="https://www.sso.go.th/">Social Security Office</a>, <a href="https://www.labour.go.th/">Department of Labour Protection and Welfare</a>, <a href="https://www.excise.go.th/">Excise Department</a>, <a href="https://www.customs.go.th/">Customs Department</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Department of Mineral Fuels</a>, <a href="https://www.reic.or.th/">REIC — Real Estate Information Center of the Government Housing Bank</a>.</div>
+  </div>
+</footer>
+
+<script>window.SV={"totL": "Resilience margin", "of": "out of 10", "v": ["Critically low readiness: start with the base reserve", "Low readiness: most failures will catch you off guard", "Basic readiness: close the weak points", "Good readiness", "High readiness: you will get through most failures without panic"], "weak": "Weak link: {x} — a high total does not make up for it.", "weakN": "Weak links: {n} of 10 — a high total does not make up for them.", "stepsH": "What to do first", "next": "next step:", "done": "already at maximum", "risksH": "Readiness for the risks", "wcol": "weight"};window.SVO=["money", "cash", "meds", "food", "water", "energy", "digital", "comms", "evac", "income"];window.SVW={"money": 15, "cash": 10, "meds": 10, "food": 10, "water": 12, "energy": 8, "digital": 10, "comms": 8, "evac": 7, "income": 10};window.SVR=[["bank", ["money", "cash"]], ["hack", ["digital"]], ["fake", ["comms", "digital"]], ["net", ["comms", "energy", "cash"]], ["power", ["energy", "water", "food", "meds"]], ["supply", ["food", "water", "meds", "cash"]], ["rad", ["food", "water", "energy", "comms", "evac"]], ["pand", ["food", "meds", "water", "income"]], ["job", ["income", "money"]]];window.SVN={"money": "Money", "cash": "Cash", "meds": "Medicines", "food": "Food", "water": "Water", "energy": "Energy", "digital": "Digital protection", "comms": "Communication and family plan", "evac": "Evacuation plan", "income": "Income"};window.SVRN={"bank": "Bank and payment failure", "hack": "Hacking and identity theft", "fake": "Deepfakes and fraud", "net": "Internet and phone outage", "power": "Power grid blackout", "supply": "Supply disruptions", "rad": "Radiation emergency", "pand": "Pandemic or biological threat", "job": "Loss of income"};window.SVL={"money": [[1, "No savings"], [3, "Up to 3 months of expenses"], [5, "6–12 months"], [7, "1–3 years"], [8, "3–5 years, but in one bank"], [10, "3–5 years of expenses, spread across different banks; in different countries only where you live, work or have a residence permit"]], "cash": [[1, "No cash"], [4, "Up to 2 weeks of expenses"], [6, "Up to a month"], [8, "3 months, local currency only"], [10, "3 months of expenses: in local currency and in the currency of your \"back-up\" country — where you would go if you had to; if there is no such country yet, in US dollars"]], "meds": [[1, "No reserve"], [4, "For 2 weeks"], [6, "For a month"], [10, "Regular medicines for 3 months, with expiry dates checked (or no regular medicines and a first-aid kit is ready)"]], "food": [[1, "No reserve"], [4, "For a week"], [6, "For 2 weeks"], [8, "For a month"], [10, "Non-perishable — for 3 months, with rotation"]], "water": [[1, "No reserve"], [3, "For 3 days"], [6, "For 2 weeks"], [8, "For 2–4 weeks + a filter or tablets"], [10, "For 3 months: a 2–4-week reserve plus a filter or tablets and rainwater collection"]], "energy": [[1, "Nothing"], [4, "Power banks and a torch"], [6, "Plus a battery or hand-crank radio"], [8, "A portable power station up to 1 kWh"], [10, "A LiFePO4 power station from 1 kWh with a solar panel from 200 W, power banks, torches and a solar or hand-crank radio"]], "digital": [[1, "Passwords are reused or written in notes"], [4, "A password manager"], [6, "Plus two-factor authentication in an app"], [8, "Plus a hardware key or a separate email for banks"], [10, "Password manager, hardware key, separate email for banks, paper copies of documents and recovery codes"]], "comms": [[1, "Nothing agreed"], [4, "A paper list of phone numbers"], [6, "Plus a family meeting place"], [8, "Plus a code word against deepfakes"], [10, "Paper phone list, meeting place, code word, the \"I'll call you back\" rule, offline maps"]], "evac": [[1, "No plan"], [4, "A valid passport"], [7, "Plus a \"back-up\" country where you can legally live"], [10, "A back-up country where you can legally live; a valid passport; a known route"]], "income": [[2, "One source, an easily automated profession"], [4, "One source"], [6, "Two sources"], [8, "Several sources and regular learning"], [10, "Several sources, skills AI cannot replace, the ability to work remotely"]]};window.SVLOC="en-US";
+(function(){
+  var S=window.SV,O=window.SVO,WT=window.SVW,RM=window.SVR,NM=window.SVN,RN=window.SVRN,LV=window.SVL,LOC=window.SVLOC;
+  function g(i){return document.getElementById(i);}
+  function f1(x){var s=(Math.round(x*10)/10).toFixed(1);return LOC==="ru-RU"?s.replace(".",","):s;}
+  function col(v){return v>=8?"#2e9e4f":v>=5?"#b9770e":"#c0392b";}
+  function calc(){
+    var sc={},tot=0,ws=0,weak=[];
+    O.forEach(function(k){var v=parseFloat(g("sv-"+k).value);sc[k]=v;tot+=v*WT[k];ws+=WT[k];if(v<=2)weak.push(NM[k]);});
+    var S10=tot/ws,vi=S10>=8.5?4:S10>=7?3:S10>=5?2:S10>=3?1:0;
+    var h='<div style="color:var(--muted);font-size:.9rem">'+S.totL+'</div><div class="big num" style="color:'+col(S10)+'">'+f1(S10)+' <span style="font-size:1rem;font-weight:500">'+S.of+'</span></div>';
+    h+='<div style="margin:.2rem 0 .6rem;font-weight:600;color:'+col(S10)+'">'+S.v[vi]+'</div>';
+    if(weak.length)h+='<div style="margin:.2rem 0 .8rem;color:#c0392b;font-weight:600">'+(weak.length>3?S.weakN.replace("{n}",weak.length):S.weak.replace("{x}",weak.join(", ")))+'</div>';
+    var ord=O.slice().sort(function(a,b){return (sc[a]-sc[b])||(WT[b]-WT[a]);}).filter(function(k){return sc[k]<10;}).slice(0,3);
+    if(ord.length){h+='<div class="yh" style="font-weight:700;margin:.8rem 0 .3rem">'+S.stepsH+'</div><ol style="margin:0 0 .6rem;padding-left:1.2rem;font-size:.92rem">';
+      ord.forEach(function(k){var nx=null;for(var i=0;i<LV[k].length;i++){if(LV[k][i][0]>sc[k]){nx=LV[k][i];break;}}
+        h+='<li style="margin-bottom:.35rem"><b>'+NM[k]+'</b> ('+f1(sc[k]).replace(/[.,]0$/,"")+') — '+(nx?S.next+' '+(LOC==="zh-CN"?nx[1]:nx[1].charAt(0).toLowerCase()+nx[1].slice(1)):S.done)+'</li>';});
+      h+='</ol>';}
+    h+='<div class="yh" style="font-weight:700;margin:.8rem 0 .3rem">'+S.risksH+'</div>';
+    RM.forEach(function(r){var a=0;r[1].forEach(function(k){a+=sc[k];});a/=r[1].length;
+      h+='<div class="row" style="align-items:center"><span>'+RN[r[0]]+'</span><span style="display:flex;align-items:center;gap:8px"><span style="display:inline-block;width:70px;height:8px;border-radius:4px;background:#e6e9ef;overflow:hidden"><span style="display:block;height:100%;width:'+(a*10)+'%;background:'+col(a)+'"></span></span><b style="color:'+col(a)+';min-width:2.2em;text-align:right">'+f1(a)+'</b></span></div>';});
+    g("sv-out").innerHTML=h;
+  }
+  document.querySelectorAll("#svc select").forEach(function(e){e.addEventListener("change",calc);e.addEventListener("input",calc);});
+  calc();
+})();</script>
+</body>
+</html>

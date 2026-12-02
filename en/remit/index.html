@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case: money for a property purchase — do you owe tax? — My Thai View</title>
+<meta name="description" content="You transferred money to Thailand to buy property. Is the transfer subject to income tax: step-by-step answer, examples, documents.">
+<meta property="og:site_name" content="My Thai View">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/remit/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/remit/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/remit/">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+    <nav class="main" aria-label="Sections">
+      <a href="../">Home</a>
+      <a aria-current="page" href="../taxes/" data-group="taxes">Taxes</a>
+      <a href="../property/" data-group="property">Property</a>
+      <a href="../banks/" data-group="banks">Money</a>
+      <a href="../tourism/">Tourism</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../../zh/remit/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar">
+    <nav class="sub" aria-label="Taxes">
+      <a href="../taxes/">Overview</a>
+      <a href="../residency/">Residency</a>
+      <a href="../pit/">Income<br>tax</a>
+      <a href="../pitcalc/">Tax<br>calculator</a>
+      <a aria-current="page" href="../remit/">Case: money<br>transfer</a>
+      <a href="../visas/">Visas<br>and benefits</a>
+      <a href="../business/">Business</a>
+      <a href="../tfrs/">Reporting<br>standards</a>
+      <a href="../calendar/">Calendar</a>
+      <a href="../glossary/">Glossary</a>
+      <a href="../docs/">Documents</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop" hidden>
+    <nav class="sub" aria-label="Property">
+      <a href="../property/">Overview</a>
+      <a href="../invest/">Investing<br>in Phuket</a>
+      <a href="../decide/">How to make<br>a decision</a>
+      <a href="../check/">Developer<br>check</a>
+      <a href="../rights/">Ownership rights<br>and forms</a>
+      <a href="../buying/">Buying<br>and fees</a>
+      <a href="../renting/">Renting<br>out</a>
+      <a href="../exit/">Selling<br>and exit</a>
+      <a href="../tokens/">Real estate<br>tokens</a>
+      <a href="../score/">Scoring<br>model</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="Money">
+      <a href="../banks/">Overview</a>
+      <a href="../moneyflow/">Circular<br>flow of money</a>
+      <a href="../bot/">Bank of<br>Thailand</a>
+      <a href="../banksystem/">Banking<br>system</a>
+      <a href="../bangkokbank/">Bangkok<br>Bank</a>
+      <a href="../payments/">Payment<br>system</a>
+      <a href="../propertypay/">Property<br>payments</a>
+      <a href="../emoney/">Electronic<br>money</a>
+      <a href="../crypto/">Crypto<br>exchanges</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="Analytics">
+      <a href="../analytics/">Overview</a>
+      <a href="../consumption/">Consumption</a>
+      <a href="../focus/">Reclaim<br>attention</a>
+      <a href="../future/">Future<br>economy</a>
+      <a href="../asi/">ASI<br>filter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<style>
+.flow{max-width:780px;margin:1.2rem 0 1.6rem}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 14px;align-items:center}
+.fq{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+.fq .n{font-family:var(--display);font-size:.8rem;color:var(--blue);letter-spacing:.02em}
+.fq b{display:block;font-size:1.02rem;line-height:1.35;margin:.15rem 0}
+.fq small{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.fno{display:flex;align-items:center;gap:8px}
+.fno .ar{flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--ok);white-space:nowrap}
+.fno .ar:after{content:" →"}
+.fend{border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.35;font-size:.95rem}
+.fend small{display:block;font-weight:400;font-size:.82rem;opacity:.9}
+.fend.ok{background:var(--ok-soft);color:var(--ok);border:2px solid var(--ok)}
+.fend.tax{background:var(--warn-soft);color:var(--warn);border:2px solid var(--warn)}
+.fend.start{background:var(--accent-soft);color:var(--ink);border:2px solid var(--accent)}
+.fdn{height:34px;margin-left:30px;border-left:3px solid var(--blue);position:relative}
+.fdn span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:700;color:var(--blue)}
+.fdn:after{content:"";position:absolute;left:-8px;bottom:-2px;border:6.5px solid transparent;border-top:9px solid var(--blue)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:1rem 0}
+.split>div{border-radius:12px;padding:12px 16px;border:2px solid}
+.split .g{border-color:var(--ok);background:var(--ok-soft)}
+.split .r{border-color:var(--warn);background:var(--warn-soft)}
+.split h3{margin:0 0 .4rem;font-size:1rem}
+.split .g h3{color:var(--ok)} .split .r h3{color:var(--warn)}
+.split ul{margin:0;padding-left:1.1rem}.split li{margin:.2rem 0;font-size:.95rem}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:1rem 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ex h3{margin:0 0 .3rem;font-size:1rem}
+.ex p{margin:.2rem 0 .6rem;font-size:.92rem;color:var(--muted)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4rem 0}
+.path i{font-style:normal;font-size:.82rem;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.path i.ok{background:var(--ok-soft);color:var(--ok)} .path i.tx{background:var(--warn-soft);color:var(--warn)}
+.path em{font-style:normal;color:var(--muted);font-size:.8rem}
+.mbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:.5rem 0 .3rem;font-size:.78rem;font-weight:700}
+.mbar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;padding:0 6px}
+.mbar .g{background:#2e8a52}.mbar .r{background:#b84a3e}
+.rz{font-weight:700;font-size:.95rem}.rz.ok{color:var(--ok)}.rz.tx{color:var(--warn)}
+.prep{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:780px;margin:1rem 0}
+.prep div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.4}
+.prep b{display:block;font-size:.92rem;margin-bottom:.15rem}
+@media (max-width:700px){.fs{grid-template-columns:1fr}.fno{margin:8px 0 0 30px}.split,.exg{grid-template-columns:1fr}.prep{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view active" id="v-remit">
+  <div class="prose">
+  <span class="stamp">Checked on 2 December 2026</span>
+  <h1>Case: you transferred money to Thailand to buy property</h1>
+  <p class="lead">Do you owe Thai income tax on it? Follow the chart.</p>
+  <div class="note ok"><p><b>Key point:</b> buying property does not create a tax by itself. Only the part of the transfer that is income earned from 2024, while you were a tax resident, is taxed.</p></div>
+  <h2>Decision chart</h2>
+  </div>
+  <div class="flow">
+    <div class="fend start" style="max-width:520px">You sent money from abroad to buy property</div>
+    <div class="fdn"></div>
+    <div class="fs"><div class="fq"><span class="n">Step 1</span><b>Did you spend 180 days or more in Thailand in the year of the transfer?</b><small>Days add up over the calendar year. <a href="../residency/">Residency</a></small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>you are a non-resident</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 2</span><b>Was the money earned on or after 1 January 2024, in a year when you were a resident?</b><small>Income from before 2024 is protected by Order Por. 162/2566</small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>old money or a non-resident year</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 3</span><b>Is it income: salary, dividends, interest, rent, gain on a sale?</b><small>Not income: savings, return of capital, a loan, a gift within the limit, inheritance</small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>it is capital, not income</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 4</span><b>Do you have an LTR visa exemption?</b><small>Wealthy Global Citizen, Wealthy Pensioner, Work-from-Thailand Professional. <a href="../visas/">Visas and benefits</a></small></div><div class="fno"><span class="ar">Yes</span><div class="fend ok">No tax<small>foreign income is exempt</small></div></div></div>
+    <div class="fdn"><span>No</span></div>
+    <div class="fend tax" style="max-width:520px">Tax at 0–35% on this part only<small>less tax paid abroad under your country's double tax agreement with Thailand</small></div>
+  </div>
+  <div class="prose"><h2>Where the money comes from</h2></div>
+  <div class="split"><div class="g"><h3>✓ Not taxed</h3><ul><li>Savings held in the account on 31.12.2023</li><li>Income earned in a year when you were a non-resident</li><li>Return of capital: the purchase price of an asset you sold</li><li>A loan or mortgage from a foreign bank</li><li>A gift from parents, children or a spouse — up to ฿20 million a year</li><li>A customary gift from others — up to ฿10 million a year</li><li>Inheritance</li></ul></div><div class="r"><h3>✕ Taxed if earned from 2024 in a resident year</h3><ul><li>Salary and bonuses</li><li>Dividends and interest</li><li>Rent from property abroad</li><li>Gain on selling an apartment, shares or a business</li><li>Gifts above the limit — 5% on the excess</li></ul></div></div>
+  <div class="prose"><h2>The cases on the chart</h2></div>
+  <div class="exg">
+    <div class="ex"><h3>Alex: non-resident</h3><p>Bought a condo for ฿6 million in 2026, spent 120 days in Thailand.</p><div class="path"><i class="">120 days</i><em>→</em><i class="ok">Step 1: no</i></div><div class="rz ok">✓ No tax</div></div>
+    <div class="ex"><h3>Maria: old savings</h3><p>Has lived in Phuket since 2023; in 2026 transferred ฿8 million from an account where the money had been since before 2024.</p><div class="path"><i class="">200 days</i><em>→</em><i class="">Step 1: yes</i><em>→</em><i class="ok">Step 2: no — pre-2024</i></div><div class="rz ok">✓ No tax</div></div>
+    <div class="ex"><h3>Anna: mixed transfer</h3><p>Resident in 2025 and 2026. Transferred ฿5 million in 2026.</p><div class="path"><i class="ok">savings → Step 2: no</i><em>→</em><i class="tx">2025 rent → Step 3: yes</i></div><div class="mbar"><span class="g" style="width:60%">฿3M savings</span><span class="r" style="width:40%">฿2M rent</span></div><div class="rz tx">✕ Tax ฿200,000 on the rent: ฿2M − 30% expenses − ฿60,000 allowance = ฿1.34M on the scale</div></div>
+    <div class="ex"><h3>Oliver: sold an apartment abroad</h3><p>Resident in 2025 and 2026. Sold for ฿9 million (bought for ฿6 million), transferred it all in 2026.</p><div class="path"><i class="ok">purchase price → capital</i><em>→</em><i class="tx">gain → income</i></div><div class="mbar"><span class="g" style="width:67%">฿6M capital</span><span class="r" style="width:33%">฿3M gain</span></div><div class="rz tx">✕ Only the ฿3M gain is taxed, with a credit for foreign tax</div></div>
+  </div>
+  <div class="prose"><h2>What to prepare</h2></div>
+  <div class="prep"><div><b>FET form</b>from the bank for transfers of $50,000 or more, or a bank confirmation for smaller amounts</div><div><b>Statement for 31.12.2023</b>for the account holding old savings</div><div><b>Contracts</b>sale of the asset, loan, gift</div><div><b>Tax paid abroad</b>proof of payment</div><div><b>Days in Thailand</b>passport stamps for each year</div><div><b>A separate account</b>do not mix old money with new income</div></div>
+  <div class="prose">
+  <h2>Common mistakes</h2><ul><li>A transfer "for a condo purchase" is not exempt: the origin of the money is what counts.</li><li>The "two-year window" had not become law as of December 2026 — do not rely on it.</li><li>With instalments every payment is a separate transfer, and residency is checked for each year.</li><li>Cash withdrawals and card payments in Thailand with a foreign card also count as bringing money in.</li></ul>
+  <h2>If tax is due</h2><p>You need a tax ID (TIN). The income goes in a PND 90 return by 31 March of the following year (online usually 8 days later). Work it out in the <a href="../pitcalc/">tax calculator</a>. Purchase fees are covered in <a href="../buying/">Buying and fees</a>.</p>
+  <div class="note warn"><p>This is reference information, not tax advice. For a large purchase funded from mixed sources, check the calculation with a tax adviser before you transfer.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>My Thai View</b> is a free reference guide in English and Chinese. Compiled by Lina Lee.<br>
+      The material is based on open official sources; translations are by the compiler. It is for reference only, is not tax or legal advice and does not constitute the provision of services. Primary source: Thailand's Revenue Department, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+    <div class="src"><b>Official resources to check:</b> <a href="https://www.rd.go.th/english/">Revenue Department</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (official publication of laws)</a>, <a href="https://www.krisdika.go.th/">Council of State (texts of laws)</a>, <a href="https://www.dol.go.th/">Department of Lands</a>, <a href="https://www.bot.or.th/">Bank of Thailand</a>, <a href="https://www.dpa.or.th/">Deposit Protection Agency</a>, <a href="https://www.sec.or.th/EN/">Securities and Exchange Commission (SEC)</a>, <a href="https://www.amlo.go.th/">Anti-Money Laundering Office (AMLO)</a>, <a href="https://www.tfac.or.th/">Federation of Accounting Professions (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS Foundation — Thailand profile</a>, <a href="https://www.sso.go.th/">Social Security Office</a>, <a href="https://www.labour.go.th/">Department of Labour Protection and Welfare</a>, <a href="https://www.excise.go.th/">Excise Department</a>, <a href="https://www.customs.go.th/">Customs Department</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Department of Mineral Fuels</a>, <a href="https://www.reic.or.th/">REIC — Real Estate Information Center of the Government Housing Bank</a>.</div>
+  </div>
+</footer>
+
+</body>
+</html>

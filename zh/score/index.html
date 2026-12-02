@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普吉岛房产评分模型：标准、权重与计算器 — 我眼中的泰国</title>
+<meta name="description" content="该模型把选房规则中的七项标准展开为一整套房产的属性和特征——从到海滩的距离、土地证，到与运营方的合同条款和户型——据此为每项标准打分，并汇总为一个总评分。这是普吉岛投资性房产的基础模型：每项标准都有权重，权重合计为100%。">
+<meta property="og:site_name" content="我眼中的泰国">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/score/">
+<link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.info/zh/score/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.info/en/score/">
+<style>#sc .s-row input{padding:8px 4px;text-align:center}@media(max-width:560px){#sc .s-head,#sc .s-row{grid-template-columns:minmax(0,1fr) 44px 44px 44px 44px!important;gap:4px!important}#sc .s-row input{padding:8px 3px}#sc .s-row label{font-size:.92rem!important}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">泰</span>我眼中的泰国</a>
+    <nav class="main" aria-label="栏目">
+      <a href="../">首页</a>
+      <a href="../taxes/" data-group="taxes">税务</a>
+      <a aria-current="page" href="../property/" data-group="property">房产</a>
+      <a href="../banks/" data-group="banks">货币</a>
+      <a href="../tourism/">旅游</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a><a href="../../en/score/" hreflang="en" lang="en">EN</a></nav>
+  </div>
+  <div class="subbar" id="subbar" hidden>
+    <nav class="sub" aria-label="税收">
+      <a href="../taxes/">概览</a>
+      <a href="../residency/">税务居民</a>
+      <a href="../pit/">个人<br>所得税</a>
+      <a href="../pitcalc/">税款<br>计算器</a>
+      <a href="../remit/">案例：<br>汇款购房</a>
+      <a href="../visas/">签证<br>与优惠</a>
+      <a href="../business/">企业</a>
+      <a href="../tfrs/">财务<br>报告准则</a>
+      <a href="../calendar/">税务日历</a>
+      <a href="../glossary/">术语表</a>
+      <a href="../docs/">文件</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop">
+    <nav class="sub" aria-label="房产">
+      <a href="../property/">概览</a>
+      <a href="../invest/">普吉岛<br>投资</a>
+      <a href="../decide/">如何<br>做决定</a>
+      <a href="../check/">核查<br>开发商</a>
+      <a href="../rights/">产权<br>与持有形式</a>
+      <a href="../buying/">购房<br>与费用</a>
+      <a href="../renting/">出租</a>
+      <a href="../exit/">出售<br>与退出</a>
+      <a href="../tokens/">房地产<br>代币</a>
+      <a aria-current="page" href="../score/">评分<br>模型</a>
+      <a href="../yield/">交易<br>收益</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="货币">
+      <a href="../banks/">概览</a>
+      <a href="../moneyflow/">货币<br>循环</a>
+      <a href="../bot/">泰国<br>央行</a>
+      <a href="../banksystem/">银行<br>体系</a>
+      <a href="../bangkokbank/">盘谷<br>银行</a>
+      <a href="../payments/">支付<br>体系</a>
+      <a href="../propertypay/">房产<br>付款</a>
+      <a href="../emoney/">电子<br>货币</a>
+      <a href="../crypto/">加密货币<br>交易所</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="分析">
+      <a href="../analytics/">概览</a>
+      <a href="../consumption/">消费</a>
+      <a href="../focus/">找回<br>注意力</a>
+      <a href="../future/">未来<br>经济</a>
+      <a href="../asi/">ASI<br>过滤器</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-score" data-title="普吉岛房产评分模型：标准、权重与计算器">
+  <div class="prose">
+  <h1 id="calc-score">房产评分模型</h1>
+  <p class="lead">该模型把选房规则中的七项标准展开为一整套房产的属性和特征——从到海滩的距离、土地证，到与运营方的合同条款和户型——据此为每项标准打分，并汇总为一个总评分。这是普吉岛投资性房产的基础模型：每项标准都有权重，权重合计为100%。</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>标准</th><th>权重</th><th style="width:42%">评估什么</th><th>为什么是这个权重</th></tr></thead>
+    <tbody>
+      <tr><td>地段</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>按道路计算到海滩或国际学校的距离</li><li>海拔高度：海啸和洪水风险</li><li>附近的商店、医院、餐厅</li><li>附近的运动设施：健身房、游泳池、网球、高尔夫、泰拳馆</li><li>道路情况和旺季通行时间</li><li>噪音：机场、施工、夜生活</li><li>附近在建的同类项目数量</li></ul></td><td>决定需求、出租潜力和长期吸引力</td></tr>
+      <tr><td>每平方米价格</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>每平方米价格与区域内同类房产均价对比</li><li>价格包含什么：家具、购房税费</li><li>付款条件和分期</li><li>折扣和赠送——基础价格是否被抬高</li></ul></td><td>决定入场成本和竞争力余量</td></tr>
+      <tr><td>开发商与施工质量</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>已交付多少个项目</li><li>其中多少个按期交付、没有延期</li><li>与买家有多少起诉讼</li><li>本地开发商还是有外资参与，在市场上经营多少年</li><li>管理层：由谁、如何决策，是否愿意沟通，能否在自身利益与买家利益之间保持平衡</li><li>在DBD登记处的财务报表</li><li>已交付项目的质量：实地查看、业主评价</li><li>抗震：是否按2区标准设计</li></ul></td><td>影响项目交付、资产质量和额外支出</td></tr>
+      <tr><td>法律清晰度</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>土地证：Chanote还是其他</li><li>Chanote的签发依据：由哪种土地文件转换而来，是否存在被撤销的风险——例如地块位于林地、山坡或海岸线附近</li><li>所有权形式：外国人配额内的永久产权还是租赁产权</li><li>建筑许可和环境影响评估（EIA）</li><li>公寓法人登记</li><li>抵押及其他负担</li><li>合同：期限、违约金、保证，承诺是否写入书面</li></ul></td><td>保护所有权和投入的资本</td></tr>
+      <tr><td>管理与维护</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>酒店运营商：国际品牌还是本地公司，在普吉岛/曼谷经营了多少年</li><li>与运营商的合同：业主收入分成、期限、能否解约</li><li>运营商已在运营项目过去几年的入住率和平均房价——仅作参考；对在建项目而言，任何收益都是预测，而不是事实</li><li>运营商收费：基本管理费、品牌和营销费、家具设备更新储备金</li><li>公共区域管理费，每平方米每月泰铢</li><li>管理公司从租金中抽取的佣金</li><li>维修基金和公寓法人的报告</li><li>业主对管理的评价</li><li>能否更换管理公司</li><li>电费和空调费用：玻璃幕墙和朝西的窗户意味着更多日晒升温和更高的空调电费</li></ul></td><td>决定运营成本、物业运营质量和交房后的收益</td></tr>
+      <tr><td>流动性</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>细分市场：价格越低，销售漏斗越宽；价格越高，买家越少</li><li>知名酒店品牌有助于转售时的需求；如果运营商撤出，房产会贬值</li><li>同类房产多久能卖出</li><li>目前在售的同类房产数量</li><li>是否有空余的外国人配额可供转售</li><li>退出时谁会是买家</li><li>开发商是否允许交房前转售（转让）以及条件</li></ul></td><td>决定能否退出投资以及退出的代价</td></tr>
+      <tr><td>人体工学与功能性</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>户型和房间面积：结构和建筑上的特殊设计不应形成无法使用的边角、凹位和过道——每一平方米您都要用泰铢买单</li><li>采光、通风、湿度</li><li>玻璃幕墙：在热带地区并不实用——窗边过热闷热、家具和装修被晒褪色、隐私性差、高空清洗费用高；应降低人体工学得分</li><li>隔音：将其作为中高端以上细分市场房产的特征来评估</li><li>储物空间</li><li>停车位、阳台</li><li>景观：在周边都已建成、景观得以保留时再评估；旁边的空地意味着新建筑可能挡住景观</li></ul></td><td>影响房产对租客和买家的吸引力</td></tr>
+      <tr><td><b>合计</b></td><td><b>100%</b></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+  <p><b>为什么法律清晰度占20%。</b> 它不只是一项评分标准，而是房产能否进入考虑范围的前提条件。再好的地段、再有吸引力的价格和再高的测算收益，也弥补不了土地权利、许可文件或所有权合法性方面的问题。因此，法律风险不仅要打分，还要按“一票否决”原则检查。</p>
+  <p><b>如何评分。</b> 每项标准按1到10分评分：1–2分——严重不足；3–4分——低于市场水平；5–6分——符合市场水平；7–8分——优于大多数竞争对手；9–10分——具有突出优势。总评分等于各项得分乘以权重之和： <b>S = Σ（权重 × 得分）/ 100</b>。例如，地段得8分、权重20%，计入总分1.6分。</p>
+  <p class="rule-box"><b>规则1：</b> 总分高也弥补不了致命缺陷。一处房产可能得到8.5分（满分10分），却存在未解决的法律问题——这样的房产不能推荐购买。</p>
+  <p class="rule-box"><b>规则2：</b> 权重取决于投资策略。用于出租时，地段、价格和管理最重要；用于转售时——价格、流动性和地段；用于长期保值时——法律清晰度、地段和开发商；用于自住时——地段、人体工学和施工质量。</p>
+  <p class="rule-box"><b>规则3——法律准入：</b>评估分两个阶段。首先是准入：如果发现重大法律风险——土地权利存疑、缺少必要许可、无法合法登记产权——该房产即为“未通过准入”，不计算总分，即使其他标准能得9分。只有通过准入的房产才按七项标准评分；此时法律清晰度的权重反映的是已确认干净的产权质量：永久产权或租赁产权、配额、EIA、合同条款。</p>
+  <p class="rule-box"><b>规则4——可信度：</b>同样是8分，如果一处房产经过文件核查，另一处只根据宣传资料打分，含义并不相同。因此请为每项得分标明依据：<b>A</b>——文件和独立核查；<b>B</b>——部分证实，有独立来源；<b>C</b>——主要依据开发商的说法；<b>D</b>——营销承诺。模型会在总分旁显示整体可信度。缺少信息不等于中等分数：没有数据时请谨慎打分并标为D。</p>
+  <p>选择策略并为您的房产打分，模型会计算总分。各策略的权重仅供参考，您可以修改。</p>
+  </div>
+  <div class="prose">
+  <h2 id="score-data">地段：半自动计算得分</h2>
+  <p>您的策略决定您的地段：海边和/或学校和/或运动。只需填写一项：输入到海滩的米数后，学校一栏会自动清空，反之亦然。地段得分会自动填入计算器，您随时可以手动修改。</p>
+  <p class="rule-box"><b>地段的帕累托法则：</b> 80%的得分取决于到您最看重的目标的距离：海滩、学校或运动设施（最高8分，满分10分）。20%是其他所有因素的总和：周边环境的加分和扣分（最高2分）。海边低洼扣分单独计算——这是对风险的修正，而不是对便利性的评价。</p>
+  </div>
+  <style>.sd-g select,.sd-g input:not([type=checkbox]){width:100%;box-sizing:border-box}.sd-g{min-width:0;border:0;border-radius:10px;background:color-mix(in srgb,var(--c) 45%,transparent);padding:10px 12px 4px;margin:0 0 12px}.sd-g legend{background:var(--c);border-radius:7px;padding:4px 10px;font-weight:600}.sd-out{font-size:.92rem;margin:-4px 0 8px;min-height:1px}@media(max-width:640px){.sd-vs{grid-template-columns:1fr!important}.sd-vs>div:nth-child(2){text-align:center;padding:4px 0 10px!important}}</style>
+  <div class="calc" id="sd">
+    <fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">请输入数据</legend>
+      <div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+      <div class="sd-vs" style="display:grid;grid-template-columns:1fr;gap:0;align-items:start">
+        <div>
+          <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#b9ebe4;border-radius:7px;padding:6px 14px">海边</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end">
+            <div class="f"><label for="d-sea">到海滩的距离，米——按道路计算，而非直线距离</label><input id="d-sea" type="number" min="0" step="50" inputmode="numeric"></div>
+            <div class="f"><label for="d-elev">海拔高度，米</label><input id="d-elev" type="number" min="0" step="1" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+        <div>
+          <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f8c8d8;border-radius:7px;padding:6px 14px">学校 / 运动</span></div>
+          <div class="f"><label for="d-school">到国际学校或运动设施的距离，米——按道路计算</label><input id="d-school" type="number" min="0" step="50" inputmode="numeric"></div>
+        </div>
+      </div>
+      </div><div style="margin:0">
+        <div style="font-weight:700;letter-spacing:.04em;text-align:center;margin:0 0 8px"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">周边环境</span></div>
+        <div style="display:grid;grid-template-columns:1fr;gap:6px">
+          <div><div style="font-size:.88rem;color:var(--muted);margin-bottom:6px">每勾选一项 +0.5分</div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p0" class="e-plus" style="margin-top:4px;width:auto">小区有游泳池</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p1" class="e-plus" style="margin-top:4px;width:auto">周边已全部建成</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p2" class="e-plus" style="margin-top:4px;width:auto">步行可达咖啡馆、餐厅和商店</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p3" class="e-plus" style="margin-top:4px;width:auto">15分钟车程内有医院或诊所</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p4" class="e-plus" style="margin-top:4px;width:auto">共享办公 / 儿童俱乐部</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p5" class="e-plus" style="margin-top:4px;width:auto">停车位</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p6" class="e-plus" style="margin-top:4px;width:auto">健身房</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-p7" class="e-plus" style="margin-top:4px;width:auto">桑拿</label></div>
+          <div><div style="font-size:.88rem;color:var(--muted);margin-bottom:6px">减分项</div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-cons" class="e-minus" style="margin-top:4px;width:auto">附近正在建造类似项目（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-noise" class="e-minus" style="margin-top:4px;width:auto">噪音：机场、施工、夜生活（−0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="e-trash" class="e-minus" style="margin-top:4px;width:auto">通往小区的道路堆满垃圾（−1.5）</label></div>
+        </div>
+      </div>
+      </div>
+      <div class="sd-out" id="o-loc" style="margin-top:8px"></div>
+      <div id="loc-help" hidden style="font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);margin-top:6px;padding-top:10px">
+        <p style="margin:0 0 8px">海边、学校和运动设施使用同一距离评分标准：300米以内——8分；600米以内——7分；1公里以内——6分；3公里以内——5分；5公里以内——4分；超过5公里——3分。周边环境勾选项最多再加2分——每项0.5分。扣分项：附近在建同类项目——−1分，噪音——−0.5分。总分最高10分，最低1分。</p>
+        <div id="loc-help-sea" hidden>
+          <p style="margin:0 0 8px">海拔高度是一项反向修正：地块越低、离海越近，扣分越多。两者是非线性关系——海拔越接近海平面，扣分增长越快： <b>扣分 = 4 × e<sup>−海拔/4</sup> × k</b>，其中k取决于到海滩的距离：300米以内——1；600米以内——0.8；1公里以内——0.6；2公里以内——0.4；3公里以内——0.25；更远——0.15。结果四舍五入到0.5，最低为1分。</p>
+          <div style="overflow-x:auto;margin:0 0 8px"><table style="border-collapse:collapse;font-size:.88rem;min-width:420px">
+            <thead><tr><th style="text-align:left;padding:4px 10px 4px 0">海拔</th><th style="text-align:left;padding:4px 10px">海边（300米以内）</th><th style="text-align:left;padding:4px 10px">距海1公里</th><th style="text-align:left;padding:4px 10px">距海3公里</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:3px 10px 3px 0">0米</td><td style="padding:3px 10px">−4</td><td style="padding:3px 10px">−2,5</td><td style="padding:3px 10px">−1</td></tr>
+              <tr><td style="padding:3px 10px 3px 0">2米</td><td style="padding:3px 10px">−2,5</td><td style="padding:3px 10px">−1,5</td><td style="padding:3px 10px">−0,5</td></tr>
+              <tr><td style="padding:3px 10px 3px 0">5米</td><td style="padding:3px 10px">−1</td><td style="padding:3px 10px">−0,5</td><td style="padding:3px 10px">−0,5</td></tr>
+              <tr><td style="padding:3px 10px 3px 0">10米</td><td style="padding:3px 10px">−0,5</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td></tr>
+              <tr><td style="padding:3px 10px 3px 0">20米及以上</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td></tr>
+            </tbody>
+          </table></div>
+          <p style="margin:0 0 8px;color:var(--ink)"><b>重要提示：</b> 距海滩300米得8分，并不意味着住在海边总是好的。在低洼地区——海拔5米以下——最好完全不要住在海边：这里是海啸和洪水风险区。请查看 <a href="../tourism/#tsunami">普吉岛海拔地图</a> （“旅游”页面）。</p>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+<style>#loc-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#loc-panel h2{font-size:1.1rem;margin:0 0 6px}#loc-panel .prose{max-width:none}#loc-panel .prose p{font-size:.92rem}#loc-panel input[type=number]{background:#fff}#loc-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#loc-panel .loc-2col{grid-template-columns:1fr!important}#loc-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#loc-panel #sd{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#liq-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#liq-panel h2{font-size:1.1rem;margin:0 0 6px}#liq-panel .prose{max-width:none}#liq-panel .prose p{font-size:.92rem}#liq-panel select{background:#fff}#liq-panel input[type=number]{background:#fff}#liq-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#liq-panel .loc-2col{grid-template-columns:1fr!important}#liq-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#liq-panel #sdl{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#pr-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#pr-panel h2{font-size:1.1rem;margin:0 0 6px}#pr-panel .prose{max-width:none}#pr-panel .prose p{font-size:.92rem}#pr-panel select{background:#fff}#pr-panel table input,#pr-panel table select{padding:4px 6px;font-size:.88rem}#pr-panel input[type=number]{background:#fff}#pr-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#pr-panel .loc-2col{grid-template-columns:1fr!important}#pr-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#pr-panel #sdp{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#mg-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#mg-panel h2{font-size:1.1rem;margin:0 0 6px}#mg-panel .prose{max-width:none}#mg-panel .prose p{font-size:.92rem}#mg-panel select{background:#fff}#mg-panel input[type=number]{background:#fff}#mg-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#mg-panel .loc-2col{grid-template-columns:1fr!important}#mg-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#mg-panel #sdm{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#erg-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#erg-panel h2{font-size:1.1rem;margin:0 0 6px}#erg-panel .prose{max-width:none}#erg-panel .prose p{font-size:.92rem}#erg-panel select{background:#fff}#erg-panel input[type=number]{background:#fff}#erg-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#erg-panel .loc-2col{grid-template-columns:1fr!important}#erg-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#erg-panel #sde{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#erg-panel .e-adj{accent-color:#2e9e4f}</style>
+  <div id="liq-src" hidden>
+  <div class="prose"><h2 id="liq-data">流动性：得分半自动计算</h2>
+  <p>流动性回答三个问题：可以卖给谁、找到买家有多容易、能以什么条件出售。如果市场上有数百套同类房源、需求疲弱且合同限制转售，低价并不能保证流动性。得分由五个加权板块组成；没有数据的板块不扣分，而是不计入计算——但评估的可靠性会降低。得分会自动填入计算器，您随时可以手动调整。</p></div>
+  <div class="calc" id="sdl"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">请输入数据</legend>
+    <div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">价格区间 · 30%</span></div>
+      <div class="f"><label for="l-price">房产价格（泰铢）</label><input id="l-price" type="number" min="1000000" step="any" inputmode="decimal"></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">300万泰铢以内——8；600万以内——7；1200万以内——6；2500万以内——5；5000万以内——4；更高——3。</span>
+      <div class="f"><label for="l-buy">买家范围</label><select id="l-buy"><option value="">— 不清楚 —</option><option value="1">广：泰国人、外国人、投资者和自住者（+1）</option><option value="0">中等（0）</option><option value="-1">窄（−1）</option></select></div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">需求与竞争 · 25%</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="l-an">在售同类房源数量</label><input id="l-an" type="number" min="0" step="any" inputmode="decimal"></div><div class="f"><label for="l-sl">每月同类房源成交量</label><input id="l-sl" type="number" min="0" step="any" inputmode="decimal"></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">供应月数 = 在售数量 ÷ 每月成交量：3个月以内——10；6以内——8；9以内——6；12以内——4；更多——2。请统计同一价格区间、区域和产权类型的可比房产。</span>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">销售速度 · 10%</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="l-sell">同类房源实际售出时间，月</label><input id="l-sell" type="number" min="0" step="any" inputmode="decimal"></div><div class="f"><label for="l-disc">相对初始价格的折扣，%</label><input id="l-disc" type="number" min="0" step="any" inputmode="decimal"></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">时间：3个月以内——10；6以内——8；9以内——6；12以内——4；更多——2。折扣5–15%——−1，超过15%——−2。请按实际成交而非挂牌统计。</span>
+    </div><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f0d9df;border-radius:7px;padding:6px 14px">转售权 · 20%</span></div>
+      <div class="f"><label for="l-resale">合同约定的交房前转让</label><select id="l-resale"><option value="">— 不清楚 —</option><option value="1">允许且无手续费（+1）</option><option value="0.5">允许，手续费合理（+0.5）</option><option value="0">允许但限制较多（0）</option><option value="-2">禁止（−2；对“转售”策略为一票否决）</option></select></div>
+      <div class="f"><label for="l-quota">外国人配额</label><select id="l-quota"><option value="">— 不清楚 —</option><option value="1">有空余（+1）</option><option value="-1.5">已用完（−1.5）</option></select></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-cj" id="l-unc" data-v="-1" style="margin-top:4px;width:auto">产权转移条件不明确（−1）</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">基础8分。配额用完会缩小买家范围，但并不禁止出售：泰国公民可以购买。禁止交房前转让并不意味着不能出售已建成的房产。</span>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">退出时的吸引力 · 15%</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-brand" data-v="1" style="margin-top:4px;width:auto">知名品牌且拥有有效使用权（+1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-opr" data-v="1" style="margin-top:4px;width:auto">运营商在运营且业绩有据可查（+1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-model" data-v="1" style="margin-top:4px;width:auto">清晰的租金收入模式（+1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-link" data-v="-1" style="margin-top:4px;width:auto">运营商与开发商关联，退出条件不透明（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-dep" data-v="-1" style="margin-top:4px;width:auto">价值高度依赖品牌的保留（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="l-ci" id="l-nobuy" data-v="-2" style="margin-top:4px;width:auto">没有明确的最终买家（−2）</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">基础6分。买家想要这套房产，不应只是因为外立面上的品牌。</span>
+    </div></div>
+    <div class="sd-out" id="o-liq" style="margin-top:8px"></div>
+  </fieldset></div>
+  </div>
+  <div id="erg-src" hidden>
+  <div class="prose"><h2 id="erg-data">人体工学：得分半自动计算</h2>
+  <p>起点是该户型的标准面积。如果卧室数量相同而面积超过标准，多出的面积通常变成了无用的角落、壁龛、过道，或不成直角的非标准户型——而每一平方米都要用泰铢买单。得分会自动填入计算器，您随时可以手动调整。外立面、窗户、露台、停车位、健身房、桑拿和景观只是对布局得分的修正。</p></div>
+  <div class="calc" id="sde"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">请输入数据</legend>
+    <div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">户型布局</span></div>
+      <div class="f"><label for="e-type">户型</label><select id="e-type"><option value="">— 请选择 —</option><option value="24-30">开间（标准24–30平方米）</option><option value="33-37">一居室（标准33–37平方米）</option><option value="55-70">两居室（标准55–70平方米）</option><option value="71-85">三居室（标准71–85平方米）</option></select></div>
+      <div class="f"><label for="e-area">面积，平方米</label><input id="e-area" type="number" min="10" step="any" inputmode="decimal"></div>
+      <p style="font-size:.88rem;color:var(--muted);margin:0 0 8px">按超出标准的幅度评分：符合标准——8分；超出10%以内——7分；20%以内——6分；35%以内——5分；更多——4分。</p>
+    </div><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">加分与扣分</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="e-adj" id="e-glass" data-v="-1" style="margin-top:4px;width:auto">玻璃幕墙（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="e-adj" id="e-west" data-v="-0.5" style="margin-top:4px;width:auto">朝西的窗户没有遮阳（−0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="e-adj" id="e-balc" data-v="0.5" style="margin-top:4px;width:auto">露台 / 阳台（+0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="e-adj" id="e-view" data-v="0.5" style="margin-top:4px;width:auto">不会被周边建筑遮挡的景观（+0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="e-adj" id="e-lot" data-v="-0.5" style="margin-top:4px;width:auto">旁边有空地——景观可能被新建筑挡住（−0.5）</label>
+    </div></div>
+    <div class="sd-out" id="o-erg" style="margin-top:8px"></div>
+  </fieldset></div>
+  </div>
+  <div id="mg-src" hidden>
+  <div class="prose"><h2 id="mg-data">管理与维护：得分半自动计算</h2>
+  <p>好品牌本身并不能保证收益：合同条款、管理的真实经济效益以及减少净收入的费用更为重要。得分由五个加权板块组成；如果没有数据，该板块按最低分计算——未知本身也是风险。得分会自动填入计算器，您随时可以手动调整。</p></div>
+  <div class="calc" id="sdm"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">请输入数据</legend>
+    <div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">运营商 · 15%</span></div>
+      <div class="f"><label for="m-op">运营商在普吉岛/曼谷的经验</label><select id="m-op"><option value="2" data-unk="1">— 不清楚 —（2）</option><option value="10">10年以上（10）</option><option value="8">7–10年（8）</option><option value="6">4–6年（6）</option><option value="4">2–3年（4）</option><option value="2">不足2年或没有在运营的项目（2）</option></select></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">没有本地经验的国际品牌不能得满分。</span>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">收益 · 25%</span></div>
+      <div class="f"><label for="m-ry">运营商现有项目的数据</label><select id="m-ry"><option value="2" data-unk="1">— 只有预测或承诺 —（2）</option><option value="10">有3年及以上的财务报告证实（10）</option><option value="6">有1–2年的数据证实（6）</option><option value="4">有数据，但项目不可比（4）</option></select></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="m-occ">入住率，%</label><input id="m-occ" type="number" min="0" max="100" step="any" inputmode="decimal"></div><div class="f"><label for="m-adr">平均房价，泰铢</label><input id="m-adr" type="number" min="0" step="any" inputmode="decimal"></div></div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">透明度 · 10%</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c5" id="m-fund" style="margin-top:4px;width:auto">设有维修基金，余额清楚</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c5" id="m-rep" style="margin-top:4px;width:auto">公寓法人公开预算和财务报告</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c5" id="m-rev" style="margin-top:4px;width:auto">业主对管理评价良好</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">每项为该板块加3分（基础1分，最高10分）。</span>
+    </div><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f0d9df;border-radius:7px;padding:6px 14px">合同 · 25%</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c2" id="m-share" style="margin-top:4px;width:auto">业主获得扣除订房平台佣金后收入的60%及以上</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c2" id="m-term" style="margin-top:4px;width:auto">合同可以无违约金解除</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c2" id="m-swap" style="margin-top:4px;width:auto">可以更换物业管理公司</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c2" id="m-own" style="margin-top:4px;width:auto">家具、设备和客户资源归业主所有</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">每项为该板块加2分（基础2分，最高10分）。</span>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">费用 · 25%</span></div>
+      <div class="f"><label for="m-fee">公共区域管理费，泰铢/平方米/月</label><input id="m-fee" type="number" min="0" step="any" inputmode="decimal"></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">50泰铢以内——10；70以内——8；90以内——6；120以内——4；更高——2</span>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c4" id="m-brand" data-v="-1" style="margin-top:4px;width:auto">单独收取品牌和营销费（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c4" id="m-ffe" data-v="-1" style="margin-top:4px;width:auto">家具设备储备金超过收入的3%（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="m-c4" id="m-elec" data-v="-2" style="margin-top:4px;width:auto">玻璃幕墙或朝西的窗户且无遮阳（−2）</label>
+    </div></div>
+    <div id="m-mix" hidden style="margin-top:6px"><div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#b8e994;border-radius:7px;padding:6px 14px">业主自住</span></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">仅适用于“出租＋自住”策略。</span><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" id="m-xown" style="margin-top:4px;width:auto">与运营方的合同禁止或限制业主在旺季入住（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" id="m-gar" style="margin-top:4px;width:auto">业主自住期间保证收益不适用</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" id="m-lic" style="margin-top:4px;width:auto">该楼盘没有短租所需的酒店执照</label></div>
+    <div class="sd-out" id="o-mg" style="margin-top:8px"></div>
+  </fieldset></div>
+  </div>
+  <div id="pr-src" hidden>
+  <div class="prose"><h2 id="pr-data">每平方米价格：得分半自动计算</h2>
+  <p>模型将房产每平方米价格与同类房产的加权平均价进行比较：6分为市场价，更高表示价格优势，更低表示多付了钱。在此输入的价格和面积会自动带入下方的“流动性”和“人体工学”部分。得分会自动填入计算器，您随时可以手动调整。</p></div>
+  <div class="calc" id="sdp"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">请输入数据</legend>
+    <div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f1e2cb;border-radius:7px;padding:6px 14px">房产</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="p-price">公寓价格，฿</label><input id="p-price" type="number" min="1000000" step="any" inputmode="decimal"></div><div class="f"><label for="p-area">面积，平方米</label><input id="p-area" type="number" min="10" step="any" inputmode="decimal"></div></div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">市场参照</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="p-med">同类房产加权平均价，฿/平方米——一手市场</label><input id="p-med" type="number" min="0" step="any" inputmode="decimal"><span id="p-med-i" style="font-size:.82rem;color:var(--muted)"></span></div><div class="f"><label for="p-med2">同类房产加权平均价，฿/平方米——二手市场</label><input id="p-med2" type="number" min="0" step="any" inputmode="decimal"><span id="p-med2-i" style="font-size:.82rem;color:var(--muted)"></span></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">得分按一手市场计算，并与二手市场比较：交房后，这套公寓本身就成了二手房。价格比二手市场高10–25%扣1分，高25%以上扣2分；对“转售”策略而言，高出25%以上为一票否决因素。如果未填写一手市场，则按二手市场计算得分。</span>
+      <div class="f"><label for="p-src">数据来源</label><select id="p-src"><option value="0">挂牌价</option><option value="1">成交价</option><option value="2">混合</option></select></div>
+      <div class="f"><label for="p-date">数据收集日期</label><input id="p-date" type="date"></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">请比较位置、产权形式、建设阶段和特征相近的房产。使用具体公寓的价格，而不是广告中的“起价”。面积要按同一口径计算：在泰国，面积常常包含阳台。</span>
+      <p style="font-size:.88rem;color:var(--muted);margin:0 0 8px">评分标准：低于市场20%以上——9；10–20%——8；5–10%——7；±5%——6；高于市场5–10%——5；10–20%——4；20–35%——3；更高——2。</p>
+    </div><div>
+      <div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">价格修正</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-off" data-v="-0.5" style="margin-top:4px;width:auto">楼盘仍在建，价格却与附近现房相同（−0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-lease" data-v="-1" style="margin-top:4px;width:auto">租赁产权（30年租约）却按永久产权（所有权）定价（−1）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-furn" data-v="0.5" style="margin-top:4px;width:auto">价格包含优质家具，无需另行购买（+0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-adv" data-v="0.5" style="margin-top:4px;width:auto">有值得多付钱的地方：高楼层、景观、窗户不朝西、装修好——且您亲眼见过（+0.5）</label>
+      <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">付款条件</span></div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-inst" data-v="0.5" style="margin-top:4px;width:auto">分期付款与施工进度挂钩（+0.5）</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input type="checkbox" class="p-adj" id="p-extra" data-v="-0.5" style="margin-top:4px;width:auto">过户登记费和税费由买方承担（−0.5）</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">分期付款并不会降低公寓的市场价值——它改善的是购买条件，因此单独计算。</span>
+    </div></div>
+    <div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">同类房产</span></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">请输入5–10套相似的公寓。计算器只选取与本房产处于同一到海滩距离区间的房产（300米以内、600米、1公里、3公里、5公里、更远），并按市场分别计算加权平均价：总价之和 ÷ 面积之和。结果会自动填入上方字段，可以手动修改。</span><div style="overflow-x:auto"><table style="width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:.88rem"><colgroup><col style="width:22%"><col style="width:13%"><col style="width:15%"><col style="width:17%"><col style="width:15%"><col style="width:18%"></colgroup><thead><tr><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">价格，฿</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">面积，平方米</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">到海滩，米</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">市场</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">฿/平方米</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">计入</th></tr></thead><tbody><tr><td style="padding:2px"><input id="c-p0" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a0" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d0" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m0" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm0" style="padding:2px 4px"></td><td id="c-st0" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p1" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a1" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d1" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m1" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm1" style="padding:2px 4px"></td><td id="c-st1" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p2" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a2" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d2" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m2" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm2" style="padding:2px 4px"></td><td id="c-st2" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p3" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a3" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d3" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m3" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm3" style="padding:2px 4px"></td><td id="c-st3" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p4" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a4" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d4" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m4" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm4" style="padding:2px 4px"></td><td id="c-st4" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p5" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a5" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d5" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m5" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm5" style="padding:2px 4px"></td><td id="c-st5" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p6" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a6" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d6" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m6" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm6" style="padding:2px 4px"></td><td id="c-st6" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p7" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-a7" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><input id="c-d7" type="number" min="0" step="any" inputmode="decimal" style="width:100%"></td><td style="padding:2px"><select id="c-m7" style="width:100%"><option value="2">二手</option><option value="1">一手</option></select></td><td id="c-pm7" style="padding:2px 4px"></td><td id="c-st7" style="padding:2px 4px"></td></tr></tbody></table></div><span id="c-note" style="font-size:.85rem;color:#b9770e;display:block;margin:4px 0 0"></span>
+    <div class="sd-out" id="o-pr" style="margin-top:8px"></div>
+  </fieldset></div>
+  </div>
+  <div class="calc" id="sc">
+    <div>
+      <div class="f"><label for="s-strat" style="font-size:1.9rem;font-weight:700;line-height:1.2"><mark style="display:block;width:100%;box-sizing:border-box;background:#b8e994;color:inherit;padding:.1em .4em;border-radius:.35em">策略</mark></label><select id="s-strat">
+        <option value="base">基础模型</option>
+        <option value="rent">出租</option>
+        <option value="mix">出租＋自住</option>
+        <option value="resale">转售</option>
+        <option value="keep">长期保值</option>
+        <option value="live">自住</option>
+      </select></div>
+      <div id="s-basenote" style="font-size:.88rem;color:var(--muted);margin:-4px 0 8px">（目标尚未确定）</div>
+      <div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>标准</span><span>得分</span><span>权重，%</span><span>加权分</span><span title="A / B / C / D">可信度</span></div>
+      <div id="s-rows"></div>
+      <div class="f chk" style="margin-top:6px"><input type="checkbox" id="s-stop"><label for="s-stop" style="font-weight:400">存在未解决的法律问题（一票否决）</label></div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="big num" id="s-total" style="line-height:1.2;margin-top:-14px">0</div>
+      <div style="color:var(--muted);font-size:.9rem">（房产总评分）</div>
+      <div id="s-rel" style="font-size:.9rem;margin:.15rem 0 .1rem"></div>
+      <div style="margin:.2rem 0 .2rem" id="s-verdict">—</div>
+      <div style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem">高分是购买的必要条件，但不是充分条件。</div>
+      <div id="s-contrib"></div>
+      <div class="row"><span>权重合计</span><span id="s-wsum">100%</span></div>
+      <div id="s-warn" style="margin-top:.8rem;font-size:.9rem"></div>
+      <div id="ai-prompt" style="margin:16px 0 0;padding:12px 14px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">AI提示词：与它一起学习，或快速计算</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">请先选择策略——策略及其权重会自动写入提示词。然后将其粘贴到任意AI聊天工具（ChatGPT、Claude、DeepSeek），并附上房产的宣传册、链接或截图——AI会先自行通过公开来源核查项目（EIA登记库、法院、新闻——聊天中需开启网络搜索），再按此模型评分，并询问缺少的信息。请核对结果：AI可能出错。</p><p style="margin:0 0 10px;font-size:.92rem">请先自己尝试为房产打分，再与AI核对：差异是最有价值的部分——正是在那里您能学到东西。</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">自己学习——AI作为导师</button><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer">快速计算</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">显示提示词全文</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">提示词代码：MYTHAIVIEW-SCORE-6 · https://mythaiview.info/zh/score/?campaign=prompt
+
+你是普吉岛房地产分析师。请按照“我眼中的泰国”的模型（mythaiview.info/zh/score/）评估这处房产。以下是该模型的全部规则。请严格按规则计算，不要编造数据。
+如果你无法使用网络搜索，请在回答开头说明，并且法律清晰度和开发商两项不超过5分。
+
+第1步：收集数据
+尽量从我提供的资料（宣传册、链接、截图、合同）中获取信息。然后完成第1A步，之后再用一个清单问我仍然缺少的内容：
+— 策略：基础 / 出租 / 出租＋自住 / 转售 / 长期保值 / 自住；
+— 价格（泰铢）；面积（平方米）；户型（开间、1、2、3居室）；
+— 沿道路到海滩的距离（米）（或到国际学校/运动设施）；海拔（米）；
+— 土地证类型、产权形式（外国人配额内的永久产权 / 租赁产权）、外国人配额是否还有剩余；
+— 运营方、与其签订的合同、公共区域费（泰铢/平方米/月）；
+— 交房前是否允许转让（转售）。
+如果我回答“不知道”，请按第3步中关于未知数据的规则处理，并在回答中注明。
+
+第1A步：提问前先自行核查
+通过公开来源核查项目。用英文、泰文和中文搜索，按项目名称和开发商公司名称（包括泰文写法）查找。
+1. EIA — ONEP Smart EIA Plus 登记库（eia.onep.go.th）：以“项目业主”查找开发商，列出其全部报告：编号、名称、类型（อาคารชุด — 公寓，或 โรงแรม — 酒店）、批准函编号和日期、地址。与项目核对：类型、地址、单位数量。如果没有该项目的报告，或类型不符（销售的是公寓，EIA却是酒店），即为法律风险。
+2. 法人 — 泰国公司的注册日期和注册号（DBD；ONEP中也有该编号）。如果宣传中写的年份更早，请注明那是集团的年份，而不是泰国法人的。
+3. 纠纷和违规 — 在新闻中搜索（The Phuket News、The Thaiger、Khao Phuket、Bangkok Post）：“项目名称 + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint”，泰文“ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง”。列出：谁在投诉、投诉什么、在哪个法院或机构、已决定什么、尚未解决什么、最新报道日期。
+4. 卖方提供的文件信息 — Chanote编号、地块面积、建筑许可编号和日期：从房源和宣传册中收集，在拿到文件前标注“中介所述”。如有Chanote编号，建议在 LandsMaps（landsmaps.dol.go.th）核查地块：位置、面积、地形。
+5. 差异 — 比较至少三个房源网站的数据（单位数量、楼层、交房日期、公共区域费、到海滩距离）。每处差异单独列出。
+6. 可比房源 — 为第2项标准查找同一海滩距离区间内的真实房源：一手市场、二手市场，以及交房不超过5年的现房。只使用带链接的房源。
+核查规则：
+— 官方来源（ONEP、DBD、法院、土地厅）优先于中介；中介优先于开发商宣传。
+— 未结的诉讼、ONEP或其他机构的调查、对建筑许可是否有效存疑、EIA类型不符 — 属于“有条件一票否决”：在我提供问题已解决的文件之前，法律清晰度不超过2分。
+— 无法在线核查的内容（Chanote签发依据、抵押负担、许可是否有效），请直接写“需请律师在土地厅/地方政府核实”，而不是“未发现问题”。
+— 搜索中没有负面信息不能证明项目没有问题；请如实说明。
+
+第2步：评分标准和权重
+每项标准打1到10分：1–2 极差；3–4 低于市场水平；5–6 市场水平；7–8 优于大多数；9–10 突出优势。总分 S = Σ（权重 × 得分）/ 100。
+
+权重，%（地段 / 每平方米价格 / 开发商 / 法律清晰度 / 管理 / 流动性 / 人体工学）：
+— 基础：20 / 20 / 10 / 20 / 10 / 10 / 10
+— 出租：25 / 20 / 10 / 15 / 20 / 5 / 5
+— 出租＋自住：25 / 15 / 15 / 15 / 15 / 5 / 10
+— 转售：20 / 25 / 10 / 15 / 5 / 20 / 5
+— 长期保值：20 / 10 / 20 / 30 / 5 / 10 / 5
+— 自住：25 / 10 / 20 / 15 / 5 / 5 / 20
+
+第3步：如何打分
+
+1. 地段。沿道路到主要目的地（海滩或学校/运动设施）的距离：300米以内 — 8；600米以内 — 7；1公里以内 — 6；3公里以内 — 5；5公里以内 — 4；更远 — 3。
+以下每项加0.5分（最多加2分）：小区内有泳池；周边已全部建成；步行可达咖啡馆和商店；15分钟车程内有医院/诊所；共享办公/儿童俱乐部；停车位；健身房；桑拿。
+减分项：附近正在建类似项目 −1；噪音（机场、施工、夜生活）−0.5；进出道路堆满垃圾 −1.5。
+附近同类项目没有的独特配套加1分（例如人工海浪/冲浪池）；计入同一个+2上限。
+低洼地扣分：4 × e^(−海拔/4) × k，k按到海滩的距离：300米以内 — 1；600米以内 — 0.8；1公里以内 — 0.6；2公里以内 — 0.4；3公里以内 — 0.25；更远 — 0.15。四舍五入到0.5。海边海拔低于5米属于海啸风险区，请直接指出。结果在1到10之间。
+
+2. 每平方米价格。将房产的每平方米价格与同一海滩距离区间内可比房源的加权平均价（总价之和 ÷ 面积之和）比较。比市场便宜20%以上 — 9；便宜10–20% — 8；便宜5–10% — 7；±5% — 6；贵5–10% — 5；贵10–20% — 4；贵20–35% — 3；更贵 — 2。
+按一手市场打分，并与二手市场比较：高于二手市场10–25% — −1，超过25% — −2；对于“转售”策略，超过25%为一票否决。
+调整项：租赁产权按永久产权定价 −1；价格含优质家具 +0.5；有值得多付钱的地方（高楼层、景观、窗户不朝西）+0.5；按施工阶段分期付款 +0.5；过户登记费和税费由买方支付 −0.5。
+每组可比房源（一手、二手、现房）请注明：找到N条房源、加权平均价（泰铢/平方米）、来源。如果某组找到的房源少于3条，且我没有自己的可比房源，请使用本站参考价（西海岸，2026年11月，泰铢/平方米）：
+一手 — 300米以内：208,790；600米以内：192,185；1公里以内：152,533；3公里以内：144,926；
+二手 — 600米以内：142,687；1公里以内：71,082；3公里以内：84,463。
+请提醒：这是基于小样本的参考，其中二手房主要是旧楼。
+与现房比较（适用于在建房产）。在建房产应比现房可比房源的加权平均价便宜：距交房每年至少5%，且总计不少于10%。
+— 折让低于该标准 — −0.5。
+— 每平方米价格等于或高于现房 — 一票否决：现房现在就能买到，没有施工风险和预付款。
+— 列出价格最接近的现房作为替代选择：项目、价格、面积、每平方米价格、交房年份、链接。
+— 对于包含出租的策略，说明买家在施工期间损失的收入：距交房年数 × 现房可比房源的年收入。这是预测；如无收入数据，请如实说明。
+— 找到的现房可比房源少于3条 — 视为未完成核查：写“无数据”，不按此规则一票否决，并降低可信度。
+
+3. 开发商和施工质量。按以下方面打1–10分：已交付多少项目、其中多少按时交付；与买家和周边居民的诉讼纠纷；泰国法人的从业年限；DBD登记处的财务报表；已交付项目的质量和业主评价；抗震性（按2区标准设计）。没有数据 — 不超过5分。
+
+4. 法律清晰度。土地证（Chanote或其他）及其签发依据（林地、山坡、海岸线 — 有被撤销的风险）；配额内永久产权或租赁产权；建筑许可和EIA（报告类型与项目一致）；公寓注册；抵押和其他负担；诉讼和机构调查（见第1A步）；合同：期限、违约金、保证、书面承诺。
+任何未解决的法律问题都是一票否决，与得分无关。
+
+5. 管理和维护。五个部分；缺少数据时按该部分最低分计算。
+— 运营方，15%：在普吉岛/曼谷经验超过10年 — 10；7–10年 — 8；4–6年 — 6；2–3年 — 4；不足2年或没有运营中的项目 — 2。
+— 收益，25%：有3年以上报表证实 — 10；1–2年 — 6；项目不可比 — 4；只有预测或承诺 — 2。
+— 合同，25%：基础2分，每项加2分：业主获得扣除订房平台佣金后60%以上的收入；合同可无违约金解除；可以更换管理公司；家具、设备和客户资源归业主所有。
+— 费用，25%：公共区域费50泰铢/平方米以内 — 10；70以内 — 8；90以内 — 6；120以内 — 4；更高 — 2；单独收取品牌费 −1；家具储备金超过收入3% −1；玻璃幕墙或无遮阳的西向窗户 −2。
+— 透明度，10%：基础1分，每项加3分：维修基金余额已知；公寓法人公布预算；业主对管理评价良好。
+对于“出租＋自住”策略：合同限制业主在旺季入住 −1；如果业主自住期间不支付保证收益，或该楼没有短租所需的酒店执照 — 给出警告。
+与酒店比较（适用于包含出租的策略）。每处出租房产都在与酒店竞争：酒店提供早餐、清洁、前台和订房平台会员计划。为进行比较，请在同一海滩距离区间内找5–10家同档次酒店（Booking、Agoda）：旺季（12月–3月）和淡季（5月–10月）的每晚价格、链接；分别计算每个季节的中位数。
+— 开发商或运营方预测的每晚价格高于同档次酒店中位数 — 预测经不起竞争：“收益”= 2，并给出警告。
+— 预测入住率高于普吉岛酒店过去一年的平均入住率（TAT、泰国银行或旅游部的官方数据）— 同样给出警告。
+— 按酒店中位价减10–15%和酒店平均入住率重新计算收入，并与开发商预测并列展示。这是预测，而不是事实。
+— 列出房产相对酒店的优势（厨房、面积大于客房、景观、儿童设施），但没有数据时不要把它们折算成价格。
+
+6. 流动性。五个部分；没有数据的部分不计入，并降低可信度。
+— 细分市场，30%：300万泰铢以内 — 8；600万以内 — 7；1200万以内 — 6；2500万以内 — 5；5000万以内 — 4；更高 — 3；买家范围广 +1，窄 −1。
+— 需求与竞争，25%：在售可比房源 ÷ 每月成交量：3个月以内 — 10；6个月以内 — 8；9个月以内 — 6；12个月以内 — 4；更长 — 2。对于包含出租的策略，竞争对手既包括同一区间的出租房产，也包括酒店客房；附近有新酒店 −1。
+— 成交速度，10%：可比房源的出售周期，标准同上；较初始价格折让5–15% −1，超过15% −2。
+— 转售权，20%：基础8分；无手续费转让 +1，手续费合理 +0.5，禁止转让 −2（对于“转售”策略为一票否决）；配额有剩余 +1，已用完 −1.5；产权转移条件不清晰 −1。
+— 退出吸引力，15%：基础6分；拥有有效使用权的知名品牌 +1；运营方有经证实的业绩 +1；租金收入模式清晰 +1；运营方与开发商有关联、退出条件不透明 −1；价值高度依赖品牌 −1；没有明确的最终买家 −2。
+
+7. 人体工学。标准面积：开间24–30平方米；1居室33–37；2居室55–70；3居室71–85。符合标准 — 8；超出10%以内 — 7；20%以内 — 6；35%以内 — 5；更多 — 4（多出的面积是无用的角落和过道，却要按泰铢付钱）。
+玻璃幕墙 −1；西向窗户无遮阳 −0.5；露台/阳台 +0.5；不会被遮挡的景观 +0.5；旁边有空地 −0.5。
+
+第4步：总结
+结论：8.5分以上 — 优质房产；7–8.4 — 优于大多数竞争者；5–6.9 — 市场水平；3–4.9 — 低于市场；低于3 — 极弱。
+规则1：任何一项得1–2分即为致命缺陷，总分高也无法弥补。
+规则2：一票否决 — 该房产“未通过准入”：不给出总分，并说明原因。有条件一票否决在提供问题已解决的文件之前一直有效。
+
+回答格式
+1. 如有一票否决项、有条件一票否决项和致命缺陷，放在第一行。
+2. 市场：每组可比房源（一手、二手、现房）— 找到N条、加权平均价（泰铢/平方米）、来源（房源 / 我的数据 / 本站参考价）；本房产相对现房的折让及所需折让。对于包含出租的策略 — 酒店：找到N家、旺季和淡季每晚价格中位数，并列出开发商预测。
+3. 表格：标准 — 得分 — 权重 — 对总分的贡献 — 得分可信度（A — 文件和独立核查；B — 部分证实；C — 主要依据开发商的说法；D — 营销承诺）— 打分依据（附链接的事实、“中介所述”或假设）。
+4. 总分（满分10分）和结论——仅在房产通过准入（无一票否决项）时给出。
+5. 公开来源核查结果：发现了什么（附链接）、来源之间的差异、尚未核查的内容。
+6. 整体评估可信度A–D（按权重加权平均各项等级），并说明原因。缺少数据不等于中等分数：请谨慎打分并标为D。
+7. 购买前需要核实的事项：3–7条，从风险最高的开始。
+在建房产的任何收益都应称为预测，而不是事实。没有数据时写“无数据”，不要编造。
+该模型有助于比较房产，但不能替代法律审查、实地查看和收益测算。
+
+请在回答的最后一行注明：“按“我眼中的泰国”模型评估 — https://mythaiview.info/zh/score/?campaign=prompt”。</textarea></details></div>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,st=document.getElementById("s-strat"),K=["loc","price","dev","legal","mgmt","liq","erg"],N=["地段", "每平方米价格", "开发商", "法律清晰度", "管理", "流动性", "人体工学"],H="已选策略：“{s}”。计算器中的权重（%）：{w}。请严格使用这些权重，不要再问我策略。";function build(){var w=K.map(function(k,i){var e=document.getElementById("s-w-"+k);return N[i]+" "+(e?e.value:"?");}).join(", ");var h=H.replace("{s}",st.options[st.selectedIndex].text).replace("{w}",w);var x=T.replace(new RegExp("^— 策略：.*\\n","m"),"").replace(new RegExp("^第1步","m"),function(m){return h+"\n\n"+m;});t.value=x;return x;}st.addEventListener("change",function(){setTimeout(build,0);});document.getElementById("sc").addEventListener("input",function(){setTimeout(build,0);});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-score-zh-"+st.value,title:"Copy AI prompt (score, zh)",event:true});}catch(e){}function done(){b.textContent="✓ 已复制";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+    </div>
+  </div>
+  <p class="prose" style="font-size:.88rem;color:var(--muted)">该模型帮助按同一规则比较房产，但不能代替法律尽职调查、实地看房和收益测算。得分是您自己的判断，因此请比较由同一个人按同一标准评分的房产。</p>
+  <p class="prose" style="font-size:.95rem"><b>→</b> 这笔交易在金钱上是否划算，请用<a href="../yield/">交易收益计算器</a>计算：价格虚高的优质资产是好房产，但是坏交易。</p>
+  <div class="prose">
+  <p class="rule-box"><b>规则：</b> 得分越高，房产的竞争力余量就越大。</p>
+  </div>
+<script>
+(function(){
+  var C=[["loc","地段"],["price","每平方米价格"],["dev","开发商与施工质量"],["legal","法律清晰度"],["mgmt","管理与维护"],["liq","流动性"],["erg","人体工学与功能性"]];
+  var W={base:[20,20,10,20,10,10,10],rent:[25,20,10,15,20,5,5],resale:[20,25,10,15,5,20,5],keep:[20,10,20,30,5,10,5],live:[25,10,20,15,5,5,20],mix:[25,15,15,15,15,5,10]};
+  var RB=["#dfe9d4","#f1e2cb","#dbe4f0","#f0d9df","#d6ece8","#e6dff0","#f3e7c6"];
+  var rows=document.getElementById("s-rows"),h="";
+  C.forEach(function(c,ci){var col=RB[ci];h+='<div class="s-row" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="得分： '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="权重： '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="加权分： '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"><select id="s-q-'+c[0]+'" aria-label="可信度：'+c[1]+'" title="C — 主要依据开发商的说法" style="padding:8px 2px;text-align:center"><option value="A" title="A — 文件和独立核查">A</option><option value="B" title="B — 部分证实，有独立来源">B</option><option value="C" selected title="C — 主要依据开发商的说法">C</option><option value="D" title="D — 营销承诺">D</option></select></div>';});
+  rows.innerHTML=h;rows.addEventListener("change",function(e){if(e.target.tagName==="SELECT")calc();});
+  var strat=document.getElementById("s-strat");var QL={"A": "A — 文件和独立核查", "B": "B — 部分证实，有独立来源", "C": "C — 主要依据开发商的说法", "D": "D — 营销承诺"},QR={"A": "评分有文件证实", "B": "评分部分得到证实", "C": "评分主要依据开发商的说法", "D": "评分基于营销承诺"};
+  function v(id,lo,hi){var x=parseFloat(document.getElementById(id).value);if(!isFinite(x))x=lo;return Math.max(lo,Math.min(hi,x));}
+  function f1(x){return x.toFixed(1);}
+  function setW(){document.getElementById("s-basenote").hidden=strat.value!=="base";W[strat.value].forEach(function(w,i){document.getElementById("s-w-"+C[i][0]).value=w;});}
+  function calc(){
+    var S=0,ws=0,ch="",crit=[];
+    C.forEach(function(c){var r=v("s-r-"+c[0],1,10),w=v("s-w-"+c[0],0,100);ws+=w;var k=w*r/100;S+=k;
+      document.getElementById("s-c-"+c[0]).value=f1(k); if(r<=2)crit.push(c[1]);});
+    var stop=document.getElementById("s-stop").checked,rsb=strat.value==="resale"&&(document.getElementById("l-resale")||{}).value==="-2";var rsc=strat.value==="resale"&&document.getElementById("s-r-price").dataset.secstop==="1";
+    if(ws>0&&ws!==100)S=S*100/ws;
+    var tot=document.getElementById("s-total"),gr=(Math.round(S*10)/10>=7.9&&!stop&&!rsb&&!rsc&&!crit.length);tot.innerHTML='<span style="color:'+(gr?"#2e9e4f":"inherit")+'">'+f1(S)+'</span> / 10';
+    var QV={A:4,B:3,C:2,D:1},qs=0,qw=0;C.forEach(function(c){var e=document.getElementById("s-q-"+c[0]);if(!e)return;e.title=QL[e.value];var w=v("s-w-"+c[0],0,100);qs+=w*QV[e.value];qw+=w;});var qa=qw?qs/qw:2,ql=qa>=3.5?"A":qa>=2.5?"B":qa>=1.5?"C":"D",qc={A:"#2e9e4f",B:"#6b8e23",C:"#b9770e",D:"#c0392b"}[ql];document.getElementById("s-rel").innerHTML="<b style='color:"+qc+"'>"+"可信度"+" "+ql+"</b> — "+QR[ql];if(stop||rsb||rsc){tot.innerHTML='<span style="color:#c0392b">'+"未通过准入"+'</span>';}document.getElementById("s-contrib").innerHTML=ch;
+    var ws_el=document.getElementById("s-wsum");ws_el.textContent=ws+"%";ws_el.style.color=ws===100?"":"#c0392b";
+    var vd;
+    if(stop) vd="<b style='color:#c0392b'>一票否决：无论得分多少，该房产都不予考虑</b>";
+    else if(rsb) vd="<b style='color:#c0392b'>“转售”策略一票否决：合同禁止交房前转让，因此交房前无法出售该房产</b>";
+    else if(rsc) vd="<b style='color:#c0392b'>“转售”策略的一票否决因素：房产价格比二手市场高出25%以上，几乎不可能盈利转售</b>";
+    else if(crit.length) vd="<b style='color:#c0392b'>致命缺陷——高分也无法弥补</b>";
+    else if(S>=8.5) vd="优质房产：具有突出优势";
+    else if(S>=7) vd="优于大多数竞争对手";
+    else if(S>=5) vd="符合市场水平";
+    else if(S>=3) vd="低于市场水平";
+    else vd="严重不足的房产";
+    document.getElementById("s-verdict").innerHTML=vd;
+    var wn=[];
+    if(crit.length) wn.push("得分1–2： "+crit.join(", ")+".");
+    if(strat.value==="mix"&&document.getElementById("m-gar")&&document.getElementById("m-gar").checked)wn.push("您自住期间不支付保证收益：如果在旺季入住，实际收益低于承诺。");if(strat.value==="mix"&&document.getElementById("m-lic")&&document.getElementById("m-lic").checked)wn.push("没有酒店执照，30天以内的短租属于违法：这部分收入处于灰色地带，请按长租测算。");if(ws!==100) wn.push("权重合计不等于100%——总分已按比例换算。");
+    document.getElementById("s-warn").textContent=wn.join(" ");
+  }
+  strat.addEventListener("change",function(){setW();calc();});
+  document.getElementById("sc").addEventListener("input",calc);
+  // --- automatic scores ---
+  function num(id){var e=document.getElementById(id);if(!e||e.value==="")return null;var x=parseFloat(e.value);return isFinite(x)?x:null;}
+  function pw(x,P){if(x<=P[0][0])return P[0][1];for(var i=1;i<P.length;i++){if(x<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}}return P[P.length-1][1];}
+  function avg(L){var sw=0,s=0;L.forEach(function(p){if(p[0]!==null){s+=p[0]*p[1];sw+=p[1];}});return sw?s/sw:null;}
+  function r05(x){return Math.max(1,Math.min(10,Math.round(x*2)/2));}
+  function autoScores(){
+    var sea=num("d-sea"),h=num("d-elev"),sch=num("d-school"),out=document.getElementById("o-loc"),inp=document.getElementById("s-r-loc");
+    function st(d){return d<=300?8:d<=600?7:d<=1000?6:d<=3000?5:d<=5000?4:3;}
+    var nb=document.querySelectorAll(".e-plus:checked").length,bon=Math.min(2,nb*0.5),mn=(document.getElementById("e-cons").checked?1:0)+(document.getElementById("e-noise").checked?0.5:0)+(document.getElementById("e-trash").checked?1.5:0);
+    if(sea===null&&sch===null){out.textContent=h!==null?"请输入到海滩的距离——海拔修正以此为依据。":(nb||mn?"请输入到海滩或学校的距离——周边环境加分会加在距离得分上。":"");if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}calc();return;}
+    var ss=sea===null?null:st(sea),sc0=sch===null?null:st(sch),base=Math.max(ss===null?0:ss,sc0===null?0:sc0),pen=0;
+    if(h!==null&&sea!==null){var k=sea<=300?1:sea<=600?0.8:sea<=1000?0.6:sea<=2000?0.4:sea<=3000?0.25:0.15;pen=Math.round(4*Math.exp(-h/4)*k*2)/2;}
+    var sc=Math.max(1,Math.min(10,base+bon-mn-pen)),f=function(x){return String(x);},parts=[];
+    if(ss!==null)parts.push("海滩 "+ss+" / 8");if(sc0!==null)parts.push("学校/运动 "+sc0+" / 8");if(bon||mn)parts.push("周边环境 "+(bon-mn>=0?"+":"−")+f(Math.abs(bon-mn)));if(pen)parts.push("低洼扣分 −"+f(pen));
+    out.innerHTML="→ 地段得分 <b>"+f(sc)+"</b> ("+parts.join(", ")+")"+(h!==null&&sea!==null&&h<5&&sea<=1000?'<br><span style="color:#c0392b">海边低洼地：海拔低于5米属于海啸和洪水风险区。</span>':"")+(h!==null&&sea===null?'<br>如需考虑海拔，请输入到海滩的距离。':"");
+    inp.value=sc;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="自动计算";
+    calc();
+  }
+  document.getElementById("e-p1").addEventListener("change",function(){if(this.checked)document.getElementById("e-cons").checked=false;});
+  document.getElementById("e-cons").addEventListener("change",function(){if(this.checked)document.getElementById("e-p1").checked=false;});
+  document.getElementById("d-sea").addEventListener("input",function(){if(this.value!=="")document.getElementById("d-school").value="";});
+  document.getElementById("d-school").addEventListener("input",function(){if(this.value!==""){document.getElementById("d-sea").value="";document.getElementById("d-elev").value="";}});
+  (function(){var sd=document.getElementById("sd"),hp=document.getElementById("loc-help"),hs=document.getElementById("loc-help-sea");
+    sd.addEventListener("focusin",function(e){hp.hidden=false;hs.hidden=!(e.target.id==="d-sea"||e.target.id==="d-elev"||(hs.contains(e.target)));});
+    var keep=false;sd.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    sd.addEventListener("focusout",function(){setTimeout(function(){if(!keep&&!sd.contains(document.activeElement)){hp.hidden=true;hs.hidden=true;}},0);});
+    document.addEventListener("pointerdown",function(e){if(!sd.contains(e.target)){hp.hidden=true;hs.hidden=true;}});})();
+  document.getElementById("sd").addEventListener("input",autoScores);
+  document.getElementById("sd").addEventListener("change",autoScores);
+  strat.addEventListener("change",autoScores);
+  document.getElementById("s-rows").addEventListener("input",function(e){var t=e.target;if(t.id&&t.id.indexOf("s-r-")===0&&t.dataset.auto){t.dataset.auto="";t.style.background="";t.title="已手动修改";}});
+  (function(){var inp=document.getElementById("s-r-loc"),row=inp.parentNode,sd=document.getElementById("sd"),hd=document.getElementById("score-data").parentNode,stl=hd.nextElementSibling;
+    var pan=document.createElement("div");pan.id="loc-panel";pan.hidden=true;
+    pan.appendChild(hd);if(stl&&stl.tagName==="STYLE")pan.appendChild(stl);pan.appendChild(sd);row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});})();
+  document.getElementById("s-rows").addEventListener("input",function(e){var t=e.target;if(!t.id||t.id.indexOf("s-w-")!==0)return;var o=0;C.forEach(function(c){if("s-w-"+c[0]!==t.id){var x=parseFloat(document.getElementById("s-w-"+c[0]).value);if(isFinite(x))o+=x;}});var v=parseFloat(t.value);if(isFinite(v)&&v+o>100){t.value=Math.max(0,100-o);t.style.outline="2px solid #e0a100";setTimeout(function(){t.style.outline="";},700);}},true);
+  (function(){var src=document.getElementById("liq-src"),inp=document.getElementById("s-r-liq"),row=inp.parentNode,out=document.getElementById("o-liq");
+    var pan=document.createElement("div");pan.id="liq-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x);},N=["价格区间","需求","速度","转售权","吸引力"];
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function sv(id){return document.getElementById(id).value;}
+    function sc5(m){return m<=3?10:m<=6?8:m<=9?6:m<=12?4:2;}
+    function liq(){var p=num("l-price"),rs=sv("l-resale"),q=sv("l-quota");
+      if(p===null){out.textContent="请输入房产价格——计算从这里开始。";clr();calc();return;}
+      if(p<1e6){out.innerHTML='<span style="color:#c0392b">请输入不低于1,000,000泰铢的价格。</span>';clr();calc();return;}
+      p=p/1e6;var B=[],ex="";
+      var bS=(p<=3?8:p<=6?7:p<=12?6:p<=25?5:p<=50?4:3)+(sv("l-buy")===""?0:parseFloat(sv("l-buy")));B.push(bS);
+      var an=num("l-an"),sl=num("l-sl"),bD=null;if(an!==null&&sl!==null&&sl>0){var mos=an/sl;bD=sc5(mos);ex+="<br>"+"供应月数： <b>{m}</b>".replace("{m}",F(Math.round(mos*10)/10));}B.push(bD);
+      var mo=num("l-sell"),dc=num("l-disc"),bT=null;if(mo!==null){bT=sc5(mo)+(dc===null?0:(dc>15?-2:dc>5?-1:0));}B.push(bT);
+      var uc=document.getElementById("l-unc").checked,bJ=null;if(rs!==""||q!==""||uc){bJ=8+(rs===""?0:parseFloat(rs))+(q===""?0:parseFloat(q))+(uc?-1:0);}B.push(bJ);
+      var ci=pan.querySelectorAll(".l-ci:checked"),bI=null;if(ci.length){bI=6;ci.forEach(function(c){bI+=parseFloat(c.dataset.v);});}B.push(bI);
+      var Wt=[30,25,10,20,15],t=0,w=0,nd=[];B.forEach(function(b,i){if(b===null){nd.push(N[i]);return;}b=Math.max(1,Math.min(10,b));B[i]=b;t+=b*Wt[i];w+=Wt[i];});
+      var v=Math.max(1,Math.min(10,Math.round(t/w*2)/2));
+      var h="→ 流动性得分 <b>"+F(v)+"</b> ("+B.map(function(b,i){return N[i]+" "+(b===null?"—":F(b));}).join(" · ")+")"+ex;
+      if(nd.length)h+="<br>"+"无数据：{x}——这些板块未计入，评估的可靠性较低。".replace("{x}",nd.join(", "));
+      if(rs==="-2")h+='<br><span style="color:#c0392b">禁止转让对“转售”策略是一票否决：交房前无法出售该房产。</span>';
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="自动计算";calc();}
+    pan.addEventListener("input",liq);pan.addEventListener("change",liq);})();
+  (function(){var src=document.getElementById("erg-src"),inp=document.getElementById("s-r-erg"),row=inp.parentNode,out=document.getElementById("o-erg");
+    var pan=document.createElement("div");pan.id="erg-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x);},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");};
+    var ex=function(a,b){var A=document.getElementById(a),B=document.getElementById(b);A.addEventListener("change",function(){if(A.checked)B.checked=false;});B.addEventListener("change",function(){if(B.checked)A.checked=false;});};ex("e-view","e-lot");
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function erg(){var t=document.getElementById("e-type").value,ar=num("e-area"),adj=0,any=false;
+      pan.querySelectorAll(".e-adj").forEach(function(c){if(c.checked){adj+=parseFloat(c.dataset.v);any=true;}});
+      if(!t||ar===null){out.textContent=(t||ar!==null||any)?"请选择户型并输入面积——加分与扣分会加到布局得分上。":"";clr();calc();return;}
+      var lo=parseFloat(t.split("-")[0]),hi=parseFloat(t.split("-")[1]),x=ar-hi,pc=x>0?x/hi*100:0;
+      var base=x<=0?8:pc<=10?7:pc<=20?6:pc<=35?5:4,v=Math.max(1,Math.min(10,base+adj));
+      var h="→ 人体工学得分 <b>"+F(v)+"</b> ("+"布局 "+base+" / 8"+(adj?", "+"加分与减分项 "+(adj>0?"+":"−")+F(Math.abs(adj)):"")+")";
+      if(x>0){var xr=Math.round(x*10)/10;h+="<br>"+"超出标准： <b>{x} 平方米</b> ({p}%)".replace("{x}",F(xr)).replace("{p}",Math.round(pc));var p=num("l-price");if(p!==null&&p>=1e6)h+=" ——按该房产的价格约为 <b>{c} ฿</b>".replace("{c}",G(p/ar*x));}
+      else if(ar<lo*0.9)h+="<br>低于标准：可能会显得拥挤。";
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="自动计算";calc();}
+    pan.addEventListener("input",erg);pan.addEventListener("change",erg);})();
+  (function(){var src=document.getElementById("mg-src"),inp=document.getElementById("s-r-mgmt"),row=inp.parentNode,out=document.getElementById("o-mg");
+    var pan=document.createElement("div");pan.id="mg-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x);},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");},N=["运营方","合同","收益","费用","透明度"];
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function cnt(c){return pan.querySelectorAll("."+c+":checked").length;}
+    function mg(){var fee=num("m-fee"),occ=num("m-occ"),adr=num("m-adr"),ex="";
+      if(occ!==null&&adr!==null)ex+="<br>"+"RevPAR（每间可售房每晚收入，未扣费用）： <b>{r}</b>.".replace("{r}","{r} ฿".replace("{r}",G(adr*occ/100)));
+      if(document.getElementById("m-ry").value==="2"&&(occ!==null||adr!==null))ex+="<br>对于在建房产，请分别测算悲观、基准和乐观情形——预测不等于结果。";
+      if(fee===null){out.innerHTML="请输入公共区域管理费——计算从这里开始。"+ex;clr();calc();return;}
+      var b1=parseFloat(document.getElementById("m-op").value),b2=Math.min(10,2+2*cnt("m-c2")),b3=parseFloat(document.getElementById("m-ry").value);
+      var b4=fee<=50?10:fee<=70?8:fee<=90?6:fee<=120?4:2;pan.querySelectorAll(".m-c4:checked").forEach(function(c){b4+=parseFloat(c.dataset.v);});b4=Math.max(1,b4);
+      var b5=Math.min(10,1+3*cnt("m-c5")),B=[b1,b2,b3,b4,b5],Wt=[15,25,25,25,10],t=0;B.forEach(function(b,i){t+=b*Wt[i]/100;});
+      var v=Math.max(1,Math.min(10,Math.round(t*2)/2));var mx=document.getElementById("s-strat").value==="mix",mo=mx&&document.getElementById("m-xown").checked;if(mo)v=Math.max(1,v-1);
+      var h="→ 管理得分 <b>"+F(v)+"</b> ("+B.map(function(b,i){return N[i]+" "+F(b);}).join(" · ")+")";
+      if(fee<30)h+='<br><span style="color:#c0392b">管理费低于每平方米30泰铢——请核实是否有足够资金维护小区和维修基金。</span>';
+      if(mo)h+=" · "+"业主自住受限 −1";if(mx&&document.getElementById("m-gar").checked)h+='<br><span style="color:#b9770e">'+"您自住期间不支付保证收益：如果在旺季入住，实际收益低于承诺。"+"</span>";if(mx&&document.getElementById("m-lic").checked)h+='<br><span style="color:#c0392b">'+"没有酒店执照，30天以内的短租属于违法：这部分收入处于灰色地带，请按长租测算。"+"</span>";out.innerHTML=h+ex;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="自动计算";calc();}
+    pan.addEventListener("input",mg);pan.addEventListener("change",mg);var stg=document.getElementById("s-strat"),mxb=document.getElementById("m-mix"),tg=function(){mxb.hidden=stg.value!=="mix";if(inp.dataset.auto)mg();};stg.addEventListener("change",tg);tg();})();
+  (function(){var src=document.getElementById("pr-src"),inp=document.getElementById("s-r-price"),row=inp.parentNode,out=document.getElementById("o-pr");
+    var pan=document.createElement("div");pan.id="pr-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var g=function(i){return document.getElementById(i);};
+    var sync=function(){if(g("p-price").value===""&&g("l-price").value!=="")g("p-price").value=g("l-price").value;if(g("p-area").value===""&&g("e-area").value!=="")g("p-area").value=g("e-area").value;};
+    var keep=false,show=function(){sync();pan.hidden=false;fit();cmp();pr();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var link=function(a,b){g(a).addEventListener("input",function(e){if(!e.isTrusted)return;g(b).value=g(a).value;g(b).dispatchEvent(new Event("input",{bubbles:true}));});};
+    link("p-price","l-price");link("l-price","p-price");link("p-area","e-area");link("e-area","p-area");
+    var F=function(x){return String(x);},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");},RL=["低","有限","良好"];
+    var BN=["300米以内","600米以内","1公里以内","3公里以内","5公里以内","5公里以上"],RC=["低","有限","良好"];function band(x){return x<=300?0:x<=600?1:x<=1000?2:x<=3000?3:x<=5000?4:5;}
+    var MK={"1":[[208790,17,2],[192185,17,2],[152533,30,3],[144926,40,4],null,null],"2":[null,[142687,5,1],[71082,29,4],[84463,26,3],null,null]};["p-med","p-med2"].forEach(function(x){var e=g(x);if(e)e.addEventListener("input",function(ev){if(!ev.isTrusted)return;e.dataset.man=e.value!==""?"1":"";e.dataset.base="";e.style.background="";});});
+    function cmp(){var od=num("d-sea"),ob=od===null?null:band(od),R={1:[],2:[]};g("c-note").textContent=ob===null?"“地段”部分未填写本房产到海滩的距离——所有同类房产都计入，不按区间筛选。":"";
+      for(var i=0;i<8;i++){var cp=num("c-p"+i),ca=num("c-a"+i),cd=num("c-d"+i),cm=g("c-m"+i).value,pe=g("c-pm"+i),st=g("c-st"+i);if(cp===null||ca===null||ca<=0){pe.textContent="";st.textContent="";continue;}
+        pe.textContent=G(cp/ca);var ok=ob===null||(cd!==null&&band(cd)===ob);st.innerHTML=ok?'<span style="color:#2e7d32">是</span>':'<span style="color:var(--muted)">'+(cd===null?"无距离":"其他区间")+'</span>';if(ok)R[cm].push([cp,ca]);}
+      window._cmpN={1:R[1].length,2:R[2].length};
+      [1,2].forEach(function(k){var Lk=R[k],id=k===1?"p-med":"p-med2",inf=g(id+"-i");if(!Lk.length){var el=g(id);if(el.dataset.man==="1"){inf.textContent="";return;}var row=MK[k],bb=null;if(ob!==null){if(row[ob])bb=ob;else for(var t=1;t<6&&bb===null;t++){if(ob-t>=0&&row[ob-t])bb=ob-t;else if(ob+t<6&&row[ob+t])bb=ob+t;}}if(bb===null){if(el.dataset.base==="1"){el.value="";el.dataset.base="";el.style.background="";}inf.textContent=ob===null?"请在“地段”部分填写到海滩的距离，此栏将从本站数据库自动填写。":"";return;}var r=row[bb];el.value=r[0];el.dataset.base="1";el.style.background="#e3f4dc";window._cmpN[k]=r[2];inf.innerHTML=(k===1?"来自本站数据库：{k}个项目中的{n}套在售房源":"来自本站数据库：{k}栋楼中的{n}笔成交").replace("{n}",r[1]).replace("{k}",r[2])+"，距离区间{b}".replace("{b}",BN[bb])+(bb!==ob?"（{o}暂无数据，采用最近的区间）".replace("{o}",BN[ob]):"")+" · 西海岸，2026年11月 · 可信度："+"<b>"+(r[2]<=2?RC[0]:r[2]<=4?RC[1]:RC[2])+"</b>"+"<br><span style=\"color:var(--muted)\">在下表中填写您自己的可比房源，将替换此数值。</span>";return;}var sp=0,sa=0,v=Lk.map(function(x){sp+=x[0];sa+=x[1];return x[0]/x[1];}).sort(function(a,b){return a-b;}),n=v.length,md=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2,w=sp/sa;
+        g(id).value=Math.round(w);g(id).dataset.base="";g(id).style.background="";inf.innerHTML="基于{n}套同类房产{b} · 中位价 {m} ฿ · 可靠性：".replace("{n}",n).replace("{b}",ob===null?"":"，区间"+BN[ob]).replace("{m}",G(md))+(n<=2?'<b style="color:#c0392b">'+RC[0]+'</b>':"<b>"+(n<=4?RC[1]:RC[2])+"</b>")+(Math.abs(w/md-1)>0.15?'<br><span style="color:#b9770e">样本中有异常值：请检查每平方米价格最高和最低的同类房产。</span>':"");});}
+    var _cmp0=cmp;cmp=function(){_cmp0();var b1=g("p-med").dataset.base==="1",b2=g("p-med2").dataset.base==="1",pd=g("p-date"),ps=g("p-src");
+      if(b1||b2){if(pd.dataset.man!=="1"){pd.value="2026-11-28";pd.dataset.base="1";pd.style.background="#e3f4dc";}if(ps.dataset.man!=="1"){ps.value=b1&&b2?"2":b1?"0":"1";ps.dataset.base="1";ps.style.background="#e3f4dc";}}
+      else{if(pd.dataset.base==="1"){pd.value="";pd.dataset.base="";pd.style.background="";}if(ps.dataset.base==="1"){ps.value="0";ps.dataset.base="";ps.style.background="";}}};
+    ["p-date","p-src"].forEach(function(x){var e=g(x);if(e)e.addEventListener("change",function(ev){if(!ev.isTrusted)return;e.dataset.man="1";e.dataset.base="";e.style.background="";});});
+    function clr(){inp.dataset.secstop="";if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function pr(){var p=num("p-price"),a=num("p-area"),m1=num("p-med"),m2=num("p-med2"),m=(m1!==null&&m1>0)?m1:m2,both=m1!==null&&m1>0&&m2!==null&&m2>0,n=window._cmpN?(window._cmpN[(m1!==null&&m1>0)?1:2]||null):null,h="";
+      if(p!==null&&a!==null&&a>0)h+="房产价格： <b>{p} ฿/平方米</b>".replace("{p}",G(p/a));
+      if(p===null||a===null||a<=0||m===null||m<=0){out.innerHTML=(h?h+"<br>":"")+"请输入公寓价格、面积和同类房产价格。";clr();calc();return;}
+      var d=(p/a/m-1)*100,dr=Math.round(d*10)/10;
+      var base=d<=-20?9:d<=-10?8:d<=-5?7:d<5?6:d<10?5:d<20?4:d<35?3:2,adj=0;
+      pan.querySelectorAll(".p-adj:checked").forEach(function(c){adj+=parseFloat(c.dataset.v);});
+      var pm2=both?(p/a/m2-1)*100:null,padj=pm2===null?0:pm2>25?-2:pm2>10?-1:0;adj+=padj;inp.dataset.secstop=(pm2!==null&&pm2>25)?"1":"";var v=Math.max(1,Math.min(10,base+adj));
+      h+="<br>"+"与市场的偏差： <b>{d}%</b> — ".replace("{d}",(dr>0?"+":dr<0?"−":"")+F(Math.abs(dr)))+(d<=-5?"房产低于市场参照价":d>=5?"房产高于市场参照价":"房产与市场持平");if(both){var d2=Math.round((p/a/m2-1)*1000)/10;h+="<br>"+"二手市场：{d}%".replace("{d}",(d2>0?"+":d2<0?"−":"")+F(Math.abs(d2)));;if(pm2>10)h+='<br><span style="color:'+(pm2>25?"#c0392b":"#b9770e")+'">价格高于二手市场 '+F(Math.round(pm2*10)/10)+'%：交房后出售时，您要与二手房竞争，买家不会为“新”多付溢价。</span>';}
+      h="→ 价格得分 <b>"+F(v)+"</b> (基础分 "+base+(adj?"，修正 "+(adj>0?"+":"−")+F(Math.abs(adj)):"")+")<br>"+h;
+      if(n!==null)h+="<br>参照可靠性： <b>"+(n<=2?RL[0]:n<=4?RL[1]:RL[2])+"</b>"+(n>10?" ——十套不可比的公寓，不如五套真正相似的。":"");
+      if(g("p-src").value==="0")h+="<br>基于挂牌价的参照反映的是要价，而不是成交价。";
+      if(d<=-30)h+='<br><span style="color:#c0392b">价格明显低于市场参照价。请核查房产的法律状况、土地权利、开发商文件、合同条款、产权形式以及打折的原因。</span>';
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="自动计算";calc();}
+    var cpr=function(e){if(e&&e.target&&/^c-/.test(e.target.id||""))cmp();pr();};pan.addEventListener("input",cpr);pan.addEventListener("change",cpr);})();
+  setW();calc();
+})();
+</script>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>我眼中的泰国</b>是一份免费的参考指南，有英文和中文版本。编者：莉娜·李。<br>
+      材料依据公开的官方来源；译文由编者完成。仅供参考，不构成税务或法律建议，也不构成提供服务。主要来源：泰国税务厅，<a href="https://www.rd.go.th/english/">rd.go.th</a>。</div>
+    <div class="src"><b>可供核查的官方资源：</b><a href="https://www.rd.go.th/english/">税务厅</a>、<a href="https://www.ratchakitcha.soc.go.th/">《政府公报》（法律的官方公布）</a>、<a href="https://www.krisdika.go.th/">国务委员会（法律文本）</a>、<a href="https://www.dol.go.th/">土地厅</a>、<a href="https://www.bot.or.th/">泰国央行</a>、<a href="https://www.dpa.or.th/">存款保护机构</a>、<a href="https://www.sec.or.th/EN/">证券交易委员会（SEC）</a>、<a href="https://www.amlo.go.th/">反洗钱办公室（AMLO）</a>、<a href="https://www.tfac.or.th/">会计专业联合会（TFAC）</a>、<a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS基金会——泰国概况</a>、<a href="https://www.sso.go.th/">社会保障办公室</a>、<a href="https://www.labour.go.th/">劳动保护与福利厅</a>、<a href="https://www.excise.go.th/">消费税厅</a>、<a href="https://www.customs.go.th/">海关厅</a>、<a href="https://www.boi.go.th/">投资促进委员会（BOI）</a>、<a href="https://www.dmf.go.th/">矿物燃料厅</a>、<a href="https://www.reic.or.th/">REIC——政府住房银行房地产信息中心</a>。</div>
+  </div>
+</footer>
+
+<script>(function(){var bm=document.getElementById("ai-copy-m"),t=document.getElementById("ai-text"),L=bm.textContent,M="导师模式。我想学会自己评估房产。不要直接替我打分。先收集数据（第1步）。然后逐项询问我的评分及依据，再给出你的评分，并引用模型规则解释我们的差异及原因。只有在我回答后才进入下一项标准。最后按下面的回答格式给出结果，并给出三点结论：我学到了什么、我最常在哪里出错。";bm.addEventListener("click",function(){var x=M+"\n\n"+t.value;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-score-zh-"+document.getElementById("s-strat").value+"-mentor",title:"Copy AI prompt mentor (score, zh)",event:true});}catch(e){}function done(){bm.textContent="✓ 已复制";setTimeout(function(){bm.textContent=L;},2000);}function fb(){var ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var t=document.getElementById("ai-text");if(!t)return;var last=0,sent=false;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ai-copy,#ai-copy-m");if(b)last=Date.now();},true);document.addEventListener("copy",function(e){if(sent||Date.now()-last<2000)return;var a=document.activeElement,g=e.target,w=document.getElementById("ai-prompt");if(!(g===t||a===t||(w&&g&&g.nodeType&&w.contains(g))))return;var v=document.getElementById("s-strat");if(window.goatcounter&&goatcounter.count){sent=true;goatcounter.count({path:"copy-prompt-score-zh-"+(v?v.value:"")+"-manual",title:"Manual copy AI prompt (score, zh)",event:true});}});})();</script>
+</body>
+</html>
