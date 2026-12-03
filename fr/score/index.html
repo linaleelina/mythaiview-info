@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Modèle de notation immobilière à Phuket : critères, pondérations et calculateur — My Thai View</title><link href="https://mythaiview.info/fr/score/" rel="canonical"/><link href="https://mythaiview.info/en/score/" hreflang="en" rel="alternate"/><link href="https://mythaiview.info/zh/score/" hreflang="zh-Hans" rel="alternate"/><link href="https://mythaiview.info/fr/score/" hreflang="fr" rel="alternate"/><link href="https://mythaiview.info/en/score/" hreflang="x-default" rel="alternate"/>
+<meta content="Le modèle décompose les sept critères de la règle de choix d'un bien en un ensemble de caractéristiques — de la distance à la plage et du titre foncier jusqu'aux conditions du contrat d'exploitation et au plan — note chaque critère sur cette base et regroupe le tout en une note globale. C'est un modèle de base pour l'immobilier d'investissement à Phuket : chaque critère reçoit une pondération, et les pondérations totalisent 100 %." name="description"/>
+<meta content="My Thai View" property="og:site_name"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script async="" data-goatcounter="https://linalee.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+
+
+
+<style>#sc .s-row input{padding:8px 4px;text-align:center}@media(max-width:560px){#sc .s-head,#sc .s-row{grid-template-columns:minmax(0,1fr) 44px 44px 44px 44px!important;gap:4px!important}#sc .s-row input{padding:8px 3px}#sc .s-row label{font-size:.92rem!important}}</style>
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+<nav aria-label="Sections" class="main"><a href="../">Accueil</a> <a data-group="taxes" href="../taxes/">Impôts</a> <a aria-current="page" data-group="property" href="../property/">Immobilier</a> <a data-group="banks" href="../../en/banks/">Argent</a> <a href="../../en/tourism/">Tourisme</a></nav>
+<nav aria-label="Language" class="lang"><a href="../../zh/score/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../../en/score/" hreflang="en" lang="en">EN</a><a aria-current="true" href="./" hreflang="fr" lang="fr">FR</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar">
+<nav aria-label="Taxes" class="sub"><a href="../taxes/">Aperçu</a> <a href="../residency/">Résidence fiscale</a> <a href="../pit/">Impôt sur<br/>le revenu</a> <a href="../../en/pitcalc/">Calculateur<br/>d'impôt</a> <a href="../remit/">Cas : transfert<br/>d'argent</a> <a href="../visas/">Visas<br/>et avantages</a> <a href="../../en/business/">Entreprise</a> <a href="../../en/tfrs/">Normes<br/>comptables</a> <a href="../../en/calendar/">Calendrier</a> <a href="../../en/glossary/">Glossaire</a> <a href="../../en/docs/">Documents</a></nav>
+</div>
+<div class="subbar" id="subbar-prop">
+<nav aria-label="Property" class="sub"><a href="../property/">Aperçu</a> <a href="../../en/invest/">Investir<br/>à Phuket</a> <a href="../../en/decide/">Comment<br/>décider</a> <a href="../../en/check/">Vérifier<br/>le promoteur</a> <a href="../../en/rights/">Droits de propriété<br/>et formes</a> <a href="../buying/">Achat<br/>et frais</a> <a href="../../en/renting/">Mise<br/>en location</a> <a href="../../en/exit/">Vente<br/>et sortie</a> <a href="../../en/tokens/">Jetons<br/>immobiliers</a> <a aria-current="page" href="./">Modèle<br/>de notation</a> <a href="../../en/yield/">Rendement<br/>de l'opération</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-banks">
+<nav aria-label="Money" class="sub"><a href="../../en/banks/">Aperçu</a> <a href="../../en/moneyflow/">Circuit<br/>de l'argent</a> <a href="../../en/bot/">Banque de<br/>Thaïlande</a> <a href="../../en/banksystem/">Système<br/>bancaire</a> <a href="../../en/bangkokbank/">Bangkok<br/>Bank</a> <a href="../../en/payments/">Système<br/>de paiement</a> <a href="../../en/propertypay/">Paiements<br/>immobiliers</a> <a href="../../en/emoney/">Monnaie<br/>électronique</a> <a href="../../en/crypto/">Plateformes<br/>crypto</a> <a href="../../en/amlo/">AMLO</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-analytics">
+<nav aria-label="Analytics" class="sub"><a href="../../en/analytics/">Aperçu</a> <a href="../../en/consumption/">Consommation</a> <a href="../../en/focus/">Reprendre<br/>son attention</a> <a href="../../en/future/">Économie<br/>du futur</a> <a href="../../en/asi/">Filtre<br/>ASI</a></nav>
+</div>
+</header>
+<main>
+<section class="view active" data-title="Property scoring model for Phuket: criteria, weights and calculator" id="v-score">
+<div class="prose">
+<h1 id="calc-score">Modèle de notation immobilière</h1>
+<p class="lead">Le modèle décompose les sept critères de la règle de choix d'un bien en un ensemble de caractéristiques — de la distance à la plage et du titre foncier jusqu'aux conditions du contrat d'exploitation et au plan — note chaque critère sur cette base et regroupe le tout en une note globale. C'est un modèle de base pour l'immobilier d'investissement à Phuket : chaque critère reçoit une pondération, et les pondérations totalisent 100 %.</p>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Critère</th><th>Pondération</th><th style="width:42%">Ce qu'il faut évaluer</th><th>Pourquoi cette pondération</th></tr></thead>
+<tbody>
+<tr><td>Emplacement</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>distance à la plage ou à une école internationale par la route</li><li>altitude : risque de tsunami et d'inondation</li><li>commerces, hôpital, restaurants à proximité</li><li>équipements sportifs à proximité : salle de sport, piscine, tennis, golf, boxe thaïe</li><li>la route et le temps de trajet en haute saison</li><li>bruit : aéroport, chantiers, vie nocturne</li><li>combien de projets similaires se construisent à proximité</li></ul></td><td>Détermine la demande, le potentiel locatif et l'attrait à long terme</td></tr>
+<tr><td>Prix au m²</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>prix au m² par rapport à la moyenne des biens similaires du secteur</li><li>ce que comprend le prix : mobilier, taxes et frais à l'achat</li><li>conditions de paiement et échelonnement</li><li>remises et bonus — le prix de base est-il gonflé</li></ul></td><td>Détermine le coût d'entrée et la marge de compétitivité</td></tr>
+<tr><td>Promoteur et qualité de construction</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>combien de projets ont déjà été livrés</li><li>combien d'entre eux sans retard</li><li>combien de litiges avec les acheteurs</li><li>promoteur local ou à participation étrangère, ancienneté sur le marché</li><li>direction : qui décide et comment, est-elle ouverte au dialogue, équilibre-t-elle ses intérêts et ceux des acheteurs</li><li>états financiers au registre DBD</li><li>qualité des projets livrés : visite, avis des propriétaires</li><li>résistance sismique : conçu selon la norme de la zone 2</li></ul></td><td>Influent sur la livraison du projet, la qualité du bien et les coûts imprévus</td></tr>
+<tr><td>Sécurité juridique</td><td>20%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>titre foncier : Chanote ou autre</li><li>le fondement de la délivrance du Chanote : de quel document il a été converti et s'il existe un risque de retrait — par exemple, si la parcelle est en zone forestière, sur une pente ou près du littoral</li><li>forme de propriété : pleine propriété dans le quota étranger ou bail</li><li>permis de construire et EIA</li><li>enregistrement du condominium</li><li>hypothèques et autres sûretés</li><li>le contrat : délais, pénalités, garanties, promesses écrites</li></ul></td><td>Protège les droits de propriété et le capital investi</td></tr>
+<tr><td>Gestion et entretien</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>opérateur hôtelier : marque internationale ou société locale, depuis combien d'années à Phuket / Bangkok</li><li>le contrat d'exploitation : part des revenus du propriétaire, durée, possibilité de résiliation</li><li>taux d'occupation et prix moyen de la nuit dans les biens déjà exploités par l'opérateur les années précédentes — à titre indicatif ; pour un bien en construction, tout rendement est une prévision, pas un fait</li><li>redevances de l'opérateur : redevance de base, frais de marque et de marketing, réserve pour le renouvellement du mobilier et des équipements</li><li>charges de copropriété, ฿ par m² par mois</li><li>commission de la société de gestion sur les revenus locatifs</li><li>fonds de travaux et comptes de la personne morale du condominium</li><li>avis des propriétaires sur la gestion</li><li>la société de gestion peut-elle être remplacée</li><li>coûts d'électricité et de climatisation : une façade vitrée et des fenêtres à l'ouest signifient plus de chaleur et des factures de climatisation plus élevées</li></ul></td><td>Déterminent les charges, la qualité de l'exploitation et le rendement du bien après livraison</td></tr>
+<tr><td>Liquidité</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>segment : plus le prix est bas, plus l'entonnoir de vente est large ; plus il est élevé, moins il y a d'acheteurs</li><li>une marque hôtelière connue soutient la demande à la revente ; si l'opérateur part, le bien perd de la valeur</li><li>à quelle vitesse les biens similaires se vendent</li><li>combien de biens comparables sont en vente actuellement</li><li>reste-t-il du quota étranger libre pour la revente</li><li>qui sera l'acheteur à votre sortie</li><li>le promoteur autorise-t-il la revente (cession) avant livraison et à quelles conditions</li></ul></td><td>Détermine si vous pouvez sortir de l'investissement et à quel coût</td></tr>
+<tr><td>Ergonomie et fonctionnalité</td><td>10%</td><td><ul style="margin:0;padding-left:1.1rem;font-size:.9rem"><li>plan et dimensions des pièces : les éléments structurels et architecturaux ne doivent pas créer de coins, de niches et de passages inutilisables — chaque mètre carré de ce type se paie en bahts</li><li>lumière, ventilation, humidité</li><li>façade vitrée : elle n'est pas fonctionnelle sous les tropiques — surchauffe et air étouffant près des fenêtres, mobilier et finitions décolorés par le soleil, peu d'intimité, nettoyage coûteux en hauteur ; abaissez la note d'ergonomie</li><li>isolation phonique : à évaluer comme une caractéristique d'un bien du segment supérieur</li><li>rangements</li><li>parking, balcon</li><li>la vue : à évaluer quand tout est déjà construit autour et que la vue est préservée ; un terrain libre à côté est un risque de construction qui bouchera la vue</li></ul></td><td>Influe sur l'attrait du bien pour les locataires et les acheteurs</td></tr>
+<tr><td><b>Total</b></td><td><b>100%</b></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+<div class="prose">
+<p><b>Pourquoi la sécurité juridique pèse 20 %.</b> Ce n'est pas seulement un critère de notation, mais une condition préalable pour examiner un bien. Un excellent emplacement, un prix attractif et un rendement estimé élevé ne compensent pas des problèmes de droits fonciers, de permis ou de légalité de la propriété. C'est pourquoi les risques juridiques sont vérifiés non seulement par des points, mais aussi selon le principe du facteur d'exclusion.</p>
+<p><b>Comment noter.</b> Chaque critère est noté de 1 à 10 : 1–2 — critique ; 3–4 — en dessous du marché ; 5–6 — niveau du marché ; 7–8 — mieux que la plupart des concurrents ; 9–10 — avantage exceptionnel. La note globale est la somme des notes multipliées par les pondérations : <b>S = Σ (pondération × note) / 100</b>. Par exemple, 8 points pour l'emplacement avec une pondération de 20 % ajoutent 1,6 point au total.</p>
+<p class="rule-box"><b>RÈGLE 1 :</b> une note globale élevée ne compense pas un défaut critique. Un bien peut obtenir 8,5 sur 10 et avoir des problèmes juridiques non résolus — un tel bien ne peut pas être recommandé à l'achat.</p>
+<p class="rule-box"><b>RÈGLE 2 :</b> les pondérations dépendent de la stratégie d'investissement. Pour la location, l'emplacement, le prix et la gestion comptent le plus ; pour la revente — le prix, la liquidité et l'emplacement ; pour la préservation du capital à long terme — la sécurité juridique, l'emplacement et le promoteur ; pour y vivre soi-même — l'emplacement, l'ergonomie et la qualité de construction.</p>
+<p class="rule-box"><b>RÈGLE 3 — ADMISSION JURIDIQUE :</b> l'évaluation se fait en deux temps. D'abord l'admission : si des risques juridiques importants sont identifiés — droits fonciers douteux, permis manquants, propriété impossible à enregistrer légalement — le bien est marqué « Non admis » et aucune note globale n'est calculée, même s'il obtiendrait 9 sur les autres critères. Seuls les biens admis sont notés sur les sept critères ; la pondération de la sécurité juridique reflète alors la qualité d'un titre déjà sain : pleine propriété ou bail, quota, EIA, conditions du contrat.</p>
+<p class="rule-box"><b>RÈGLE 4 — FIABILITÉ :</b> les mêmes 8 points n'ont pas la même valeur si un bien a été vérifié sur documents et un autre noté d'après une présentation. Pour chaque note, indiquez donc sur quoi elle repose : <b>A</b> — documents et vérifications indépendantes ; <b>B</b> — partiellement confirmé, il existe des sources indépendantes ; <b>C</b> — surtout la parole du promoteur ; <b>D</b> — promesses marketing. Le modèle affiche la fiabilité globale à côté du total. L'absence d'information n'est pas une note moyenne : sans données, notez prudemment et indiquez D.</p>
+<p>Choisissez une stratégie et notez votre bien — le modèle calculera le total. Les pondérations des stratégies sont indicatives ; vous pouvez les modifier.</p>
+</div>
+<div class="prose">
+<h2 id="score-data">Emplacement : la note est calculée semi-automatiquement</h2>
+<p>Votre stratégie détermine votre emplacement : la mer et/ou une école et/ou le sport. Remplissez un seul champ : si vous indiquez les mètres jusqu'à la plage, le champ de l'école est effacé, et inversement. La note d'emplacement est reportée automatiquement dans le calculateur, et vous pouvez toujours la corriger à la main.</p>
+<p class="rule-box"><b>LA RÈGLE DE PARETO POUR L'EMPLACEMENT :</b> 80 % de la note, c'est la distance jusqu'au lieu qui compte le plus pour vous : la plage, une école ou le sport (jusqu'à 8 points sur 10). 20 %, ce sont tous les autres facteurs réunis : l'environnement, les plus et les moins (jusqu'à 2 points). La pénalité de terrain bas près de la mer est déduite à part — c'est un ajustement pour le risque, pas pour le confort.</p>
+</div>
+<style>.sd-g select,.sd-g input:not([type=checkbox]){width:100%;box-sizing:border-box}.sd-g{min-width:0;border:0;border-radius:10px;background:color-mix(in srgb,var(--c) 45%,transparent);padding:10px 12px 4px;margin:0 0 12px}.sd-g legend{background:var(--c);border-radius:7px;padding:4px 10px;font-weight:600}.sd-out{font-size:.92rem;margin:-4px 0 8px;min-height:1px}@media(max-width:640px){.sd-vs{grid-template-columns:1fr!important}.sd-vs>div:nth-child(2){text-align:center;padding:4px 0 10px!important}}</style>
+<div class="calc" id="sd">
+<fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">Saisissez les données</legend>
+<div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+<div class="sd-vs" style="display:grid;grid-template-columns:1fr;gap:0;align-items:start">
+<div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#b9ebe4;border-radius:7px;padding:6px 14px">MER</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end">
+<div class="f"><label for="d-sea">Jusqu'à la plage, m — par la route, pas à vol d'oiseau</label><input id="d-sea" inputmode="numeric" min="0" step="50" type="number"/></div>
+<div class="f"><label for="d-elev">Altitude, m</label><input id="d-elev" inputmode="numeric" min="0" step="1" type="number"/></div>
+</div>
+</div>
+<div style="height:10px"></div>
+<div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f8c8d8;border-radius:7px;padding:6px 14px">ÉCOLE / SPORT</span></div>
+<div class="f"><label for="d-school">Jusqu'à une école internationale ou un équipement sportif, m — par la route</label><input id="d-school" inputmode="numeric" min="0" step="50" type="number"/></div>
+</div>
+</div>
+</div><div style="margin:0">
+<div style="font-weight:700;letter-spacing:.04em;text-align:center;margin:0 0 8px"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">Environnement</span></div>
+<div style="display:grid;grid-template-columns:1fr;gap:6px">
+<div><div style="font-size:.88rem;color:var(--muted);margin-bottom:6px">+0,5 point pour chaque case cochée</div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p0" style="margin-top:4px;width:auto" type="checkbox"/>La résidence a une piscine</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p1" style="margin-top:4px;width:auto" type="checkbox"/>Tout est déjà construit autour</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p2" style="margin-top:4px;width:auto" type="checkbox"/>Cafés, restaurants et commerce à pied</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p3" style="margin-top:4px;width:auto" type="checkbox"/>Un hôpital ou une clinique à 15 minutes en voiture</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p4" style="margin-top:4px;width:auto" type="checkbox"/>Espace de coworking / club enfants</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p5" style="margin-top:4px;width:auto" type="checkbox"/>Parking</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p6" style="margin-top:4px;width:auto" type="checkbox"/>Salle de sport</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-plus" id="e-p7" style="margin-top:4px;width:auto" type="checkbox"/>Sauna</label></div>
+<div><div style="font-size:.88rem;color:var(--muted);margin-bottom:6px">Moins</div><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-minus" id="e-cons" style="margin-top:4px;width:auto" type="checkbox"/>Des projets similaires se construisent à proximité (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-minus" id="e-noise" style="margin-top:4px;width:auto" type="checkbox"/>Bruit : aéroport, chantiers, vie nocturne (−0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer"><input class="e-minus" id="e-trash" style="margin-top:4px;width:auto" type="checkbox"/>Voies d'accès jonchées de déchets (−1,5)</label></div>
+</div>
+</div>
+</div>
+<div class="sd-out" id="o-loc" style="margin-top:8px"></div>
+<div hidden="" id="loc-help" style="font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);margin-top:6px;padding-top:10px">
+<p style="margin:0 0 8px">L'échelle de distance est la même pour la mer, une école et un équipement sportif : jusqu'à 300 m — 8 points ; jusqu'à 600 m — 7 ; jusqu'à 1 km — 6 ; jusqu'à 3 km — 5 ; jusqu'à 5 km — 4 ; au-delà de 5 km — 3. Les cases de l'environnement ajoutent jusqu'à 2 points — 0,5 chacune. Moins : projets similaires en construction à proximité — −1, bruit — −0,5. Le total ne dépasse pas 10 et ne descend pas sous 1.</p>
+<div hidden="" id="loc-help-sea">
+<p style="margin:0 0 8px">L'altitude agit comme un ajustement inverse : plus la parcelle est basse et proche de la mer, plus la pénalité est forte. La relation n'est pas linéaire — la pénalité croît vite sur les derniers mètres d'altitude : <b>pénalité = 4 × e<sup>−altitude/4</sup> × k</b>, où k dépend de la distance à la plage : jusqu'à 300 m — 1 ; jusqu'à 600 m — 0,8 ; jusqu'à 1 km — 0,6 ; jusqu'à 2 km — 0,4 ; jusqu'à 3 km — 0,25 ; au-delà — 0,15. Le résultat est arrondi à 0,5 et ne descend jamais sous 1.</p>
+<div style="overflow-x:auto;margin:0 0 8px"><table style="border-collapse:collapse;font-size:.88rem;min-width:420px">
+<thead><tr><th style="text-align:left;padding:4px 10px 4px 0">Altitude</th><th style="text-align:left;padding:4px 10px">Au bord de la mer (jusqu'à 300 m)</th><th style="text-align:left;padding:4px 10px">À 1 km</th><th style="text-align:left;padding:4px 10px">À 3 km</th></tr></thead>
+<tbody>
+<tr><td style="padding:3px 10px 3px 0">0 m</td><td style="padding:3px 10px">−4</td><td style="padding:3px 10px">−2,5</td><td style="padding:3px 10px">−1</td></tr>
+<tr><td style="padding:3px 10px 3px 0">2 m</td><td style="padding:3px 10px">−2,5</td><td style="padding:3px 10px">−1,5</td><td style="padding:3px 10px">−0,5</td></tr>
+<tr><td style="padding:3px 10px 3px 0">5 m</td><td style="padding:3px 10px">−1</td><td style="padding:3px 10px">−0,5</td><td style="padding:3px 10px">−0,5</td></tr>
+<tr><td style="padding:3px 10px 3px 0">10 m</td><td style="padding:3px 10px">−0,5</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td></tr>
+<tr><td style="padding:3px 10px 3px 0">20 m et plus</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td><td style="padding:3px 10px">0</td></tr>
+</tbody>
+</table></div>
+<p style="margin:0 0 8px;color:var(--ink)"><b>Important :</b> 8 points pour 300 m jusqu'à la plage ne signifient pas qu'habiter au bord de la mer est toujours une bonne idée. Dans les zones basses — en dessous de 5 m d'altitude — mieux vaut ne pas habiter au bord de la mer du tout : c'est une zone à risque de tsunami et d'inondation. Voir la <a href="../../en/tourism/#tsunami">carte des altitudes de Phuket</a> sur la page Tourisme.</p>
+</div>
+</div>
+</fieldset>
+</div>
+<style>#loc-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#loc-panel h2{font-size:1.1rem;margin:0 0 6px}#loc-panel .prose{max-width:none}#loc-panel .prose p{font-size:.92rem}#loc-panel input[type=number]{background:#fff}#loc-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#loc-panel .loc-2col{grid-template-columns:1fr!important}#loc-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#loc-panel #sd{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#liq-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#liq-panel h2{font-size:1.1rem;margin:0 0 6px}#liq-panel .prose{max-width:none}#liq-panel .prose p{font-size:.92rem}#liq-panel select{background:#fff}#liq-panel input[type=number]{background:#fff}#liq-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#liq-panel .loc-2col{grid-template-columns:1fr!important}#liq-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#liq-panel #sdl{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#pr-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#pr-panel h2{font-size:1.1rem;margin:0 0 6px}#pr-panel .prose{max-width:none}#pr-panel .prose p{font-size:.92rem}#pr-panel select{background:#fff}#pr-panel table input,#pr-panel table select{padding:4px 6px;font-size:.88rem}#pr-panel input[type=number]{background:#fff}#pr-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#pr-panel .loc-2col{grid-template-columns:1fr!important}#pr-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#pr-panel #sdp{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#mg-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#mg-panel h2{font-size:1.1rem;margin:0 0 6px}#mg-panel .prose{max-width:none}#mg-panel .prose p{font-size:.92rem}#mg-panel select{background:#fff}#mg-panel input[type=number]{background:#fff}#mg-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#mg-panel .loc-2col{grid-template-columns:1fr!important}#mg-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#mg-panel #sdm{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#erg-panel{margin:2px 0 14px;padding:12px 12px 4px;border:1px dashed var(--line);border-radius:10px;background:var(--bg,#f4f6fa);position:relative;z-index:3;box-shadow:0 8px 24px rgba(20,30,60,.12)}#erg-panel h2{font-size:1.1rem;margin:0 0 6px}#erg-panel .prose{max-width:none}#erg-panel .prose p{font-size:.92rem}#erg-panel select{background:#fff}#erg-panel input[type=number]{background:#fff}#erg-panel .loc-2col>div:last-child{border-left:1px solid var(--line);padding-left:28px}@media(max-width:760px){#erg-panel .loc-2col{grid-template-columns:1fr!important}#erg-panel .loc-2col>div:last-child{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}}#erg-panel #sde{display:block;padding:0;margin:0;background:none;border:0;box-shadow:none}#erg-panel .e-adj{accent-color:#2e9e4f}</style>
+<div hidden="" id="liq-src">
+<div class="prose"><h2 id="liq-data">Liquidité : la note est calculée semi-automatiquement</h2>
+<p>La liquidité répond à trois questions : qui peut acheter le bien, est-il facile de trouver un acheteur, et à quelles conditions peut-on le vendre. Un prix bas ne garantit pas la liquidité si des centaines de lots comparables sont en vente, que la demande est faible et que le contrat limite la revente. La note se compose de cinq blocs pondérés ; un bloc sans données n'est pas pénalisé mais exclu du calcul — la note devient toutefois moins fiable. La note est reportée automatiquement dans le calculateur, et vous pouvez toujours la corriger à la main.</p></div>
+<div class="calc" id="sdl"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">Saisissez les données</legend>
+<div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">SEGMENT · 30 %</span></div>
+<div class="f"><label for="l-price">Prix du bien, ฿</label><input id="l-price" inputmode="decimal" min="1000000" step="any" type="number"/></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Jusqu'à 3 M฿ — 8 ; jusqu'à 6 M฿ — 7 ; jusqu'à 12 M฿ — 6 ; jusqu'à 25 M฿ — 5 ; jusqu'à 50 M฿ — 4 ; au-delà — 3.</span>
+<div class="f"><label for="l-buy">Cercle d'acheteurs</label><select id="l-buy"><option value="">— je ne sais pas —</option><option value="1">large : Thaïlandais, étrangers, investisseurs et occupants (+1)</option><option value="0">moyen (0)</option><option value="-1">étroit (−1)</option></select></div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">DEMANDE ET CONCURRENCE · 25 %</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="l-an">Lots comparables en vente</label><input id="l-an" inputmode="decimal" min="0" step="any" type="number"/></div><div class="f"><label for="l-sl">Ventes comparables par mois</label><input id="l-sl" inputmode="decimal" min="0" step="any" type="number"/></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Mois de stock = lots en vente ÷ ventes par mois : jusqu'à 3 mois — 10 ; jusqu'à 6 — 8 ; jusqu'à 9 — 6 ; jusqu'à 12 — 4 ; au-delà — 2. Comptez les biens comparables du même segment, du même secteur et de la même forme de propriété.</span>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">VITESSE DE VENTE · 10 %</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="l-sell">Délai réel de vente des comparables, mois</label><input id="l-sell" inputmode="decimal" min="0" step="any" type="number"/></div><div class="f"><label for="l-disc">Décote par rapport au prix initial, %</label><input id="l-disc" inputmode="decimal" min="0" step="any" type="number"/></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Délai : jusqu'à 3 mois — 10 ; jusqu'à 6 — 8 ; jusqu'à 9 — 6 ; jusqu'à 12 — 4 ; au-delà — 2. Décote de 5–15 % — −1, au-delà de 15 % — −2. Comptez les ventes réelles, pas les annonces.</span>
+</div><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f0d9df;border-radius:7px;padding:6px 14px">DROIT DE REVENTE · 20 %</span></div>
+<div class="f"><label for="l-resale">Cession avant livraison selon le contrat</label><select id="l-resale"><option value="">— je ne sais pas —</option><option value="1">autorisée sans frais (+1)</option><option value="0.5">autorisée avec des frais raisonnables (+0,5)</option><option value="0">autorisée avec de fortes restrictions (0)</option><option value="-2">interdite (−2 ; facteur d'exclusion pour la stratégie Revente)</option></select></div>
+<div class="f"><label for="l-quota">Quota étranger</label><select id="l-quota"><option value="">— je ne sais pas —</option><option value="1">disponible (+1)</option><option value="-1.5">épuisé (−1,5)</option></select></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-cj" data-v="-1" id="l-unc" style="margin-top:4px;width:auto" type="checkbox"/>Conditions de transfert de propriété floues (−1)</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Base 8. Un quota épuisé réduit le cercle d'acheteurs mais n'interdit pas la vente : un citoyen thaïlandais peut acheter. L'interdiction de cession ne signifie pas que le bien achevé ne pourra pas être vendu.</span>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">ATTRAIT À LA SORTIE · 15 %</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="1" id="l-brand" style="margin-top:4px;width:auto" type="checkbox"/>Une marque connue avec des droits d'usage valides (+1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="1" id="l-opr" style="margin-top:4px;width:auto" type="checkbox"/>Un opérateur en activité aux résultats confirmés (+1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="1" id="l-model" style="margin-top:4px;width:auto" type="checkbox"/>Un modèle de revenu locatif clair (+1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="-1" id="l-link" style="margin-top:4px;width:auto" type="checkbox"/>L'opérateur est lié au promoteur, les conditions de sortie sont opaques (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="-1" id="l-dep" style="margin-top:4px;width:auto" type="checkbox"/>La valeur dépend fortement du maintien de la marque (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="l-ci" data-v="-2" id="l-nobuy" style="margin-top:4px;width:auto" type="checkbox"/>Pas d'acheteur final évident (−2)</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Base 6. Un acheteur doit vouloir le bien pour autre chose que la marque sur la façade.</span>
+</div></div>
+<div class="sd-out" id="o-liq" style="margin-top:8px"></div>
+</fieldset></div>
+</div>
+<div hidden="" id="erg-src">
+<div class="prose"><h2 id="erg-data">Ergonomie : la note est calculée semi-automatiquement</h2>
+<p>Le point de départ est la surface standard pour le type de lot. Si la surface dépasse la norme pour le même nombre de chambres, les mètres en trop partent généralement dans des coins inutilisables, des niches, des couloirs ou un plan non orthogonal — et chacun de ces mètres se paie en bahts. La note est reportée automatiquement dans le calculateur, et vous pouvez toujours la corriger à la main. La façade, les fenêtres, la terrasse, le parking, la salle de sport, le sauna et la vue ne font qu'ajuster la note du plan.</p></div>
+<div class="calc" id="sde"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">Saisissez les données</legend>
+<div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">PLAN</span></div>
+<div class="f"><label for="e-type">Type de lot</label><select id="e-type"><option value="">— choisir —</option><option value="24-30">Studio (norme 24–30 m²)</option><option value="33-37">1 chambre (norme 33–37 m²)</option><option value="55-70">2 chambres (norme 55–70 m²)</option><option value="71-85">3 chambres (norme 71–85 m²)</option></select></div>
+<div class="f"><label for="e-area">Surface, m²</label><input id="e-area" inputmode="decimal" min="10" step="any" type="number"/></div>
+<p style="font-size:.88rem;color:var(--muted);margin:0 0 8px">Échelle selon le dépassement de la norme : dans la norme — 8 points ; jusqu'à +10 % — 7 ; jusqu'à +20 % — 6 ; jusqu'à +35 % — 5 ; au-delà — 4.</p>
+</div><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">PLUS ET MOINS</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="e-adj" data-v="-1" id="e-glass" style="margin-top:4px;width:auto" type="checkbox"/>Façade vitrée (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="e-adj" data-v="-0.5" id="e-west" style="margin-top:4px;width:auto" type="checkbox"/>Fenêtres à l'ouest sans protection solaire (−0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="e-adj" data-v="0.5" id="e-balc" style="margin-top:4px;width:auto" type="checkbox"/>Terrasse / balcon (+0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="e-adj" data-v="0.5" id="e-view" style="margin-top:4px;width:auto" type="checkbox"/>Une vue que les immeubles voisins ne boucheront pas (+0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="e-adj" data-v="-0.5" id="e-lot" style="margin-top:4px;width:auto" type="checkbox"/>Terrain libre à côté — la vue risque d'être bouchée (−0,5)</label>
+</div></div>
+<div class="sd-out" id="o-erg" style="margin-top:8px"></div>
+</fieldset></div>
+</div>
+<div hidden="" id="mg-src">
+<div class="prose"><h2 id="mg-data">Gestion et entretien : la note est calculée semi-automatiquement</h2>
+<p>Une bonne marque ne garantit pas à elle seule un rendement : les conditions du contrat, l'économie réelle de la gestion et les coûts qui réduisent le revenu net comptent davantage. La note se compose de cinq blocs pondérés ; sans données, un bloc est noté au bas de sa fourchette — l'inconnu est aussi un risque. La note est reportée automatiquement dans le calculateur, et vous pouvez toujours la corriger à la main.</p></div>
+<div class="calc" id="sdm"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">Saisissez les données</legend>
+<div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">OPÉRATEUR · 15 %</span></div>
+<div class="f"><label for="m-op">Expérience de l'opérateur à Phuket / Bangkok</label><select id="m-op"><option data-unk="1" value="2">— je ne sais pas — (2)</option><option value="10">plus de 10 ans (10)</option><option value="8">7–10 ans (8)</option><option value="6">4–6 ans (6)</option><option value="4">2–3 ans (4)</option><option value="2">moins de 2 ans ou aucun bien en exploitation (2)</option></select></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Une marque internationale sans expérience locale n'obtient pas le maximum.</span>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">RENDEMENT · 25 %</span></div>
+<div class="f"><label for="m-ry">Données sur les biens déjà exploités par l'opérateur</label><select id="m-ry"><option data-unk="1" value="2">— seulement des prévisions ou des promesses — (2)</option><option value="10">confirmé par des comptes sur 3 ans ou plus (10)</option><option value="6">confirmé sur 1–2 ans (6)</option><option value="4">disponible, mais les biens ne sont pas comparables (4)</option></select></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="m-occ">Taux d'occupation, %</label><input id="m-occ" inputmode="decimal" max="100" min="0" step="any" type="number"/></div><div class="f"><label for="m-adr">Prix moyen de la nuit, ฿</label><input id="m-adr" inputmode="decimal" min="0" step="any" type="number"/></div></div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">TRANSPARENCE · 10 %</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c5" id="m-fund" style="margin-top:4px;width:auto" type="checkbox"/>Il existe un fonds de travaux et son solde est connu</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c5" id="m-rep" style="margin-top:4px;width:auto" type="checkbox"/>La personne morale du condominium publie son budget et ses comptes</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c5" id="m-rev" style="margin-top:4px;width:auto" type="checkbox"/>Bons avis des propriétaires sur la gestion</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Chaque point ajoute 3 au bloc (base 1, maximum 10).</span>
+</div><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f0d9df;border-radius:7px;padding:6px 14px">CONTRAT · 25 %</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c2" id="m-share" style="margin-top:4px;width:auto" type="checkbox"/>Le propriétaire reçoit 60 % ou plus des revenus après commissions des plateformes</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c2" id="m-term" style="margin-top:4px;width:auto" type="checkbox"/>Le contrat peut être résilié sans pénalité</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c2" id="m-swap" style="margin-top:4px;width:auto" type="checkbox"/>La société de gestion peut être remplacée</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c2" id="m-own" style="margin-top:4px;width:auto" type="checkbox"/>Mobilier, équipements et base de clients restent au propriétaire</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Chaque point ajoute 2 au bloc (base 2, maximum 10).</span>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#f3e7c6;border-radius:7px;padding:6px 14px">COÛTS · 25 %</span></div>
+<div class="f"><label for="m-fee">Charges de copropriété, ฿ par m² par mois</label><input id="m-fee" inputmode="decimal" min="0" step="any" type="number"/></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">jusqu'à 50 ฿ — 10 ; jusqu'à 70 ฿ — 8 ; jusqu'à 90 ฿ — 6 ; jusqu'à 120 ฿ — 4 ; au-delà — 2</span>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c4" data-v="-1" id="m-brand" style="margin-top:4px;width:auto" type="checkbox"/>Redevance de marque et de marketing séparée (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c4" data-v="-1" id="m-ffe" style="margin-top:4px;width:auto" type="checkbox"/>Réserve mobilier et équipements supérieure à 3 % des revenus (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="m-c4" data-v="-2" id="m-elec" style="margin-top:4px;width:auto" type="checkbox"/>Façade vitrée ou fenêtres à l'ouest sans ombrage (−2)</label>
+</div></div>
+<div hidden="" id="m-mix" style="margin-top:6px"><div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#b8e994;border-radius:7px;padding:6px 14px">SÉJOURS DU PROPRIÉTAIRE</span></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Uniquement pour la stratégie « Location + usage personnel ».</span><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input id="m-xown" style="margin-top:4px;width:auto" type="checkbox"/>Le contrat d'exploitation interdit ou limite les séjours du propriétaire en haute saison (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input id="m-gar" style="margin-top:4px;width:auto" type="checkbox"/>Le rendement garanti ne s'applique pas les jours où le propriétaire séjourne</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input id="m-lic" style="margin-top:4px;width:auto" type="checkbox"/>L'immeuble n'a pas de licence hôtelière pour la location courte durée</label></div>
+<div class="sd-out" id="o-mg" style="margin-top:8px"></div>
+</fieldset></div>
+</div>
+<div hidden="" id="pr-src">
+<div class="prose"><h2 id="pr-data">Prix au m² : la note est calculée semi-automatiquement</h2>
+<p>Le modèle compare le prix au mètre carré du bien avec le prix moyen pondéré des biens similaires : 6 points correspondent au prix du marché, au-dessus c'est un avantage de prix, en dessous un surcoût. Le prix et la surface saisis ici sont reportés automatiquement dans les sections Liquidité et Ergonomie ci-dessous. La note est reportée automatiquement dans le calculateur, et vous pouvez toujours la corriger à la main.</p></div>
+<div class="calc" id="sdp"><fieldset class="sd-g" style="--c:#dfe9d4;grid-column:1/-1;background:transparent;border:1px solid var(--line);padding:14px 16px 6px"><legend style="width:100%;box-sizing:border-box;text-align:center;margin:0;padding:6px 16px">Saisissez les données</legend>
+<div class="loc-2col" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start"><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#f1e2cb;border-radius:7px;padding:6px 14px">BIEN</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="p-price">Prix de l'appartement, ฿</label><input id="p-price" inputmode="decimal" min="1000000" step="any" type="number"/></div><div class="f"><label for="p-area">Surface, m²</label><input id="p-area" inputmode="decimal" min="10" step="any" type="number"/></div></div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#dfe9d4;border-radius:7px;padding:6px 14px">RÉFÉRENCE DE MARCHÉ</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px"><div class="f"><label for="p-med">Prix moyen pondéré des comparables, ฿ par m² — marché du neuf</label><input id="p-med" inputmode="decimal" min="0" step="any" type="number"/><span id="p-med-i" style="font-size:.82rem;color:var(--muted)"></span></div><div class="f"><label for="p-med2">Prix moyen pondéré des comparables, ฿ par m² — marché de la revente</label><input id="p-med2" inputmode="decimal" min="0" step="any" type="number"/><span id="p-med2-i" style="font-size:.82rem;color:var(--muted)"></span></div></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">La note est calculée par rapport au marché du neuf et comparée au marché de la revente : une fois livré, l'appartement devient lui-même un bien de revente. Un prix supérieur de 10–25 % à la revente coûte −1 point, au-delà de 25 % −2 ; pour la stratégie Revente, plus de 25 % est un facteur d'exclusion. Si le marché du neuf n'est pas renseigné, la note est calculée par rapport à la revente.</span>
+<div class="f"><label for="p-src">Source des données</label><select id="p-src"><option value="0">annonces</option><option value="1">transactions</option><option value="2">mixte</option></select></div>
+<div class="f"><label for="p-date">Date de collecte des données</label><input id="p-date" type="date"/></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Comparez des biens d'emplacement, de forme de propriété, de stade de construction et de caractéristiques similaires. Utilisez les prix d'appartements précis, pas les prix « à partir de » des publicités. Mesurez la surface de la même manière : en Thaïlande, elle inclut souvent le balcon.</span>
+<p style="font-size:.88rem;color:var(--muted);margin:0 0 8px">Échelle : 20 % et plus sous le marché — 9 ; 10–20 % — 8 ; 5–10 % — 7 ; ±5 % — 6 ; 5–10 % au-dessus — 5 ; 10–20 % — 4 ; 20–35 % — 3 ; au-delà — 2.</p>
+</div><div>
+<div style="font-weight:700;letter-spacing:.06em;margin:2px 0 8px;text-align:center"><span style="display:block;background:#dbe4f0;border-radius:7px;padding:6px 14px">AJUSTEMENTS DU PRIX</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="-0.5" id="p-off" style="margin-top:4px;width:auto" type="checkbox"/>L'immeuble est encore en construction mais affiché au prix des appartements achevés voisins (−0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="-1" id="p-lease" style="margin-top:4px;width:auto" type="checkbox"/>Bail (location de 30 ans) au prix de la pleine propriété (−1)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="0.5" id="p-furn" style="margin-top:4px;width:auto" type="checkbox"/>Un bon mobilier est inclus dans le prix, vous n'aurez pas à l'acheter (+0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="0.5" id="p-adv" style="margin-top:4px;width:auto" type="checkbox"/>Il y a un plus qui justifie un supplément : étage élevé, vue, fenêtres non orientées à l'ouest, belle finition — vous l'avez vu vous-même (+0,5)</label>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#fbefb3;border-radius:7px;padding:6px 14px">CONDITIONS DE PAIEMENT</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="0.5" id="p-inst" style="margin-top:4px;width:auto" type="checkbox"/>L'échelonnement suit les étapes du chantier (+0,5)</label><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 8px;cursor:pointer"><input class="p-adj" data-v="-0.5" id="p-extra" style="margin-top:4px;width:auto" type="checkbox"/>L'acheteur paie les frais d'enregistrement et les taxes de mutation (−0,5)</label><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">L'échelonnement ne rend pas l'appartement moins cher en valeur de marché — il améliore les conditions d'achat, c'est pourquoi il est compté à part.</span>
+</div></div>
+<div style="font-weight:700;letter-spacing:.06em;margin:10px 0 8px;text-align:center"><span style="display:block;background:#e6dff0;border-radius:7px;padding:6px 14px">COMPARABLES</span></div><span style="font-size:.85rem;color:var(--muted);display:block;margin:-2px 0 8px">Saisissez 5 à 10 appartements similaires. Le calculateur ne retient que ceux de la même tranche de distance à la plage que le bien (jusqu'à 300 m, 600 m, 1 km, 3 km, 5 km, au-delà) et calcule pour chaque marché le prix moyen pondéré : somme des prix ÷ somme des surfaces. Le chiffre est reporté automatiquement dans le champ ci-dessus, et vous pouvez le corriger.</span><div style="overflow-x:auto"><table style="width:100%;min-width:560px;table-layout:fixed;border-collapse:collapse;font-size:.88rem"><colgroup><col style="width:22%"/><col style="width:13%"/><col style="width:15%"/><col style="width:17%"/><col style="width:15%"/><col style="width:18%"/></colgroup><thead><tr><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">Prix, ฿</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">Surface, m²</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">Jusqu'à la plage, m</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">Marché</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">฿ par m²</th><th style="font-weight:400;text-align:left;padding:2px 4px;color:var(--muted)">Retenu</th></tr></thead><tbody><tr><td style="padding:2px"><input id="c-p0" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a0" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d0" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m0" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm0" style="padding:2px 4px"></td><td id="c-st0" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p1" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a1" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d1" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m1" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm1" style="padding:2px 4px"></td><td id="c-st1" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p2" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a2" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d2" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m2" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm2" style="padding:2px 4px"></td><td id="c-st2" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p3" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a3" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d3" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m3" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm3" style="padding:2px 4px"></td><td id="c-st3" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p4" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a4" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d4" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m4" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm4" style="padding:2px 4px"></td><td id="c-st4" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p5" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a5" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d5" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m5" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm5" style="padding:2px 4px"></td><td id="c-st5" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p6" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a6" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d6" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m6" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm6" style="padding:2px 4px"></td><td id="c-st6" style="padding:2px 4px"></td></tr><tr><td style="padding:2px"><input id="c-p7" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-a7" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><input id="c-d7" inputmode="decimal" min="0" step="any" style="width:100%" type="number"/></td><td style="padding:2px"><select id="c-m7" style="width:100%"><option value="2">revente</option><option value="1">neuf</option></select></td><td id="c-pm7" style="padding:2px 4px"></td><td id="c-st7" style="padding:2px 4px"></td></tr></tbody></table></div><span id="c-note" style="font-size:.85rem;color:#b9770e;display:block;margin:4px 0 0"></span>
+<div class="sd-out" id="o-pr" style="margin-top:8px"></div>
+</fieldset></div>
+</div>
+<div class="calc" id="sc">
+<div>
+<div class="f"><label for="s-strat" style="font-size:1.9rem;font-weight:700;line-height:1.2"><mark style="display:block;width:100%;box-sizing:border-box;background:#b8e994;color:inherit;padding:.1em .4em;border-radius:.35em">Stratégie</mark></label><select id="s-strat">
+<option value="base">Modèle de base</option>
+<option value="rent">Location</option>
+<option value="mix">Location + usage personnel</option>
+<option value="resale">Revente</option>
+<option value="keep">Préservation du capital à long terme</option>
+<option value="live">Résidence personnelle</option>
+</select></div>
+<div id="s-basenote" style="font-size:.88rem;color:var(--muted);margin:-4px 0 8px">(objectif pas encore défini)</div>
+<div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>Critère</span><span>Note</span><span>Pondération, %</span><span>Total</span><span title="A / B / C / D">Fiab.</span></div>
+<div id="s-rows"></div>
+<div class="f chk" style="margin-top:6px"><input id="s-stop" type="checkbox"/><label for="s-stop" style="font-weight:400">Il existe des problèmes juridiques non résolus (facteur d'exclusion)</label></div>
+</div>
+<div aria-live="polite" class="res">
+<div class="big num" id="s-total" style="line-height:1.2;margin-top:-14px">0</div>
+<div style="color:var(--muted);font-size:.9rem">(note globale du bien)</div>
+<div id="s-rel" style="font-size:.9rem;margin:.15rem 0 .1rem"></div>
+<div id="s-verdict" style="margin:.2rem 0 .2rem">—</div>
+<div style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem">Une note élevée est une condition nécessaire mais pas suffisante pour acheter.</div>
+<div id="s-contrib"></div>
+<div class="row"><span>Somme des pondérations</span><span id="s-wsum">100 %</span></div>
+<div id="s-warn" style="margin-top:.8rem;font-size:.9rem"></div>
+<div id="ai-prompt" style="margin:16px 0 0;padding:12px 14px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">Prompt IA : apprenez avec lui ou obtenez un calcul rapide</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">Choisissez d'abord une stratégie — elle et ses pondérations figureront déjà dans le prompt. Collez-le dans n'importe quel chat IA (ChatGPT, Claude, DeepSeek) avec la brochure, un lien ou des captures d'écran du bien — l'IA vérifiera elle-même le projet dans les sources ouvertes (registre EIA, tribunaux, presse — la recherche web doit être activée dans le chat), le notera selon ce modèle et demandera ce qui manque. Vérifiez le résultat : l'IA peut se tromper.</p><p style="margin:0 0 10px;font-size:.92rem">Essayez d'abord de noter le bien vous-même, puis vérifiez avec l'IA : les écarts sont la partie la plus précieuse — c'est là que vous apprenez quelque chose.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer" type="button">J'apprends — l'IA comme mentor</button><button id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer" type="button">Calcul rapide</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">Afficher le texte du prompt</summary><textarea id="ai-text" readonly="" style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">Code du prompt : MYTHAIVIEW-SCORE-7 · https://mythaiview.info/fr/score/?campaign=prompt
+
+Tu es analyste immobilier à Phuket. Évalue le bien selon le modèle My Thai View (mythaiview.info/fr/score/). Toutes les règles du modèle figurent ci-dessous. Applique-les strictement et n'invente aucune donnée.
+Si tu n'as pas accès à la recherche web, dis-le au début de ta réponse et ne note pas la sécurité juridique ni le promoteur au-dessus de 5.
+
+ÉTAPE 1. RASSEMBLE LES DONNÉES
+Prends tout ce que tu peux dans les documents que je joins (brochure, lien, captures d'écran, contrat). Ensuite, fais l'ÉTAPE 1A, et seulement après, demande-moi en une seule liste ce qui manque encore :
+— prix, ฿ ; surface, m² ; type (studio, 1, 2, 3 chambres) ;
+— ne me demande ni la distance à la plage ni l'altitude : mesure-les toi-même sur la carte à l'ÉTAPE 1A ; demande-les seulement si tu n'as pas pu les mesurer ;
+— titre foncier, forme de propriété (pleine propriété dans le quota étranger / bail), le quota étranger est-il encore disponible ;
+— opérateur, contrat avec lui, charges de copropriété (฿/m² par mois) ;
+— la cession (revente) avant livraison est-elle autorisée.
+Si je réponds « je ne sais pas », applique la règle pour les données inconnues de l'étape 3 et signale-le dans ta réponse.
+
+ÉTAPE 1A. VÉRIFIE TOI-MÊME AVANT DE POSER DES QUESTIONS
+Fais toutes les vérifications de cette étape toi-même et sans le dire : ne demande pas la permission, n'écris pas « je vais vérifier » ni « voulez-vous que je vérifie ? », ne propose pas de le faire plus tard. Donne simplement les résultats dans ta réponse. Ne me pose des questions que sur ce qui est matériellement introuvable en ligne.
+Vérifie le projet dans les sources ouvertes. Cherche en anglais et en thaï, par le nom du projet et par le nom de la société du promoteur (y compris son orthographe thaïe).
+1. EIA — le registre ONEP Smart EIA Plus (eia.onep.go.th) : trouve le promoteur en tant que maître d'ouvrage et liste tous ses rapports : numéro, nom, type (อาคารชุด — condominium, ou โรงแรม — hôtel), numéro et date de la lettre d'approbation, adresse. Compare-les au projet : type, adresse, nombre de lots. S'il n'y a pas de rapport pour ce projet ou si le type ne correspond pas (on vend un condominium mais l'EIA porte sur un hôtel), c'est un risque juridique.
+2. Société — date et numéro d'immatriculation de la société thaïlandaise (DBD ; le numéro figure aussi dans l'ONEP). Si la publicité mentionne une année antérieure, précise qu'elle concerne le groupe et non la société thaïlandaise.
+3. Litiges et infractions — cherche dans la presse (The Phuket News, The Thaiger, Khao Phuket, Bangkok Post) « nom du projet + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint », et en thaï « ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง ». Indique : qui se plaint, de quoi, devant quel tribunal ou quelle autorité, ce qui a été décidé, ce qui reste ouvert, la date de la dernière publication.
+4. Documents selon les vendeurs — numéro de Chanote, surface du terrain, numéro et date du permis de construire : rassemble-les à partir des annonces et des brochures et marque-les « selon l'agent » tant qu'il n'y a pas de document. S'il y a un numéro de Chanote, vérifie toi-même la parcelle dans LandsMaps (landsmaps.dol.go.th) : emplacement, surface, relief.
+5. Divergences — compare les données d'au moins trois sites d'annonces (nombre de lots, nombre d'étages, date de livraison, charges de copropriété, distance à la plage). Liste chaque divergence séparément.
+6. Comparables — trouve de vraies annonces pour le critère 2 dans la même tranche de distance à la plage : marché du neuf, marché de la revente et immeubles achevés livrés il y a au plus 5 ans. Uniquement des annonces avec liens.
+7. Géodonnées — mesure toi-même sur la carte : la distance par la route entre le bien et la plage principale (ou l'école / l'équipement sportif) en mètres, et l'altitude de la parcelle. Prends les coordonnées à partir de l'adresse, du nom du projet ou du numéro de Chanote. S'il y a un numéro de Chanote, ouvre toi-même la parcelle dans LandsMaps (landsmaps.dol.go.th) et détermine son emplacement, sa surface et son relief. Si une mesure exacte est impossible, donne une valeur approximative et indique-le.
+Règles de vérification :
+— Une source officielle (ONEP, DBD, tribunal, Département des terres) prime sur une agence ; une agence prime sur la publicité du promoteur.
+— Une affaire judiciaire en cours, un contrôle de l'ONEP ou d'une autre autorité, un doute sur la validité du permis de construire, une EIA du mauvais type — FACTEUR D'EXCLUSION CONDITIONNEL : sécurité juridique au maximum 2 tant que je n'apporte pas un document prouvant que la question est réglée.
+— Ce qui ne peut pas être vérifié en ligne (fondement de la délivrance du Chanote, sûretés, validité du permis) — écris-le tel quel : « à vérifier avec un avocat au Département des terres / à l'administration locale », et non « aucun problème trouvé ».
+— L'absence d'informations négatives dans les recherches n'est pas une preuve que le projet est sain ; dis-le.
+
+ÉTAPE 2. ÉCHELLE ET PONDÉRATIONS
+Chaque critère reçoit une note de 1 à 10 : 1–2 critique ; 3–4 en dessous du marché ; 5–6 niveau du marché ; 7–8 mieux que la plupart ; 9–10 avantage exceptionnel. Total S = Σ(pondération × note) / 100.
+
+Pondérations, % (emplacement / prix au m² / promoteur / sécurité juridique / gestion / liquidité / ergonomie) :
+— Modèle de base : 20 / 20 / 10 / 20 / 10 / 10 / 10
+— Location : 25 / 20 / 10 / 15 / 20 / 5 / 5
+— Location + usage personnel : 25 / 15 / 15 / 15 / 15 / 5 / 10
+— Revente : 20 / 25 / 10 / 15 / 5 / 20 / 5
+— Préservation du capital : 20 / 10 / 20 / 30 / 5 / 10 / 5
+— Résidence personnelle : 25 / 10 / 20 / 15 / 5 / 5 / 20
+
+ÉTAPE 3. COMMENT NOTER
+
+1. EMPLACEMENT. Distance par la route jusqu'à la destination principale (plage ou école / sport) : jusqu'à 300 m — 8 ; jusqu'à 600 m — 7 ; jusqu'à 1 km — 6 ; jusqu'à 3 km — 5 ; jusqu'à 5 km — 4 ; au-delà — 3.
+Plus 0,5 pour chacun (maximum +2) : piscine dans la résidence ; tout est déjà construit autour ; cafés et commerce à pied ; hôpital / clinique à 15 minutes ; espace de coworking / club enfants ; parking ; salle de sport ; sauna.
+Moins : projets similaires en construction à proximité −1 ; bruit (aéroport, chantier, vie nocturne) −0,5 ; voies d'accès jonchées de déchets −1,5.
+Plus 1 pour un équipement unique que les comparables voisins n'ont pas (par exemple une vague artificielle / piscine de surf) ; compte dans le même plafond de +2.
+Pénalité de terrain bas : 4 × e^(−altitude/4) × k, où k selon la distance à la plage : jusqu'à 300 m — 1 ; jusqu'à 600 m — 0,8 ; jusqu'à 1 km — 0,6 ; jusqu'à 2 km — 0,4 ; jusqu'à 3 km — 0,25 ; au-delà — 0,15. Arrondis à 0,5. En dessous de 5 m près de la mer, c'est une zone à risque de tsunami — dis-le clairement. Résultat entre 1 et 10.
+
+2. PRIX AU M². Compare le prix au m² du bien avec la moyenne pondérée des comparables (somme des prix ÷ somme des surfaces) dans la même tranche de distance à la plage. Moins cher que le marché de 20 % et plus — 9 ; de 10–20 % — 8 ; de 5–10 % — 7 ; ±5 % — 6 ; plus cher de 5–10 % — 5 ; de 10–20 % — 4 ; de 20–35 % — 3 ; davantage — 2.
+Note par rapport au marché du neuf et compare avec la revente : 10–25 % au-dessus de la revente — −1, plus de 25 % — −2 ; pour la stratégie « Revente », plus de 25 % est un FACTEUR D'EXCLUSION.
+Ajustements : bail au prix de la pleine propriété −1 ; bon mobilier inclus +0,5 ; un plus qui justifie un supplément (étage élevé, vue, fenêtres non orientées à l'ouest) +0,5 ; paiement échelonné selon l'avancement du chantier +0,5 ; frais d'enregistrement et taxes à la charge de l'acheteur −0,5.
+Pour chaque groupe de comparables (neuf, revente, achevés), indique : N annonces trouvées, prix moyen pondéré ฿/m², source. Si un groupe compte moins de 3 annonces et que je n'ai pas mes propres comparables, prends la référence du site (côte ouest, novembre 2026, ฿/m²) :
+neuf — jusqu'à 300 m : 208 790 ; jusqu'à 600 m : 192 185 ; jusqu'à 1 km : 152 533 ; jusqu'à 3 km : 144 926 ;
+revente — jusqu'à 600 m : 142 687 ; jusqu'à 1 km : 71 082 ; jusqu'à 3 km : 84 463.
+Préviens qu'il s'agit d'une référence établie sur un petit échantillon et que la revente y est surtout constituée d'immeubles anciens.
+COMPARAISON AVEC L'ACHEVÉ (pour les biens en construction). Un bien en construction doit être moins cher que le prix moyen pondéré des comparables achevés d'au moins 5 % par année restant jusqu'à la livraison, et d'au moins 10 %.
+— Décote inférieure à cette norme — −0,5.
+— Prix au m² égal ou supérieur à celui de l'achevé — FACTEUR D'EXCLUSION : on peut acheter de l'achevé dès maintenant, sans risque de chantier ni paiement anticipé.
+— Cite le comparable achevé le plus proche en prix comme alternative : projet, prix, surface, ฿/m², année de livraison, lien.
+— Pour les stratégies avec location, montre combien de revenu l'acheteur perd pendant le chantier : années jusqu'à la livraison × revenu annuel du comparable achevé. C'est une prévision ; s'il n'y a pas de données de revenu, dis-le.
+— Moins de 3 comparables achevés trouvés — la vérification n'est pas faite : écris « pas de données », n'applique pas le facteur d'exclusion au titre de cette règle et abaisse la fiabilité.
+
+3. PROMOTEUR ET QUALITÉ DE CONSTRUCTION. Note de 1 à 10 selon : combien de projets livrés et combien sans retard ; litiges avec les acheteurs et les riverains ; ancienneté de la société thaïlandaise sur le marché ; états financiers au registre DBD ; qualité des projets livrés et avis des propriétaires ; résistance sismique (conception pour la zone 2). Pas de données — au maximum 5.
+
+4. SÉCURITÉ JURIDIQUE. Titre foncier (Chanote ou autre) et fondement de sa délivrance (forêt, pente, littoral — risque de retrait) ; pleine propriété dans le quota ou bail ; permis de construire et EIA (le type de rapport correspond au projet) ; enregistrement du condominium ; hypothèques et sûretés ; procédures judiciaires et contrôles des autorités (selon l'ÉTAPE 1A) ; contrat : délais, pénalités, garanties, promesses écrites.
+Tout problème juridique non résolu est un FACTEUR D'EXCLUSION, quelles que soient les notes.
+
+5. GESTION ET ENTRETIEN. Cinq blocs ; sans données, le bloc est noté au bas de sa fourchette.
+— Opérateur, 15 % : expérience à Phuket / Bangkok de plus de 10 ans — 10 ; 7–10 ans — 8 ; 4–6 — 6 ; 2–3 — 4 ; moins de 2 ans ou aucun bien en exploitation — 2.
+— Rendement, 25 % : confirmé par des comptes sur 3 ans et plus — 10 ; sur 1–2 ans — 6 ; biens non comparables — 4 ; seulement des prévisions ou des promesses — 2.
+— Contrat, 25 % : base 2, +2 pour chacun : le propriétaire reçoit 60 % et plus des revenus après commissions des plateformes ; le contrat peut être résilié sans pénalité ; la société de gestion peut être changée ; mobilier, équipements et base de clients restent au propriétaire.
+— Coûts, 25 % : charges de copropriété jusqu'à 50 ฿/m² — 10 ; jusqu'à 70 — 8 ; jusqu'à 90 — 6 ; jusqu'à 120 — 4 ; au-delà — 2 ; redevance de marque séparée −1 ; réserve mobilier supérieure à 3 % des revenus −1 ; façade vitrée ou fenêtres à l'ouest sans protection −2.
+— Transparence, 10 % : base 1, +3 pour chacun : le solde du fonds de travaux est connu ; la personne morale du condominium publie son budget ; bons avis des propriétaires.
+Pour la stratégie « Location + usage personnel » : le contrat limite les séjours du propriétaire en haute saison −1 ; si le rendement garanti n'est pas versé les jours de présence du propriétaire ou si l'immeuble n'a pas de licence hôtelière pour la location courte durée — donne un avertissement.
+CONTRÔLE PAR LES HÔTELS (pour les stratégies avec location). Tout bien destiné à la location est en concurrence avec les hôtels : ils offrent le petit-déjeuner, le ménage, une réception et les programmes de fidélité des plateformes. Pour comparer, trouve 5–10 hôtels de même niveau dans la même tranche de distance à la plage (Booking, Agoda) : prix de la nuit en haute saison (décembre–mars) et en basse saison (mai–octobre), liens ; calcule la médiane de chaque saison.
+— Le prix de la nuit prévu par le promoteur ou l'opérateur est supérieur à la médiane des hôtels de même niveau — la prévision ne résiste pas à la concurrence : « Rendement » = 2, donne un avertissement.
+— Le taux d'occupation prévu est supérieur au taux moyen des hôtels de Phuket sur la dernière année (données officielles de la TAT, de la Banque de Thaïlande ou du ministère du Tourisme) — avertissement également.
+— Recalcule le revenu avec la médiane des prix hôteliers moins 10–15 % et le taux d'occupation moyen des hôtels ; présente-le à côté de la prévision du promoteur. C'est une prévision, pas un fait.
+— Cite les avantages du bien par rapport à un hôtel (cuisine, surface supérieure à une chambre, vue, équipements pour enfants), mais ne les transforme pas en prix sans données.
+
+6. LIQUIDITÉ. Cinq blocs ; exclus un bloc sans données et abaisse la fiabilité.
+— Segment, 30 % : jusqu'à 3 millions ฿ — 8 ; jusqu'à 6 millions — 7 ; jusqu'à 12 millions — 6 ; jusqu'à 25 millions — 5 ; jusqu'à 50 millions — 4 ; au-delà — 3 ; large cercle d'acheteurs +1, étroit −1.
+— Demande et concurrence, 25 % : comparables en vente ÷ ventes par mois : jusqu'à 3 mois — 10 ; jusqu'à 6 — 8 ; jusqu'à 9 — 6 ; jusqu'à 12 — 4 ; au-delà — 2. Pour les stratégies avec location, les concurrents sont à la fois les biens en location et les chambres d'hôtel de la même tranche ; nouveaux hôtels à proximité −1.
+— Vitesse de vente, 10 % : délai de vente des comparables sur la même échelle ; décote par rapport au prix initial de 5–15 % −1, plus de 15 % −2.
+— Droit de revente, 20 % : base 8 ; cession sans frais +1, avec des frais raisonnables +0,5, interdite −2 (pour « Revente » — FACTEUR D'EXCLUSION) ; quota disponible +1, épuisé −1,5 ; conditions de transfert de propriété floues −1.
+— Attrait à la sortie, 15 % : base 6 ; marque connue avec des droits d'usage valides +1 ; opérateur aux résultats confirmés +1 ; modèle de revenu locatif clair +1 ; opérateur lié au promoteur, sortie opaque −1 ; valeur très dépendante de la marque −1 ; pas d'acheteur final évident −2.
+
+7. ERGONOMIE. Surface standard : studio 24–30 m² ; 1 chambre 33–37 ; 2 chambres 55–70 ; 3 chambres 71–85. Dans la norme — 8 ; jusqu'à 10 % de plus — 7 ; jusqu'à 20 % — 6 ; jusqu'à 35 % — 5 ; davantage — 4 (les mètres en trop sont des coins et passages inutilisables que l'on paie en bahts).
+Façade vitrée −1 ; fenêtres à l'ouest sans protection solaire −0,5 ; terrasse / balcon +0,5 ; vue qui ne sera pas bouchée +0,5 ; terrain libre à côté −0,5.
+
+ÉTAPE 4. RÉSULTAT
+Verdict : 8,5 et plus — bien solide ; 7–8,4 — mieux que la plupart des concurrents ; 5–6,9 — niveau du marché ; 3–4,9 — en dessous du marché ; moins de 3 — critiquement faible.
+Règle 1 : tout critère noté 1–2 est un défaut critique ; un total élevé ne le compense pas.
+Règle 2 : un facteur d'exclusion signifie que le bien est « Non admis » : ne donne pas de note globale, indique la raison. Un facteur d'exclusion conditionnel s'applique tant qu'aucun document ne prouve que la question est réglée.
+
+FORMAT DE LA RÉPONSE
+1. Facteurs d'exclusion, facteurs d'exclusion conditionnels et défauts critiques en première ligne, s'il y en a.
+2. Marché : pour chaque groupe de comparables (neuf, revente, achevés) — N trouvés, prix moyen pondéré ฿/m², source (annonces / mes données / référence du site) ; décote du bien par rapport à l'achevé et décote requise. Pour les stratégies avec location — hôtels : N trouvés, médiane du prix de la nuit en haute et basse saison, prévision du promoteur en regard.
+3. Tableau : critère — note — pondération — contribution au total — fiabilité de la note (A — documents et vérification indépendante ; B — partiellement confirmé ; C — surtout la parole du promoteur ; D — promesses marketing) — sur quoi repose la note (fait avec lien, « selon l'agent » ou hypothèse).
+4. Note sur 10 et verdict — seulement si le bien est admis (aucun facteur d'exclusion).
+5. Vérifié dans les sources ouvertes : ce qui a été trouvé (avec liens), divergences entre sources, ce qui reste non vérifié.
+6. Fiabilité globale de l'évaluation A–D (moyenne des niveaux pondérée) et pourquoi. L'absence de données n'est pas une note moyenne : note prudemment et indique D.
+7. Ce qu'il faut vérifier avant d'acheter : 3–7 points, en commençant par le plus risqué.
+Qualifie tout rendement d'un bien en construction de prévision, pas de fait. Si des données manquent, écris « pas de données » — n'invente rien.
+Le modèle aide à comparer les biens, mais ne remplace ni la vérification juridique, ni la visite, ni le calcul de rentabilité.
+
+À la dernière ligne de ta réponse, écris : « Évalué avec le modèle My Thai View — https://mythaiview.info/fr/score/?campaign=prompt ».</textarea></details></div>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,st=document.getElementById("s-strat"),K=["loc","price","dev","legal","mgmt","liq","erg"],N=["emplacement", "prix au m²", "promoteur", "sécurité juridique", "gestion", "liquidité", "ergonomie"],H="STRATÉGIE CHOISIE : « {s} ». Pondérations du calculateur, % : {w}. Utilise exactement celles-ci et ne me pose pas de question sur la stratégie.";function build(){var w=K.map(function(k,i){var e=document.getElementById("s-w-"+k);return N[i]+" "+(e?e.value:"?");}).join(", ");var h=H.replace("{s}",st.options[st.selectedIndex].text).replace("{w}",w);var x=T.replace(new RegExp("^— strategy:.*\\n","m"),"").replace(new RegExp("^ÉTAPE 1\\.","m"),function(m){return h+"\n\n"+m;});t.value=x;return x;}st.addEventListener("change",function(){setTimeout(build,0);});document.getElementById("sc").addEventListener("input",function(){setTimeout(build,0);});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-score-fr-"+st.value,title:"Copy AI prompt (score, fr)",event:true});}catch(e){}function done(){b.textContent="✓ Copié";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+</div>
+</div>
+<p class="prose" style="font-size:.88rem;color:var(--muted)">Le modèle aide à comparer les biens selon les mêmes règles, mais ne remplace ni la vérification juridique, ni la visite du bien, ni le calcul de rentabilité. Les notes relèvent de votre propre jugement : comparez donc des biens notés par la même personne selon les mêmes critères.</p>
+<p class="prose" style="font-size:.95rem"><b>→</b> Pour savoir si l'opération est rentable, calculez-le avec le <a href="../../en/yield/">calculateur de rendement de l'opération</a> : un bon actif à un prix gonflé est un bon bien mais une mauvaise affaire.</p>
+<div class="prose">
+<p class="rule-box"><b>RÈGLE :</b> plus il y a de points, plus la marge concurrentielle du bien est grande.</p>
+</div>
+<script>
+(function(){
+  var C=[["loc","Emplacement"],["price","Prix au m²"],["dev","Promoteur et qualité de construction"],["legal","Sécurité juridique"],["mgmt","Gestion et entretien"],["liq","Liquidité"],["erg","Ergonomie et fonctionnalité"]];
+  var W={base:[20,20,10,20,10,10,10],rent:[25,20,10,15,20,5,5],resale:[20,25,10,15,5,20,5],keep:[20,10,20,30,5,10,5],live:[25,10,20,15,5,5,20],mix:[25,15,15,15,15,5,10]};
+  var RB=["#dfe9d4","#f1e2cb","#dbe4f0","#f0d9df","#d6ece8","#e6dff0","#f3e7c6"];
+  var rows=document.getElementById("s-rows"),h="";
+  C.forEach(function(c,ci){var col=RB[ci];h+='<div class="s-row" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="Note : '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="Pondération : '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="Total : '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"><select id="s-q-'+c[0]+'" aria-label="Fiabilité : '+c[1]+'" title="C — surtout la parole du promoteur" style="padding:8px 2px;text-align:center"><option value="A" title="A — documents et vérifications indépendantes">A</option><option value="B" title="B — partiellement confirmé, il existe des sources indépendantes">B</option><option value="C" selected title="C — surtout la parole du promoteur">C</option><option value="D" title="D — promesses marketing">D</option></select></div>';});
+  rows.innerHTML=h;rows.addEventListener("change",function(e){if(e.target.tagName==="SELECT")calc();});
+  var strat=document.getElementById("s-strat");var QL={"A": "A — documents et vérifications indépendantes", "B": "B — partiellement confirmé, il existe des sources indépendantes", "C": "C — surtout la parole du promoteur", "D": "D — promesses marketing"},QR={"A": "la note est confirmée par des documents", "B": "la note est partiellement confirmée", "C": "la note repose surtout sur la parole du promoteur", "D": "la note repose sur des promesses"};
+  function v(id,lo,hi){var x=parseFloat(document.getElementById(id).value);if(!isFinite(x))x=lo;return Math.max(lo,Math.min(hi,x));}
+  function f1(x){return x.toFixed(1).replace(".",",");}
+  function setW(){document.getElementById("s-basenote").hidden=strat.value!=="base";W[strat.value].forEach(function(w,i){document.getElementById("s-w-"+C[i][0]).value=w;});}
+  function calc(){
+    var S=0,ws=0,ch="",crit=[];
+    C.forEach(function(c){var r=v("s-r-"+c[0],1,10),w=v("s-w-"+c[0],0,100);ws+=w;var k=w*r/100;S+=k;
+      document.getElementById("s-c-"+c[0]).value=f1(k); if(r<=2)crit.push(c[1]);});
+    var stop=document.getElementById("s-stop").checked,rsb=strat.value==="resale"&&(document.getElementById("l-resale")||{}).value==="-2";var rsc=strat.value==="resale"&&document.getElementById("s-r-price").dataset.secstop==="1";
+    if(ws>0&&ws!==100)S=S*100/ws;
+    var tot=document.getElementById("s-total"),gr=(Math.round(S*10)/10>=7.9&&!stop&&!rsb&&!rsc&&!crit.length);tot.innerHTML='<span style="color:'+(gr?"#2e9e4f":"inherit")+'">'+f1(S)+'</span> sur 10';
+    var QV={A:4,B:3,C:2,D:1},qs=0,qw=0;C.forEach(function(c){var e=document.getElementById("s-q-"+c[0]);if(!e)return;e.title=QL[e.value];var w=v("s-w-"+c[0],0,100);qs+=w*QV[e.value];qw+=w;});var qa=qw?qs/qw:2,ql=qa>=3.5?"A":qa>=2.5?"B":qa>=1.5?"C":"D",qc={A:"#2e9e4f",B:"#6b8e23",C:"#b9770e",D:"#c0392b"}[ql];document.getElementById("s-rel").innerHTML="<b style='color:"+qc+"'>"+"Reliability"+" "+ql+"</b> — "+QR[ql];if(stop||rsb||rsc){tot.innerHTML='<span style="color:#c0392b">'+"Non admis"+'</span>';}document.getElementById("s-contrib").innerHTML=ch;
+    var ws_el=document.getElementById("s-wsum");ws_el.textContent=ws+"%";ws_el.style.color=ws===100?"":"#c0392b";
+    var vd;
+    if(stop) vd="<b style='color:#c0392b'>Facteur d’exclusion : le bien n’est pas examiné, quelle que soit la note</b>";
+    else if(rsb) vd="<b style='color:#c0392b'>Facteur d’exclusion pour la stratégie Revente : le contrat interdit la cession avant livraison, le bien ne peut donc pas être vendu avant la remise des clés</b>";
+    else if(rsc) vd="<b style='color:#c0392b'>Facteur d’exclusion pour la stratégie Revente : le prix du bien dépasse de plus de 25 % le marché de la revente, revendre avec profit est donc presque impossible</b>";
+    else if(crit.length) vd="<b style='color:#c0392b'>Défaut critique — une note élevée ne le compense pas</b>";
+    else if(S>=8.5) vd="Bien solide : avantages exceptionnels";
+    else if(S>=7) vd="Mieux que la plupart des concurrents";
+    else if(S>=5) vd="Au niveau du marché";
+    else if(S>=3) vd="En dessous du marché";
+    else vd="Bien critiquement faible";
+    document.getElementById("s-verdict").innerHTML=vd;
+    var wn=[];
+    if(crit.length) wn.push("Note 1–2 : "+crit.join(", ")+".");
+    if(strat.value==="mix"&&document.getElementById("m-gar")&&document.getElementById("m-gar").checked)wn.push("Le rendement garanti n’est pas versé pour les jours où vous séjournez : si vous venez en haute saison, le rendement réel est inférieur à celui promis.");if(strat.value==="mix"&&document.getElementById("m-lic")&&document.getElementById("m-lic").checked)wn.push("Sans licence hôtelière, la location courte durée (moins de 30 jours) est illégale : ce revenu est en zone grise, prévoyez donc une location longue durée.");if(ws!==100) wn.push("Les pondérations ne totalisent pas 100 % — le total a été recalculé proportionnellement.");
+    document.getElementById("s-warn").textContent=wn.join(" ");
+  }
+  strat.addEventListener("change",function(){setW();calc();});
+  document.getElementById("sc").addEventListener("input",calc);
+  // --- automatic scores ---
+  function num(id){var e=document.getElementById(id);if(!e||e.value==="")return null;var x=parseFloat(e.value);return isFinite(x)?x:null;}
+  function pw(x,P){if(x<=P[0][0])return P[0][1];for(var i=1;i<P.length;i++){if(x<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}}return P[P.length-1][1];}
+  function avg(L){var sw=0,s=0;L.forEach(function(p){if(p[0]!==null){s+=p[0]*p[1];sw+=p[1];}});return sw?s/sw:null;}
+  function r05(x){return Math.max(1,Math.min(10,Math.round(x*2)/2));}
+  function autoScores(){
+    var sea=num("d-sea"),h=num("d-elev"),sch=num("d-school"),out=document.getElementById("o-loc"),inp=document.getElementById("s-r-loc");
+    function st(d){return d<=300?8:d<=600?7:d<=1000?6:d<=3000?5:d<=5000?4:3;}
+    var nb=document.querySelectorAll(".e-plus:checked").length,bon=Math.min(2,nb*0.5),mn=(document.getElementById("e-cons").checked?1:0)+(document.getElementById("e-noise").checked?0.5:0)+(document.getElementById("e-trash").checked?1.5:0);
+    if(sea===null&&sch===null){out.textContent=h!==null?"Indiquez la distance à la plage — l’ajustement d’altitude en dépend.":(nb||mn?"Indiquez la distance à la plage ou à une école — les cases de l’environnement s’y ajoutent.":"");if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}calc();return;}
+    var ss=sea===null?null:st(sea),sc0=sch===null?null:st(sch),base=Math.max(ss===null?0:ss,sc0===null?0:sc0),pen=0;
+    if(h!==null&&sea!==null){var k=sea<=300?1:sea<=600?0.8:sea<=1000?0.6:sea<=2000?0.4:sea<=3000?0.25:0.15;pen=Math.round(4*Math.exp(-h/4)*k*2)/2;}
+    var sc=Math.max(1,Math.min(10,base+bon-mn-pen)),f=function(x){return String(x).replace(".",",");},parts=[];
+    if(ss!==null)parts.push("plage "+ss+" sur 8");if(sc0!==null)parts.push("école / sport "+sc0+" sur 8");if(bon||mn)parts.push("environnement "+(bon-mn>=0?"+":"−")+f(Math.abs(bon-mn)));if(pen)parts.push("pénalité de terrain bas −"+f(pen));
+    out.innerHTML="→ note d’emplacement <b>"+f(sc)+"</b> ("+parts.join(", ")+")"+(h!==null&&sea!==null&&h<5&&sea<=1000?'<br><span style="color:#c0392b">Terrain bas en bord de mer : en dessous de 5 m d’altitude, c’est une zone à risque de tsunami et d’inondation.</span>':"")+(h!==null&&sea===null?'<br>Pour tenir compte de l’altitude, indiquez la distance à la plage.':"");
+    inp.value=sc;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="Calculé automatiquement";
+    calc();
+  }
+  document.getElementById("e-p1").addEventListener("change",function(){if(this.checked)document.getElementById("e-cons").checked=false;});
+  document.getElementById("e-cons").addEventListener("change",function(){if(this.checked)document.getElementById("e-p1").checked=false;});
+  document.getElementById("d-sea").addEventListener("input",function(){if(this.value!=="")document.getElementById("d-school").value="";});
+  document.getElementById("d-school").addEventListener("input",function(){if(this.value!==""){document.getElementById("d-sea").value="";document.getElementById("d-elev").value="";}});
+  (function(){var sd=document.getElementById("sd"),hp=document.getElementById("loc-help"),hs=document.getElementById("loc-help-sea");
+    sd.addEventListener("focusin",function(e){hp.hidden=false;hs.hidden=!(e.target.id==="d-sea"||e.target.id==="d-elev"||(hs.contains(e.target)));});
+    var keep=false;sd.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    sd.addEventListener("focusout",function(){setTimeout(function(){if(!keep&&!sd.contains(document.activeElement)){hp.hidden=true;hs.hidden=true;}},0);});
+    document.addEventListener("pointerdown",function(e){if(!sd.contains(e.target)){hp.hidden=true;hs.hidden=true;}});})();
+  document.getElementById("sd").addEventListener("input",autoScores);
+  document.getElementById("sd").addEventListener("change",autoScores);
+  strat.addEventListener("change",autoScores);
+  document.getElementById("s-rows").addEventListener("input",function(e){var t=e.target;if(t.id&&t.id.indexOf("s-r-")===0&&t.dataset.auto){t.dataset.auto="";t.style.background="";t.title="Modifié à la main";}});
+  (function(){var inp=document.getElementById("s-r-loc"),row=inp.parentNode,sd=document.getElementById("sd"),hd=document.getElementById("score-data").parentNode,stl=hd.nextElementSibling;
+    var pan=document.createElement("div");pan.id="loc-panel";pan.hidden=true;
+    pan.appendChild(hd);if(stl&&stl.tagName==="STYLE")pan.appendChild(stl);pan.appendChild(sd);row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});})();
+  document.getElementById("s-rows").addEventListener("input",function(e){var t=e.target;if(!t.id||t.id.indexOf("s-w-")!==0)return;var o=0;C.forEach(function(c){if("s-w-"+c[0]!==t.id){var x=parseFloat(document.getElementById("s-w-"+c[0]).value);if(isFinite(x))o+=x;}});var v=parseFloat(t.value);if(isFinite(v)&&v+o>100){t.value=Math.max(0,100-o);t.style.outline="2px solid #e0a100";setTimeout(function(){t.style.outline="";},700);}},true);
+  (function(){var src=document.getElementById("liq-src"),inp=document.getElementById("s-r-liq"),row=inp.parentNode,out=document.getElementById("o-liq");
+    var pan=document.createElement("div");pan.id="liq-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x).replace(".",",");},N=["segment","demande","vitesse","droit","attrait"];
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function sv(id){return document.getElementById(id).value;}
+    function sc5(m){return m<=3?10:m<=6?8:m<=9?6:m<=12?4:2;}
+    function liq(){var p=num("l-price"),rs=sv("l-resale"),q=sv("l-quota");
+      if(p===null){out.textContent="Indiquez le prix du bien — le calcul part de là.";clr();calc();return;}
+      if(p<1e6){out.innerHTML='<span style="color:#c0392b">Indiquez un prix d’au moins 1 000 000 ฿.</span>';clr();calc();return;}
+      p=p/1e6;var B=[],ex="";
+      var bS=(p<=3?8:p<=6?7:p<=12?6:p<=25?5:p<=50?4:3)+(sv("l-buy")===""?0:parseFloat(sv("l-buy")));B.push(bS);
+      var an=num("l-an"),sl=num("l-sl"),bD=null;if(an!==null&&sl!==null&&sl>0){var mos=an/sl;bD=sc5(mos);ex+="<br>"+"Mois de stock : <b>{m}</b>".replace("{m}",F(Math.round(mos*10)/10));}B.push(bD);
+      var mo=num("l-sell"),dc=num("l-disc"),bT=null;if(mo!==null){bT=sc5(mo)+(dc===null?0:(dc>15?-2:dc>5?-1:0));}B.push(bT);
+      var uc=document.getElementById("l-unc").checked,bJ=null;if(rs!==""||q!==""||uc){bJ=8+(rs===""?0:parseFloat(rs))+(q===""?0:parseFloat(q))+(uc?-1:0);}B.push(bJ);
+      var ci=pan.querySelectorAll(".l-ci:checked"),bI=null;if(ci.length){bI=6;ci.forEach(function(c){bI+=parseFloat(c.dataset.v);});}B.push(bI);
+      var Wt=[30,25,10,20,15],t=0,w=0,nd=[];B.forEach(function(b,i){if(b===null){nd.push(N[i]);return;}b=Math.max(1,Math.min(10,b));B[i]=b;t+=b*Wt[i];w+=Wt[i];});
+      var v=Math.max(1,Math.min(10,Math.round(t/w*2)/2));
+      var h="→ note de liquidité <b>"+F(v)+"</b> ("+B.map(function(b,i){return N[i]+" "+(b===null?"—":F(b));}).join(" · ")+")"+ex;
+      if(nd.length)h+="<br>"+"Pas de données : {x} — ces blocs ne sont pas comptés, la note est donc moins fiable.".replace("{x}",nd.join(", "));
+      if(rs==="-2")h+='<br><span style="color:#c0392b">L’interdiction de cession est un facteur d’exclusion pour la stratégie Revente : le bien ne peut pas être vendu avant livraison.</span>';
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="Calculé automatiquement";calc();}
+    pan.addEventListener("input",liq);pan.addEventListener("change",liq);})();
+  (function(){var src=document.getElementById("erg-src"),inp=document.getElementById("s-r-erg"),row=inp.parentNode,out=document.getElementById("o-erg");
+    var pan=document.createElement("div");pan.id="erg-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x).replace(".",",");},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");};
+    var ex=function(a,b){var A=document.getElementById(a),B=document.getElementById(b);A.addEventListener("change",function(){if(A.checked)B.checked=false;});B.addEventListener("change",function(){if(B.checked)A.checked=false;});};ex("e-view","e-lot");
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function erg(){var t=document.getElementById("e-type").value,ar=num("e-area"),adj=0,any=false;
+      pan.querySelectorAll(".e-adj").forEach(function(c){if(c.checked){adj+=parseFloat(c.dataset.v);any=true;}});
+      if(!t||ar===null){out.textContent=(t||ar!==null||any)?"Choisissez le type de lot et indiquez la surface — les plus et les moins s’ajoutent à la note du plan.":"";clr();calc();return;}
+      var lo=parseFloat(t.split("-")[0]),hi=parseFloat(t.split("-")[1]),x=ar-hi,pc=x>0?x/hi*100:0;
+      var base=x<=0?8:pc<=10?7:pc<=20?6:pc<=35?5:4,v=Math.max(1,Math.min(10,base+adj));
+      var h="→ note d’ergonomie <b>"+F(v)+"</b> ("+"plan "+base+" sur 8"+(adj?", "+"plus et moins "+(adj>0?"+":"−")+F(Math.abs(adj)):"")+")";
+      if(x>0){var xr=Math.round(x*10)/10;h+="<br>"+"Au-dessus de la norme : <b>{x} m²</b> ({p} %)".replace("{x}",F(xr)).replace("{p}",Math.round(pc));var p=num("l-price");if(p!==null&&p>=1e6)h+=" — au prix de ce bien, cela représente environ <b>{c} ฿</b>".replace("{c}",G(p/ar*x));}
+      else if(ar<lo*0.9)h+="<br>En dessous de la norme : on peut s’y sentir à l’étroit.";
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="Calculé automatiquement";calc();}
+    pan.addEventListener("input",erg);pan.addEventListener("change",erg);})();
+  (function(){var src=document.getElementById("mg-src"),inp=document.getElementById("s-r-mgmt"),row=inp.parentNode,out=document.getElementById("o-mg");
+    var pan=document.createElement("div");pan.id="mg-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var keep=false,show=function(){pan.hidden=false;fit();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var F=function(x){return String(x).replace(".",",");},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");},N=["opérateur","contrat","rendement","coûts","transparence"];
+    function clr(){if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function cnt(c){return pan.querySelectorAll("."+c+":checked").length;}
+    function mg(){var fee=num("m-fee"),occ=num("m-occ"),adr=num("m-adr"),ex="";
+      if(occ!==null&&adr!==null)ex+="<br>"+"RevPAR (revenu par chambre et par nuit avant charges) : <b>{r}</b>.".replace("{r}","{r} ฿".replace("{r}",G(adr*occ/100)));
+      if(document.getElementById("m-ry").value==="2"&&(occ!==null||adr!==null))ex+="<br>Pour un bien sur plan, modélisez des scénarios pessimiste, de base et optimiste — une prévision n’est pas un résultat.";
+      if(fee===null){out.innerHTML="Indiquez les charges de copropriété — le calcul part de là."+ex;clr();calc();return;}
+      var b1=parseFloat(document.getElementById("m-op").value),b2=Math.min(10,2+2*cnt("m-c2")),b3=parseFloat(document.getElementById("m-ry").value);
+      var b4=fee<=50?10:fee<=70?8:fee<=90?6:fee<=120?4:2;pan.querySelectorAll(".m-c4:checked").forEach(function(c){b4+=parseFloat(c.dataset.v);});b4=Math.max(1,b4);
+      var b5=Math.min(10,1+3*cnt("m-c5")),B=[b1,b2,b3,b4,b5],Wt=[15,25,25,25,10],t=0;B.forEach(function(b,i){t+=b*Wt[i]/100;});
+      var v=Math.max(1,Math.min(10,Math.round(t*2)/2));var mx=document.getElementById("s-strat").value==="mix",mo=mx&&document.getElementById("m-xown").checked;if(mo)v=Math.max(1,v-1);
+      var h="→ note de gestion <b>"+F(v)+"</b> ("+B.map(function(b,i){return N[i]+" "+F(b);}).join(" · ")+")";
+      if(fee<30)h+='<br><span style="color:#c0392b">Des charges inférieures à 30 ฿ par m² — vérifiez qu’il y a assez d’argent pour entretenir la résidence et alimenter le fonds de travaux.</span>';
+      if(mo)h+=" · "+"−1 pour séjours du propriétaire limités";if(mx&&document.getElementById("m-gar").checked)h+='<br><span style="color:#b9770e">'+"Le rendement garanti n’est pas versé pour les jours où vous séjournez : si vous venez en haute saison, le rendement réel est inférieur à celui promis."+"</span>";if(mx&&document.getElementById("m-lic").checked)h+='<br><span style="color:#c0392b">'+"Sans licence hôtelière, la location courte durée (moins de 30 jours) est illégale : ce revenu est en zone grise, prévoyez donc une location longue durée."+"</span>";out.innerHTML=h+ex;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="Calculé automatiquement";calc();}
+    pan.addEventListener("input",mg);pan.addEventListener("change",mg);var stg=document.getElementById("s-strat"),mxb=document.getElementById("m-mix"),tg=function(){mxb.hidden=stg.value!=="mix";if(inp.dataset.auto)mg();};stg.addEventListener("change",tg);tg();})();
+  (function(){var src=document.getElementById("pr-src"),inp=document.getElementById("s-r-price"),row=inp.parentNode,out=document.getElementById("o-pr");
+    var pan=document.createElement("div");pan.id="pr-panel";pan.className="x-panel";pan.hidden=true;while(src.firstChild)pan.appendChild(src.firstChild);src.remove();row.parentNode.insertBefore(pan,row.nextSibling);
+    var sc=document.getElementById("sc"),fit=function(){if(pan.hidden)return;var r=sc.getBoundingClientRect(),l=row.parentNode.getBoundingClientRect();pan.style.width=(window.innerWidth>760?Math.max(l.width,r.right-l.left-24):l.width)+"px";};
+    var g=function(i){return document.getElementById(i);};
+    var sync=function(){if(g("p-price").value===""&&g("l-price").value!=="")g("p-price").value=g("l-price").value;if(g("p-area").value===""&&g("e-area").value!=="")g("p-area").value=g("e-area").value;};
+    var keep=false,show=function(){sync();pan.hidden=false;fit();cmp();pr();},hide=function(){pan.hidden=true;};window.addEventListener("resize",fit);
+    inp.addEventListener("focus",show);inp.addEventListener("click",show);
+    pan.addEventListener("pointerdown",function(){keep=true;setTimeout(function(){keep=false;},400);});
+    var chk=function(){setTimeout(function(){var a=document.activeElement;if(!keep&&a!==inp&&!pan.contains(a))hide();},0);};
+    inp.addEventListener("focusout",chk);pan.addEventListener("focusout",chk);
+    document.addEventListener("pointerdown",function(e){if(e.target!==inp&&!pan.contains(e.target))hide();});
+    var link=function(a,b){g(a).addEventListener("input",function(e){if(!e.isTrusted)return;g(b).value=g(a).value;g(b).dispatchEvent(new Event("input",{bubbles:true}));});};
+    link("p-price","l-price");link("l-price","p-price");link("p-area","e-area");link("e-area","p-area");
+    var F=function(x){return String(x).replace(".",",");},G=function(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");},RL=["faible","limitée","bonne"];
+    var BN=["jusqu’à 300 m","jusqu’à 600 m","jusqu’à 1 km","jusqu’à 3 km","jusqu’à 5 km","au-delà de 5 km"],RC=["faible","limitée","bonne"];function band(x){return x<=300?0:x<=600?1:x<=1000?2:x<=3000?3:x<=5000?4:5;}
+    var MK={"1":[[208790,17,2],[192185,17,2],[152533,30,3],[144926,40,4],null,null],"2":[null,[142687,5,1],[71082,29,4],[84463,26,3],null,null]};["p-med","p-med2"].forEach(function(x){var e=g(x);if(e)e.addEventListener("input",function(ev){if(!ev.isTrusted)return;e.dataset.man=e.value!==""?"1":"";e.dataset.base="";e.style.background="";});});
+    function cmp(){var od=num("d-sea"),ob=od===null?null:band(od),R={1:[],2:[]};g("c-note").textContent=ob===null?"La distance du bien à la plage n’est pas indiquée dans la section Emplacement — tous les comparables sont retenus, sans filtre par tranche.":"";
+      for(var i=0;i<8;i++){var cp=num("c-p"+i),ca=num("c-a"+i),cd=num("c-d"+i),cm=g("c-m"+i).value,pe=g("c-pm"+i),st=g("c-st"+i);if(cp===null||ca===null||ca<=0){pe.textContent="";st.textContent="";continue;}
+        pe.textContent=G(cp/ca);var ok=ob===null||(cd!==null&&band(cd)===ob);st.innerHTML=ok?'<span style="color:#2e7d32">oui</span>':'<span style="color:var(--muted)">'+(cd===null?"pas de distance":"autre tranche")+'</span>';if(ok)R[cm].push([cp,ca]);}
+      window._cmpN={1:R[1].length,2:R[2].length};
+      [1,2].forEach(function(k){var Lk=R[k],id=k===1?"p-med":"p-med2",inf=g(id+"-i");if(!Lk.length){var el=g(id);if(el.dataset.man==="1"){inf.textContent="";return;}var row=MK[k],bb=null;if(ob!==null){if(row[ob])bb=ob;else for(var t=1;t<6&&bb===null;t++){if(ob-t>=0&&row[ob-t])bb=ob-t;else if(ob+t<6&&row[ob+t])bb=ob+t;}}if(bb===null){if(el.dataset.base==="1"){el.value="";el.dataset.base="";el.style.background="";}inf.textContent=ob===null?"Indiquez la distance à la plage dans la section « Emplacement » — le champ sera rempli à partir de la base du site.":"";return;}var r=row[bb];el.value=r[0];el.dataset.base="1";el.style.background="#e3f4dc";window._cmpN[k]=r[2];inf.innerHTML=(k===1?(r[2]===1?"base du site : {n} lots en vente dans {k} projet":"base du site : {n} lots en vente dans {k} projets"):(r[2]===1?"base du site : {n} ventes dans {k} immeuble":"base du site : {n} ventes dans {k} immeubles")).replace("{n}",r[1]).replace("{k}",r[2])+", tranche {b}".replace("{b}",BN[bb])+(bb!==ob?" (pas de données pour {o} — tranche la plus proche utilisée)".replace("{o}",BN[ob]):"")+" · côte ouest, novembre 2026 · fiabilité : "+"<b>"+(r[2]<=2?RC[0]:r[2]<=4?RC[1]:RC[2])+"</b>"+"<br><span style=\"color:var(--muted)\">Saisissez vos propres comparables dans le tableau ci-dessous — ils remplaceront cette valeur.</span>";return;}var sp=0,sa=0,v=Lk.map(function(x){sp+=x[0];sa+=x[1];return x[0]/x[1];}).sort(function(a,b){return a-b;}),n=v.length,md=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2,w=sp/sa;
+        g(id).value=Math.round(w);g(id).dataset.base="";g(id).style.background="";inf.innerHTML="d’après {n} comparables{b} · médiane {m} ฿ · fiabilité : ".replace("{n}",n).replace("{b}",ob===null?"":" dans la tranche "+BN[ob]).replace("{m}",G(md))+(n<=2?'<b style="color:#c0392b">'+RC[0]+'</b>':"<b>"+(n<=4?RC[1]:RC[2])+"</b>")+(Math.abs(w/md-1)>0.15?'<br><span style="color:#b9770e">L’échantillon contient une valeur aberrante : vérifiez les comparables au prix au m² le plus élevé et le plus bas.</span>':"");});}
+    var _cmp0=cmp;cmp=function(){_cmp0();var b1=g("p-med").dataset.base==="1",b2=g("p-med2").dataset.base==="1",pd=g("p-date"),ps=g("p-src");
+      if(b1||b2){if(pd.dataset.man!=="1"){pd.value="2026-11-28";pd.dataset.base="1";pd.style.background="#e3f4dc";}if(ps.dataset.man!=="1"){ps.value=b1&&b2?"2":b1?"0":"1";ps.dataset.base="1";ps.style.background="#e3f4dc";}}
+      else{if(pd.dataset.base==="1"){pd.value="";pd.dataset.base="";pd.style.background="";}if(ps.dataset.base==="1"){ps.value="0";ps.dataset.base="";ps.style.background="";}}};
+    ["p-date","p-src"].forEach(function(x){var e=g(x);if(e)e.addEventListener("change",function(ev){if(!ev.isTrusted)return;e.dataset.man="1";e.dataset.base="";e.style.background="";});});
+    function clr(){inp.dataset.secstop="";if(inp.dataset.auto){inp.dataset.auto="";inp.style.background="";inp.title="";}}
+    function pr(){var p=num("p-price"),a=num("p-area"),m1=num("p-med"),m2=num("p-med2"),m=(m1!==null&&m1>0)?m1:m2,both=m1!==null&&m1>0&&m2!==null&&m2>0,n=window._cmpN?(window._cmpN[(m1!==null&&m1>0)?1:2]||null):null,h="";
+      if(p!==null&&a!==null&&a>0)h+="Prix du bien : <b>{p} ฿ par m²</b>".replace("{p}",G(p/a));
+      if(p===null||a===null||a<=0||m===null||m<=0){out.innerHTML=(h?h+"<br>":"")+"Indiquez le prix de l’appartement, la surface et les prix des comparables.";clr();calc();return;}
+      var d=(p/a/m-1)*100,dr=Math.round(d*10)/10;
+      var base=d<=-20?9:d<=-10?8:d<=-5?7:d<5?6:d<10?5:d<20?4:d<35?3:2,adj=0;
+      pan.querySelectorAll(".p-adj:checked").forEach(function(c){adj+=parseFloat(c.dataset.v);});
+      var pm2=both?(p/a/m2-1)*100:null,padj=pm2===null?0:pm2>25?-2:pm2>10?-1:0;adj+=padj;inp.dataset.secstop=(pm2!==null&&pm2>25)?"1":"";var v=Math.max(1,Math.min(10,base+adj));
+      h+="<br>"+"Écart par rapport au marché : <b>{d} %</b> — ".replace("{d}",(dr>0?"+":dr<0?"−":"")+F(Math.abs(dr)))+(d<=-5?"le bien est moins cher que la référence de marché":d>=5?"le bien est plus cher que la référence de marché":"le bien est au niveau du marché");if(both){var d2=Math.round((p/a/m2-1)*1000)/10;h+="<br>"+"Marché de la revente : {d} %".replace("{d}",(d2>0?"+":d2<0?"−":"")+F(Math.abs(d2)));;if(pm2>10)h+='<br><span style="color:'+(pm2>25?"#c0392b":"#b9770e")+'">Prix supérieur au marché de la revente de '+F(Math.round(pm2*10)/10)+' % : en vendant après livraison, vous serez en concurrence avec la revente, et les acheteurs ne vous rembourseront pas la prime du neuf.</span>';}
+      h="→ note de prix <b>"+F(v)+"</b> (base "+base+(adj?", ajustements "+(adj>0?"+":"−")+F(Math.abs(adj)):"")+")<br>"+h;
+      if(n!==null)h+="<br>Fiabilité de la référence : <b>"+(n<=2?RL[0]:n<=4?RL[1]:RL[2])+"</b>"+(n>10?" — dix appartements non comparables valent moins que cinq vraiment similaires.":"");
+      if(g("p-src").value==="0")h+="<br>Une référence tirée des annonces reflète les prix demandés, pas les prix de vente.";
+      if(d<=-30)h+='<br><span style="color:#c0392b">Le prix est nettement inférieur à la référence de marché. Vérifiez le statut juridique du bien, les droits fonciers, les documents du promoteur, les conditions du contrat, la forme de propriété et la raison de la décote.</span>';
+      out.innerHTML=h;inp.value=v;inp.dataset.auto="1";inp.style.background="#e3f4dc";inp.title="Calculé automatiquement";calc();}
+    var cpr=function(e){if(e&&e.target&&/^c-/.test(e.target.id||""))cmp();pr();};pan.addEventListener("input",cpr);pan.addEventListener("change",cpr);})();
+  setW();calc();
+})();
+</script>
+</section>
+</main>
+<footer>
+<div class="foot">
+<div><b>My Thai View</b> est un guide de référence gratuit en anglais, français et chinois. Rédigé par Lina Lee.<br/> Les contenus reposent sur des sources officielles publiques ; les traductions sont de l'autrice. Ils sont fournis à titre indicatif, ne constituent pas un conseil fiscal ou juridique et ne valent pas prestation de services. Source principale : le Département des recettes de Thaïlande, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+<div class="src"><b>Ressources officielles à consulter :</b> <a href="https://www.rd.go.th/english/">Département des recettes</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (publication officielle des lois)</a>, <a href="https://www.krisdika.go.th/">Conseil d'État (textes des lois)</a>, <a href="https://www.dol.go.th/">Département des terres</a>, <a href="https://www.bot.or.th/">Banque de Thaïlande</a>, <a href="https://www.dpa.or.th/">Agence de protection des dépôts</a>, <a href="https://www.sec.or.th/EN/">Commission des valeurs mobilières (SEC)</a>, <a href="https://www.amlo.go.th/">Office de lutte contre le blanchiment (AMLO)</a>, <a href="https://www.tfac.or.th/">Fédération des professions comptables (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">Fondation IFRS — profil de la Thaïlande</a>, <a href="https://www.sso.go.th/">Office de sécurité sociale</a>, <a href="https://www.labour.go.th/">Département de la protection et du bien-être des travailleurs</a>, <a href="https://www.excise.go.th/">Département des accises</a>, <a href="https://www.customs.go.th/">Département des douanes</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Département des combustibles minéraux</a>, <a href="https://www.reic.or.th/">REIC — centre d'information immobilière de la Government Housing Bank</a>.</div>
+</div>
+</footer>
+<script>(function(){var bm=document.getElementById("ai-copy-m"),t=document.getElementById("ai-text"),L=bm.textContent,M="MODE MENTOR. Je veux apprendre à noter les biens moi-même. Ne note pas à ma place tout de suite. Rassemble d’abord les données (étape 1). Ensuite, critère par critère, demande-moi ma note et sur quoi elle repose, puis montre la tienne et explique où nous divergeons et pourquoi, en citant la règle du modèle. Passe au critère suivant seulement après ma réponse. À la fin, donne le résultat selon le format de réponse ci-dessous et trois conclusions : ce que j’ai appris et où je me trompe le plus souvent.";bm.addEventListener("click",function(){var x=M+"\n\n"+t.value;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-score-fr-"+document.getElementById("s-strat").value+"-mentor",title:"Copy AI prompt mentor (score, fr)",event:true});}catch(e){}function done(){bm.textContent="✓ Copié";setTimeout(function(){bm.textContent=L;},2000);}function fb(){var ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var t=document.getElementById("ai-text");if(!t)return;var last=0,sent=false;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ai-copy,#ai-copy-m");if(b)last=Date.now();},true);document.addEventListener("copy",function(e){if(sent||Date.now()-last<2000)return;var a=document.activeElement,g=e.target,w=document.getElementById("ai-prompt");if(!(g===t||a===t||(w&&g&&g.nodeType&&w.contains(g))))return;var v=document.getElementById("s-strat");if(window.goatcounter&&goatcounter.count){sent=true;goatcounter.count({path:"copy-prompt-score-fr-"+(v?v.value:"")+"-manual",title:"Manual copy AI prompt (score, fr)",event:true});}});})();</script>
+</body>
+</html>
