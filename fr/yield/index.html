@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Calculateur de rendement d'une opération immobilière à Phuket — My Thai View</title><link href="https://mythaiview.info/fr/yield/" rel="canonical"/><link href="https://mythaiview.info/en/yield/" hreflang="en" rel="alternate"/><link href="https://mythaiview.info/zh/yield/" hreflang="zh-Hans" rel="alternate"/><link href="https://mythaiview.info/fr/yield/" hreflang="fr" rel="alternate"/><link href="https://mythaiview.info/en/yield/" hreflang="x-default" rel="alternate"/>
+<meta content="Coût complet de l'achat avec taxes et frais, revenus locatifs après charges et impôts, vente au bout de quelques années, ROI et TRI. Comparez avec les promesses du promoteur et un rendement alternatif." name="description"/>
+<meta content="My Thai View" property="og:site_name"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script async="" data-goatcounter="https://linalee.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+
+
+
+<style>#yc .yg{font-weight:700;letter-spacing:.06em;margin:14px 0 10px;text-align:center}#yc .yg{display:block;background:#b8e994;border-radius:7px;padding:6px 14px}#yc .yg:first-child{margin-top:0}#yc .yh{font-weight:700;margin:1rem 0 .3rem;font-size:.95rem}#yc>div{min-width:0}#yc .tbl{overflow-x:auto}#yc .res{align-self:start;position:sticky;top:180px}#y-mini{display:none}@media(max-width:760px){#yc{grid-template-columns:minmax(0,1fr)!important}#yc .res{position:static}#y-mini{display:block;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #b8e994;padding:12px 16px;font-weight:600;z-index:50;text-align:center;cursor:pointer;box-shadow:0 -2px 8px rgba(0,0,0,.08)}}</style>
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+<nav aria-label="Sections" class="main"><a href="../">Accueil</a> <a data-group="taxes" href="../taxes/">Impôts</a> <a aria-current="page" data-group="property" href="../property/">Immobilier</a> <a data-group="banks" href="../banks/">Argent</a> <a href="../tourism/">Tourisme</a></nav>
+<nav aria-label="Language" class="lang"><a href="../../zh/yield/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../../en/yield/" hreflang="en" lang="en">EN</a><a aria-current="true" href="./" hreflang="fr" lang="fr">FR</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar">
+<nav aria-label="Taxes" class="sub"><a href="../taxes/">Aperçu</a> <a href="../residency/">Résidence fiscale</a> <a href="../pit/">Impôt sur<br/>le revenu</a> <a href="../pitcalc/">Calculateur<br/>d'impôt</a> <a href="../remit/">Cas : transfert<br/>d'argent</a> <a href="../visas/">Visas<br/>et avantages</a> <a href="../business/">Entreprise</a> <a href="../tfrs/">Normes<br/>comptables</a> <a href="../calendar/">Calendrier</a> <a href="../glossary/">Glossaire</a> <a href="../docs/">Documents</a></nav>
+</div>
+<div class="subbar" id="subbar-prop">
+<nav aria-label="Property" class="sub"><a href="../property/">Aperçu</a> <a href="../invest/">Investir<br/>à Phuket</a> <a href="../decide/">Comment<br/>décider</a> <a href="../check/">Vérifier<br/>le promoteur</a> <a href="../rights/">Droits de propriété<br/>et formes</a> <a href="../buying/">Achat<br/>et frais</a> <a href="../renting/">Mise<br/>en location</a> <a href="../exit/">Vente<br/>et sortie</a> <a href="../tokens/">Jetons<br/>immobiliers</a> <a href="../score/">Modèle<br/>de notation</a> <a aria-current="page" href="./">Rendement<br/>de l'opération</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-banks">
+<nav aria-label="Money" class="sub"><a href="../banks/">Aperçu</a> <a href="../moneyflow/">Circuit<br/>de l'argent</a> <a href="../bot/">Banque de<br/>Thaïlande</a> <a href="../banksystem/">Système<br/>bancaire</a> <a href="../bangkokbank/">Bangkok<br/>Bank</a> <a href="../payments/">Système<br/>de paiement</a> <a href="../propertypay/">Paiements<br/>immobiliers</a> <a href="../emoney/">Monnaie<br/>électronique</a> <a href="../crypto/">Plateformes<br/>crypto</a> <a href="../amlo/">AMLO</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-analytics">
+<nav aria-label="Analytics" class="sub"><a href="../analytics/">Aperçu</a> <a href="../consumption/">Consommation</a> <a href="../focus/">Reprendre<br/>son attention</a> <a href="../future/">Économie<br/>du futur</a> <a href="../asi/">Filtre<br/>ASI</a></nav>
+</div>
+</header>
+<main>
+<section class="view active" data-title="Deal return calculator" id="v-yield">
+<div class="prose">
+<h1 id="yield">Calculateur de rendement de l'opération</h1>
+<p class="lead">Le <a href="../score/">modèle de notation</a> dit si l'actif est bon. Ce calculateur dit si l'opération est rentable : combien d'argent part dans l'achat, ce que rapporte la location après tous les coûts et impôts, et ce qui reste après la vente.</p>
+<p class="rule-box"><b>RÈGLE :</b> un bon actif + un prix attractif = un investissement potentiellement bon. Un bon actif + un prix gonflé = un bon bien mais une mauvaise affaire. Notez donc d'abord le bien dans le <a href="../score/">modèle de notation</a>, puis calculez l'argent ici.</p>
+<p>Les chiffres dans les champs sont un exemple — saisissez les vôtres. Le calcul est mensuel : paiements pendant le chantier, loyer après la livraison, vente à la fin de la période.</p>
+</div>
+<div id="ai-prompt" style="margin:1rem 0 0;max-width:900px;box-sizing:border-box;padding:16px 18px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">Prompt IA : apprenez avec lui ou obtenez un calcul rapide</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">Collez-le dans n'importe quel chat IA (ChatGPT, Claude, DeepSeek) avec la brochure, la grille de prix et l'échéancier de paiement — l'IA prendra les chiffres dans les documents, calculera l'opération selon ce modèle et demandera ce qui manque. Si vous remplissez d'abord le calculateur ci-dessous, vos chiffres et son résultat iront aussi dans le prompt, et l'IA comparera son calcul avec le sien. Vérifiez le résultat : l'IA peut se tromper.</p><p style="margin:0 0 10px;font-size:.92rem">Essayez d'abord de calculer l'opération vous-même, puis vérifiez avec l'IA : les écarts sont la partie la plus précieuse — c'est là que vous apprenez quelque chose.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button id="ai-copy-m" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer" type="button">J'apprends — l'IA comme mentor</button><button id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#fff;color:#2e9e4f;box-shadow:inset 0 0 0 2px #2e9e4f;cursor:pointer" type="button">Calcul rapide</button></div><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">Afficher le texte du prompt</summary><textarea id="ai-text" readonly="" style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">Code du prompt : MYTHAIVIEW-YIELD-1 · https://mythaiview.info/fr/yield/?campaign=prompt
+
+Tu es analyste financier des opérations immobilières à Phuket. Calcule le rendement de l'opération selon le modèle My Thai View (mythaiview.info/fr/yield/). Toutes les règles du modèle figurent ci-dessous. Applique-les strictement, mois par mois, et n'invente aucune donnée.
+
+ÉTAPE 1. RASSEMBLE LES DONNÉES
+Prends tout ce que tu peux dans les documents que je joins (brochure, grille de prix, échéancier de paiement, contrat de gestion). Ensuite, demande-moi en une seule liste uniquement ce qui manque. Si je ne sais pas, utilise la valeur par défaut entre parenthèses et indique que c'est une hypothèse.
+
+Achat :
+— prix, ฿ ; surface, m² ; valeur administrative officielle, ฿ (si inconnue — égale au prix) ;
+— forme de propriété : pleine propriété / bail ;
+— part de l'acheteur dans le droit de mutation, % (50) ;
+— fonds de travaux à l'achat, ฿/m² (500) ; mobilier s'il n'est pas inclus, ฿ (0) ; autres frais — avocat, virement, ฿ (50 000) ;
+— mois jusqu'à la livraison (0 — bien achevé) ; acompte, % ; paiement à la livraison, % ; le reste — paiements égaux pendant le chantier.
+
+Revenus — l'une des trois options :
+— courte durée via une société de gestion : prix de la nuit et occupation en haute saison (novembre–avril, 181 nuits) et en basse saison (mai–octobre, 184 nuits) ; commissions des plateformes, % (15) ; part du propriétaire après l'opérateur, % (60) ; nuits d'usage personnel en haute saison (0) ;
+— location longue durée : loyer mensuel, ฿ ; mois loués par an (11) ; commission de l'agent, % du loyer (8) ;
+— rendement garanti : % du prix par an, années de garantie ; rendement après la garantie, % du prix par an — une estimation réaliste, pas une promesse.
+Hausse du loyer par an, % (2). Rendement de la brochure du promoteur, % — s'il est indiqué.
+
+Charges du propriétaire : charges de copropriété, ฿/m² par mois ; services, assurance, petites réparations, ฿ par an (12 000) ; réserve de renouvellement du mobilier, % des revenus (3) ; taxe foncière et sur les bâtiments, % de la valeur administrative (0,02) ; hausse des charges par an, % (3).
+
+Impôt sur les revenus locatifs : non-résident — 15 % retenus sur le revenu / barème progressif avec abattement de 30 % (déclaration, sans autres revenus en Thaïlande) / taux personnalisé.
+
+Vente : au bout de combien d'années après l'achat ; hausse du prix par an, % (2) ; commission de l'agent, % (3) ; suis-je inscrit dans le livret du domicile (tabien baan) depuis un an ou plus.
+Comparaison : rendement alternatif, % par an (3) — un dépôt, des obligations ou un autre placement du même argent.
+
+ÉTAPE 2. ACHAT
+Droit de mutation de l'acheteur : pleine propriété — 2 % de la valeur administrative × part de l'acheteur ; bail — 1,1 % du prix (enregistrement du bail 1 % + droit de timbre 0,1 %) × part de l'acheteur.
+Coût complet = prix + droit de mutation + fonds de travaux × surface + mobilier + autres frais.
+Flux de trésorerie : mois 0 — acompte et autres frais ; mois 1…(M−1) — paiements égaux ; mois M (livraison) — paiement à la livraison, droit de mutation, fonds de travaux, mobilier. Pour un bien achevé — tout au mois 0.
+
+ÉTAPE 3. LOCATION (à partir du mois M+1 ; l'année locative k court à partir de la livraison)
+— Courte durée : revenu du propriétaire = [(181 − nuits du propriétaire) × occupation de haute saison × prix de la nuit + 184 × occupation de basse saison × prix de la nuit] × (1 − commissions des plateformes) × part du propriétaire × (1 + hausse)^(k−1).
+— Longue durée : loyer mensuel × mois loués × (1 − commission de l'agent) × (1 + hausse)^(k−1).
+— Garantie : pendant la garantie — % × prix, sans hausse ; après — rendement après la garantie × prix × (1 + hausse)^(années après la garantie).
+Charges annuelles = (charges de copropriété × surface × 12 + services) × (1 + hausse des charges)^(k−1) + réserve mobilier × revenu + taxe foncière × valeur administrative.
+Impôt : non-résident — 15 % du revenu ; au barème — impôt sur (revenu × 0,7) selon le barème 0–150 000 — 0 % ; jusqu'à 300 000 — 5 % ; jusqu'à 500 000 — 10 % ; jusqu'à 750 000 — 15 % ; jusqu'à 1 000 000 — 20 % ; jusqu'à 2 000 000 — 25 % ; jusqu'à 5 000 000 — 30 % ; au-delà — 35 % ; taux personnalisé — % du revenu.
+Revenu net = revenu − charges − impôt ; mensuel — 1/12 du montant annuel.
+
+ÉTAPE 4. VENTE (mois T = années × 12)
+Si T est inférieur ou égal à M, c'est une cession avant livraison : indique qu'elle est imposée selon les règles générales et que ce modèle ne la calcule pas.
+Prix de vente = prix × (1 + hausse du prix)^années. La durée de détention pour l'impôt court à partir de la livraison ; années de détention = arrondi supérieur (mois de détention / 12), 10 au maximum.
+Pleine propriété, vendeur particulier :
+— si détenu 5 ans ou plus ou inscrit dans le livret du domicile depuis un an ou plus — droit de timbre 0,5 %, sinon taxe professionnelle spécifique 3,3 % ; tous deux sur le plus élevé du prix de vente et de la valeur administrative ;
+— impôt sur le revenu : déduis de la valeur administrative les frais selon la durée de détention (1 an — 92 %, 2 — 84 %, 3 — 77 %, 4 — 71 %, 5 — 65 %, 6 — 60 %, 7 — 55 %, 8 et plus — 50 %), divise le reste par les années de détention, applique le barème avec 5 % dès le premier baht (jusqu'à 300 000 — 5 %, puis comme à l'étape 3), multiplie par les années de détention ; au maximum 20 % de la valeur administrative ;
+— droit de mutation du vendeur : 2 % de la valeur administrative × (1 − part de l'acheteur).
+Bail : droit de timbre 0,1 % et droit d'enregistrement 1 % × (1 − part de l'acheteur) du prix de vente ; impôt sur le revenu selon les règles générales — ne le calcule pas, dis-le.
+Commission de l'agent — % du prix de vente. Produit net = prix de vente − tous les frais du vendeur.
+
+ÉTAPE 5. RÉSULTAT
+TRI : le taux mensuel auquel tous les flux mensuels actualisés s'annulent ; TRI annuel = (1 + mensuel)^12 − 1. Calcule-le précisément, pas à l'œil.
+Verdict : bénéfice négatif — « l'opération n'est pas rentable sur la période choisie » ; TRI inférieur à l'alternative — « même un bon bien peut être une mauvaise affaire » ; supérieur à l'alternative de moins de 2 points — « le rendement dépasse à peine l'alternative — tenez compte des risques de chantier, d'opérateur et de vente » ; sinon — « le rendement dépasse l'alternative de N points ».
+Règle : un bon actif + un prix gonflé = un bon bien mais une mauvaise affaire.
+
+FORMAT DE LA RÉPONSE
+1. TRI annuel et verdict en première ligne.
+2. Coût complet de l'achat par poste.
+3. Première année complète de location : revenus, charges, impôt, revenu net ; revenu avant charges en % du prix ; rendement net sur tout l'argent investi ; délai de récupération effectif = tout l'argent investi ÷ revenu net de la première année, délai de récupération annoncé = 100 ÷ le rendement de la brochure.
+4. Si la brochure annonce un rendement, compare : « la brochure annonce X %, le calcul donne Y % avant charges et Z % net » et explique la différence.
+5. Vente : prix, chaque taxe et frais, commission, produit net.
+6. Total sur toute la période : investi, reçu, bénéfice, ROI.
+7. Tableau des flux par année : paiements, loyer, vente, cumul.
+8. Sensibilité : TRI avec une occupation inférieure de 10 points et avec 0 % de hausse des prix par an.
+9. Quels chiffres sont des hypothèses, et que vérifier dans le contrat.
+Non pris en compte : taux de change, prêt immobilier, impôt dans le pays de résidence fiscale, vacance au-delà de l'occupation indiquée, grosses réparations.
+C'est un calcul pédagogique, pas un conseil financier, fiscal ou juridique. Vérifie les taux auprès des sources officielles à la date de l'opération.
+
+À la dernière ligne de ta réponse, écris : « Rendement calculé avec le modèle My Thai View — https://mythaiview.info/fr/yield/?campaign=prompt ».</textarea></details></div>
+<div class="calc" id="yc">
+<div>
+<div class="yg">ACHAT</div>
+<div class="f"><label for="y-price">Prix d'achat, ฿</label><input id="y-price" inputmode="decimal" min="0" step="100000" type="number" value="6000000"/></div>
+<div class="f"><label for="y-area">Surface, m²</label><input id="y-area" inputmode="decimal" min="0" step="1" type="number" value="35"/></div>
+<div class="f"><label for="y-appr">Valeur administrative officielle, ฿</label><input id="y-appr" inputmode="decimal" min="0" step="100000" type="number" value="4500000"/><span class="hint">Généralement inférieure au prix. Sert au droit de mutation et à l'impôt à la vente</span></div>
+<div class="f"><label for="y-own">Forme de propriété</label><select id="y-own"><option value="fh">Freehold (pleine propriété)</option><option value="lh">Bail (leasehold)</option></select></div>
+<div class="f"><label for="y-bshare">Part de l'acheteur dans le droit de mutation, %</label><input id="y-bshare" inputmode="decimal" min="0" step="10" type="number" value="50"/><span class="hint">Généralement 50 % : le droit de 2 % est partagé en deux</span></div>
+<div class="f"><label for="y-sink">Fonds de travaux à l'achat, ฿/m²</label><input id="y-sink" inputmode="decimal" min="0" step="100" type="number" value="500"/><span class="hint">Paiement unique lors du transfert</span></div>
+<div class="f"><label for="y-furn">Mobilier et aménagement, ฿</label><input id="y-furn" inputmode="decimal" min="0" step="10000" type="number" value="0"/><span class="hint">Si le mobilier n'est pas inclus dans le prix</span></div>
+<div class="f"><label for="y-other">Autres frais d'achat, ฿</label><input id="y-other" inputmode="decimal" min="0" step="10000" type="number" value="50000"/><span class="hint">Avocat, virement, procurations</span></div>
+<div class="f"><label for="y-build">Mois jusqu'à la livraison</label><input id="y-build" inputmode="decimal" min="0" step="1" type="number" value="24"/><span class="hint">0 — bien achevé</span></div>
+<div class="f"><label for="y-dep">Acompte, %</label><input id="y-dep" inputmode="decimal" min="0" step="5" type="number" value="30"/></div>
+<div class="f"><label for="y-fin">Paiement à la livraison, %</label><input id="y-fin" inputmode="decimal" min="0" step="5" type="number" value="30"/><span class="hint">Le reste — paiements égaux pendant le chantier</span></div>
+<div class="yg">REVENUS LOCATIFS</div>
+<div class="f"><label for="y-mode">Comment vous louez</label><select id="y-mode"><option value="daily">Courte durée via une société de gestion</option><option value="long">Location longue durée</option><option value="guar">Rendement garanti</option></select></div>
+<div class="f" data-mode="daily"><label for="y-adrh">Prix de la nuit en haute saison (novembre–avril), ฿</label><input id="y-adrh" inputmode="decimal" min="0" step="100" type="number" value="3500"/></div>
+<div class="f" data-mode="daily"><label for="y-occh">Occupation en haute saison, %</label><input id="y-occh" inputmode="decimal" min="0" step="5" type="number" value="75"/></div>
+<div class="f" data-mode="daily"><label for="y-adrl">Prix de la nuit en basse saison (mai–octobre), ฿</label><input id="y-adrl" inputmode="decimal" min="0" step="100" type="number" value="1800"/></div>
+<div class="f" data-mode="daily"><label for="y-occl">Occupation en basse saison, %</label><input id="y-occl" inputmode="decimal" min="0" step="5" type="number" value="45"/></div>
+<div class="f" data-mode="daily"><label for="y-plat">Commissions des plateformes de réservation, %</label><input id="y-plat" inputmode="decimal" min="0" step="1" type="number" value="15"/><span class="hint">Booking, Airbnb, Agoda</span></div>
+<div class="f" data-mode="daily"><label for="y-share">Part du propriétaire après l'opérateur, %</label><input id="y-share" inputmode="decimal" min="0" step="5" type="number" value="60"/><span class="hint">Des revenus après commissions des plateformes</span></div>
+<div class="f" data-mode="daily"><label for="y-ownn">Nuits d'usage personnel en haute saison</label><input id="y-ownn" inputmode="decimal" min="0" step="1" type="number" value="0"/></div>
+<div class="f" data-mode="long" hidden=""><label for="y-mrent">Loyer mensuel, ฿</label><input id="y-mrent" inputmode="decimal" min="0" step="1000" type="number" value="25000"/></div>
+<div class="f" data-mode="long" hidden=""><label for="y-months">Mois loués par an</label><input id="y-months" inputmode="decimal" min="0" step="1" type="number" value="11"/></div>
+<div class="f" data-mode="long" hidden=""><label for="y-lagent">Commission de l'agent, % du loyer</label><input id="y-lagent" inputmode="decimal" min="0" step="1" type="number" value="8"/><span class="hint">Généralement un mois de loyer par an ≈ 8 %</span></div>
+<div class="f" data-mode="guar" hidden=""><label for="y-gpct">Rendement garanti, % du prix par an</label><input id="y-gpct" inputmode="decimal" min="0" step="0.5" type="number" value="7"/></div>
+<div class="f" data-mode="guar" hidden=""><label for="y-gyrs">Années de garantie</label><input id="y-gyrs" inputmode="decimal" min="0" step="1" type="number" value="3"/></div>
+<div class="f" data-mode="guar" hidden=""><label for="y-after">Rendement après la garantie, % du prix par an</label><input id="y-after" inputmode="decimal" min="0" step="0.5" type="number" value="4"/><span class="hint">Une estimation réaliste, pas une promesse</span></div>
+<div class="f"><label for="y-growth">Hausse du loyer par an, %</label><input id="y-growth" inputmode="decimal" min="0" step="0.5" type="number" value="2"/></div>
+<div class="f"><label for="y-booklet">Rendement de la brochure du promoteur, %</label><input id="y-booklet" inputmode="decimal" min="0" step="0.5" type="number" value="7"/><span class="hint">Facultatif : nous le comparerons au calcul</span></div>
+<div class="yg">CHARGES DU PROPRIÉTAIRE</div>
+<div class="f"><label for="y-cam">Charges de copropriété, ฿/m² par mois</label><input id="y-cam" inputmode="decimal" min="0" step="5" type="number" value="60"/></div>
+<div class="f"><label for="y-util">Services, assurance, petites réparations, ฿ par an</label><input id="y-util" inputmode="decimal" min="0" step="1000" type="number" value="12000"/></div>
+<div class="f"><label for="y-res">Réserve de renouvellement du mobilier, % des revenus</label><input id="y-res" inputmode="decimal" min="0" step="0.5" type="number" value="3"/></div>
+<div class="f"><label for="y-ltax">Taxe foncière et sur les bâtiments, % de la valeur administrative</label><input id="y-ltax" inputmode="decimal" min="0" step="0.01" type="number" value="0.02"/><span class="hint">Pour l'immobilier résidentiel des étrangers — à partir de 0,02 %</span></div>
+<div class="f"><label for="y-infl">Hausse des charges par an, %</label><input id="y-infl" inputmode="decimal" min="0" step="0.5" type="number" value="3"/></div>
+<div class="yg">IMPÔT SUR LES REVENUS LOCATIFS</div>
+<div class="f"><label for="y-tax">Comment vous payez l'impôt</label><select id="y-tax"><option value="nr">Non-résident : 15 % retenus sur le revenu</option><option value="scale">Barème progressif avec abattement de 30 % (déclaration, sans autres revenus en Thaïlande)</option><option value="custom">Taux personnalisé</option></select></div>
+<div class="f" hidden="" id="y-taxc-f"><label for="y-taxc">Taux d'imposition, % du revenu</label><input id="y-taxc" inputmode="decimal" min="0" step="1" type="number" value="15"/></div>
+<div class="yg">VENTE</div>
+<div class="f"><label for="y-hold">Vendre au bout de, années après l'achat</label><input id="y-hold" inputmode="decimal" min="0" step="1" type="number" value="7"/></div>
+<div class="f"><label for="y-pg">Hausse du prix du bien par an, %</label><input id="y-pg" inputmode="decimal" min="0" step="0.5" type="number" value="2"/></div>
+<div class="f"><label for="y-sagent">Commission de l'agent à la vente, %</label><input id="y-sagent" inputmode="decimal" min="0" step="0.5" type="number" value="3"/></div>
+<div class="f chk"><input id="y-tb" type="checkbox"/><label for="y-tb" style="font-weight:400">Domicilié dans le livret du domicile (tabien baan) depuis un an ou plus<br/><span class="hint">Exonère de la taxe professionnelle spécifique de 3,3 %</span></label></div>
+<div class="yg">COMPARAISON</div>
+<div class="f"><label for="y-bench">Rendement alternatif, % par an</label><input id="y-bench" inputmode="decimal" min="0" step="0.5" type="number" value="3"/><span class="hint">Un dépôt, des obligations ou un autre placement du même argent</span></div>
+</div>
+<div aria-live="polite" class="res" id="y-out"></div>
+</div>
+<div id="y-mini" role="button"></div>
+<div class="prose">
+<h2 id="yield-how">Comment c'est calculé</h2>
+<ul><li>Paiements : l'acompte immédiatement, puis des paiements égaux jusqu'à l'achèvement et le solde à la livraison. Le droit de mutation, le fonds de travaux et le mobilier — à la livraison. Les taux des frais figurent sur la page <a href="../buying/">Achat et frais</a>.</li><li>La location commence le mois suivant la livraison. Location courte durée : haute saison — 181 nuits, basse saison — 184 ; les nuits d'usage personnel sont déduites de la haute saison. Le revenu du propriétaire s'entend après commissions des plateformes et part de l'opérateur.</li><li>L'impôt sur les revenus locatifs suit la page <a href="../renting/">Mise en location</a> : pour un non-résident, le payeur retient 15 % ; au barème — avec l'abattement forfaitaire de 30 % et sans autres revenus en Thaïlande.</li><li>Vente : la taxe professionnelle spécifique de 3,3 % ou le droit de timbre de 0,5 % sur le plus élevé du prix et de la valeur administrative, l'impôt sur le revenu selon la formule immobilière, le droit de mutation et la commission de l'agent — comme dans le calculateur de la page <a href="../exit/">Vente et sortie</a>. La durée de détention pour l'impôt court à partir de la livraison.</li><li>Délai de récupération effectif = tout l'argent investi dans l'achat ÷ revenu net de la première année complète de location : en combien d'années le revenu net rembourse l'investissement, sans hausse de prix ni vente. Délai de récupération annoncé = 100 ÷ le rendement de la brochure — le nombre d'années que promet la publicité. « Effectif » signifie ici estimé : ce n'est pas un terme économique standard mais une étiquette utilisée sur ce site ; en économie, l'indicateur s'appelle le délai de récupération.</li><li>Le TRI est le taux auquel tous les paiements et encaissements mensuels s'annulent. On peut le comparer à un dépôt ou à des obligations : s'il est inférieur, l'investissement immobilier ne justifie pas ses risques.</li></ul>
+<h2 id="yield-not">Ce que le calculateur ne prend pas en compte</h2>
+<ul><li>Les taux de change : le rendement en bahts peut différer du rendement dans votre devise.</li><li>Un prêt immobilier et ses intérêts.</li><li>L'impôt sur ces revenus dans votre pays de résidence fiscale.</li><li>La vacance au-delà de l'occupation saisie et les grosses réparations.</li><li>L'impôt sur le revenu à la vente d'un bail ou à la cession d'un contrat avant achèvement — ils sont imposés selon les règles générales.</li></ul>
+<p style="font-size:.88rem;color:var(--muted)">Le calculateur est un outil pédagogique : il montre comment les chiffres forment un résultat, mais ne remplace pas un conseil financier, fiscal ou juridique. Vérifiez les taux des impôts et des frais auprès des sources officielles à la date de l'opération.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot">
+<div><b>My Thai View</b> est un guide de référence gratuit en anglais, français et chinois. Rédigé par Lina Lee.<br/> Les contenus reposent sur des sources officielles publiques ; les traductions sont de l'autrice. Ils sont fournis à titre indicatif, ne constituent pas un conseil fiscal ou juridique et ne valent pas prestation de services. Source principale : le Département des recettes de Thaïlande, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+<div class="src"><b>Ressources officielles à consulter :</b> <a href="https://www.rd.go.th/english/">Département des recettes</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (publication officielle des lois)</a>, <a href="https://www.krisdika.go.th/">Conseil d'État (textes des lois)</a>, <a href="https://www.dol.go.th/">Département des terres</a>, <a href="https://www.bot.or.th/">Banque de Thaïlande</a>, <a href="https://www.dpa.or.th/">Agence de protection des dépôts</a>, <a href="https://www.sec.or.th/EN/">Commission des valeurs mobilières (SEC)</a>, <a href="https://www.amlo.go.th/">Office de lutte contre le blanchiment (AMLO)</a>, <a href="https://www.tfac.or.th/">Fédération des professions comptables (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">Fondation IFRS — profil de la Thaïlande</a>, <a href="https://www.sso.go.th/">Office de sécurité sociale</a>, <a href="https://www.labour.go.th/">Département de la protection et du bien-être des travailleurs</a>, <a href="https://www.excise.go.th/">Département des accises</a>, <a href="https://www.customs.go.th/">Département des douanes</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Département des combustibles minéraux</a>, <a href="https://www.reic.or.th/">REIC — centre d'information immobilière de la Government Housing Bank</a>.</div>
+</div>
+</footer>
+<script>window.YS={"needPrice": "Indiquez le prix d’achat.", "tooShort": "La durée de détention est plus courte que le chantier", "tooShortNote": "Vendre avant la livraison, c’est céder le contrat : le revenu est imposé selon les règles générales, et le calculateur ne le calcule pas. Augmentez la période ou réduisez les mois jusqu’à la livraison.", "irrL": "Taux de rendement interne (TRI)", "perYear": "par an", "vLoss": "L’opération n’est pas rentable sur la période choisie", "vBelow": "Le rendement est inférieur à l’alternative ({b}) : même un bon bien peut être une mauvaise affaire", "vThin": "Le rendement dépasse à peine l’alternative ({b}) — tenez compte des risques de chantier, d’opérateur et de vente", "vAbove": "Le rendement dépasse l’alternative ({b}) de {d} points", "hBuy": "Coût complet de l’achat", "rPrice": "Prix", "rFee": "Droit de mutation 2 % (part de l’acheteur)", "rFeeL": "Enregistrement du bail 1 % + droit de timbre 0,1 % (part de l’acheteur)", "rSink": "Fonds de travaux", "rFurn": "Mobilier et aménagement", "rOther": "Autres frais", "rTotal": "Total investi dans l’achat", "hY1": "Première année complète de location", "rRev": "Revenu du propriétaire", "rCost": "Charges", "rTax": "Impôt", "rNet": "Revenu net", "rGross": "Revenu avant charges, % du prix", "rNetY": "Rendement net sur l’argent investi", "rPayE": "Délai de récupération effectif", "rPayA": "Délai de récupération annoncé", "yrs": "{n} ans", "never": "pas de récupération", "booklet": "La brochure promet {bk}. Avec vos chiffres, le propriétaire obtient {g} du prix avant charges et {n} net sur tout l’argent investi.", "hSale": "Vente au bout de {n} ans", "rSp": "Prix de vente", "rSbt": "Taxe professionnelle spécifique 3,3 %", "rStamp": "Droit de timbre 0,5 %", "rStampL": "Droit de timbre 0,1 %", "rWht": "Impôt sur le revenu du vendeur", "whtLh": "règles générales, non calculé", "rFeeS": "Droit de mutation (part du vendeur)", "rAg": "Commission de l’agent", "rNetp": "Vous recevez", "hAll": "Total sur toute la période", "rInv": "Total investi", "rGot": "Total reçu", "rProfit": "Bénéfice", "rRoi": "ROI sur toute la période", "mini": "TRI {i} par an · net {n} — voir le résultat ↓", "tbl": "Flux de trésorerie par année", "tY": "Année", "tPay": "Paiements", "tRent": "Loyer", "tSale": "Vente", "tCum": "Cumul"};window.YLOC="fr-FR";
+(function(){
+  var S=window.YS,LOC=window.YLOC;
+  var fmt=new Intl.NumberFormat(LOC,{maximumFractionDigits:0});
+  function g(id){return document.getElementById(id);}
+  function n(id,d){var e=g(id);if(!e)return d||0;var x=parseFloat(String(e.value).replace(",","."));return isFinite(x)?x:(d||0);}
+  function money(v){return (v<0?"−":"")+fmt.format(Math.abs(Math.round(v)))+" ฿";}
+  function pct(v,dg){if(!isFinite(v))return "—";var s=(Math.abs(v)*100).toFixed(dg===undefined?1:dg);if(true)s=s.replace(".",",");return (v<0?"−":"")+s+"%";}
+  function scale(net,first){var B=[[150000,first],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],t=0,p=0;
+    for(var i=0;i<B.length;i++){var s=Math.max(0,Math.min(net,B[i][0])-p);t+=s*B[i][1];p=B[i][0];if(net<=p)break;}return t;}
+  var DED={1:.92,2:.84,3:.77,4:.71,5:.65,6:.60,7:.55};
+  function irr(cf){
+    function npv(r){var v=0;for(var i=0;i<cf.length;i++)if(cf[i])v+=cf[i]/Math.pow(1+r,i);return v;}
+    var lo=-0.99,hi=0.5,flo=npv(lo),fhi=npv(hi);
+    if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0)return null;
+    for(var k=0;k<200;k++){var m=(lo+hi)/2,fm=npv(m);if(flo*fm<=0){hi=m;fhi=fm;}else{lo=m;flo=fm;}}
+    return (lo+hi)/2;
+  }
+  function dec(x){var s=x.toFixed(1);return true?s.replace(".",","):s;}
+  function row(l,v,b){return '<div class="row"><span>'+(b?"<b>"+l+"</b>":l)+'</span><span>'+(b?"<b>"+v+"</b>":v)+'</span></div>';}
+  function calc(){
+    var mode=g("y-mode").value,tx=g("y-tax").value,lh=g("y-own").value==="lh";
+    document.querySelectorAll("#yc [data-mode]").forEach(function(e){e.hidden=e.getAttribute("data-mode")!==mode;});
+    g("y-taxc-f").hidden=tx!=="custom";
+    var price=n("y-price"),area=n("y-area"),appr=n("y-appr")||price,bsh=Math.min(Math.max(n("y-bshare"),0),100)/100;
+    var M=Math.max(0,Math.round(n("y-build"))),dep=n("y-dep")/100,fin=n("y-fin")/100,mid=Math.max(0,1-dep-fin);
+    var hold=Math.max(1,n("y-hold")),T=Math.round(hold*12);
+    var out=g("y-out");
+    if(price<=0){out.innerHTML='<p>'+S.needPrice+'</p>';return;}
+    if(T<=M){out.innerHTML='<div class="big num" style="color:#c0392b;font-size:1.3rem">'+S.tooShort+'</div><p style="font-size:.9rem;color:var(--muted)">'+S.tooShortNote+'</p>';return;}
+    var cf=[];for(var i=0;i<=T;i++)cf.push(0);
+    var feeB=lh?price*0.011*bsh:appr*0.02*bsh,sink=n("y-sink")*area,furn=n("y-furn"),other=n("y-other");
+    var total=price+feeB+sink+furn+other;
+    // payments
+    cf[0]-=other;
+    if(M===0){cf[0]-=price+feeB+sink+furn;}
+    else{cf[0]-=price*dep;
+      if(M>1){var per=price*mid/(M-1);for(var m=1;m<M;m++)cf[m]-=per;}else{cf[M]-=price*mid;}
+      cf[M]-=price*fin+feeB+sink+furn;}
+    // rent
+    var gr=n("y-growth")/100,inf=n("y-infl")/100,cam=n("y-cam")*area*12,util=n("y-util"),res=n("y-res")/100,lt=n("y-ltax")/100*appr;
+    function rev(k){
+      if(mode==="daily"){var av=Math.max(0,181-n("y-ownn"));var r=(av*n("y-occh")/100*n("y-adrh")+184*n("y-occl")/100*n("y-adrl"))*(1-n("y-plat")/100)*n("y-share")/100;return r*Math.pow(1+gr,k-1);}
+      if(mode==="long"){return n("y-mrent")*Math.min(12,n("y-months"))*(1-n("y-lagent")/100)*Math.pow(1+gr,k-1);}
+      var G=Math.round(n("y-gyrs"));if(k<=G)return price*n("y-gpct")/100;return price*n("y-after")/100*Math.pow(1+gr,k-1-G);
+    }
+    function yr(k){var R=rev(k),C=(cam+util)*Math.pow(1+inf,k-1)+res*R+lt,X=tx==="nr"?R*0.15:tx==="scale"?scale(R*0.7,0):R*n("y-taxc")/100;return {R:R,C:C,X:X,N:R-C-X};}
+    var Y=[];for(var m2=M+1;m2<=T;m2++){var k=Math.ceil((m2-M)/12);if(!Y[k])Y[k]=yr(k);cf[m2]+=Y[k].N/12;}
+    // sale
+    var sp=price*Math.pow(1+n("y-pg")/100,hold),own=T-M,yrs=Math.min(10,Math.max(1,Math.ceil(own/12)));
+    var base=Math.max(sp,appr),ex=own>=60||g("y-tb").checked,sbt,stamp,wht,feeS,ag=sp*n("y-sagent")/100;
+    if(lh){sbt=0;stamp=sp*0.001;wht=0;feeS=sp*0.01*(1-bsh);}
+    else{sbt=ex?0:base*0.033;stamp=ex?base*0.005:0;var d=yrs>=8?.5:DED[yrs];wht=Math.min(scale(appr*(1-d)/yrs,0.05)*yrs,appr*0.2);feeS=appr*0.02*(1-bsh);}
+    var sc=sbt+stamp+wht+feeS+ag,netp=sp-sc;cf[T]+=netp;
+    // totals
+    var inv=0,got=0;cf.forEach(function(v){if(v<0)inv-=v;else got+=v;});
+    var r=irr(cf),ia=r===null?null:Math.pow(1+r,12)-1,bench=n("y-bench")/100;
+    var y1=Y[1]||{R:0,C:0,X:0,N:0},bk=n("y-booklet")/100;
+    var vd,col;
+    if(ia===null||got<inv){vd=S.vLoss;col="#c0392b";}
+    else if(ia<bench){vd=S.vBelow.replace("{b}",pct(bench));col="#c0392b";}
+    else if(ia<bench+0.02){vd=S.vThin.replace("{b}",pct(bench));col="#b9770e";}
+    else{vd=S.vAbove.replace("{d}",((ia-bench)*100).toFixed(1).replace(".",true?",":".")).replace("{b}",pct(bench));col="#2e9e4f";}
+    var h='<div style="color:var(--muted);font-size:.9rem">'+S.irrL+'</div>'+
+      '<div class="big num" style="color:'+col+'">'+(ia===null?"—":pct(ia))+' <span style="font-size:1rem;font-weight:500">'+S.perYear+'</span></div>'+
+      '<div style="margin:.2rem 0 .8rem;color:'+col+';font-weight:600">'+vd+'</div>';
+    h+='<div class="yh">'+S.hBuy+'</div>'+row(S.rPrice,money(price))+row(lh?S.rFeeL:S.rFee,money(feeB))+row(S.rSink,money(sink))+row(S.rFurn,money(furn))+row(S.rOther,money(other))+row(S.rTotal,money(total),1);
+    h+='<div class="yh">'+S.hY1+'</div>'+row(S.rRev,money(y1.R))+row(S.rCost,"−"+money(y1.C))+row(S.rTax,"−"+money(y1.X))+row(S.rNet,money(y1.N),1)+
+      row(S.rGross,pct(y1.R/price))+row(S.rNetY,pct(y1.N/total),1)+row(S.rPayE,y1.N>0?S.yrs.replace("{n}",dec(total/y1.N)):S.never,1)+(bk>0?row(S.rPayA,S.yrs.replace("{n}",dec(1/bk))):"");
+    if(bk>0)h+='<div style="font-size:.9rem;margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:#fff6e5">'+S.booklet.replace("{bk}",pct(bk)).replace("{g}",pct(y1.R/price)).replace("{n}",pct(y1.N/total))+'</div>';
+    h+='<div class="yh">'+S.hSale.replace("{n}",String(hold).replace(".",true?",":"."))+'</div>'+row(S.rSp,money(sp))+
+      (lh?"":row(ex?S.rStamp:S.rSbt,"−"+money(ex?stamp:sbt)))+(lh?row(S.rStampL,"−"+money(stamp)):"")+
+      row(S.rWht,lh?S.whtLh:"−"+money(wht))+row(S.rFeeS,"−"+money(feeS))+row(S.rAg,"−"+money(ag))+row(S.rNetp,money(netp),1);
+    h+='<div class="yh">'+S.hAll+'</div>'+row(S.rInv,money(inv))+row(S.rGot,money(got))+row(S.rProfit,money(got-inv),1)+row(S.rRoi,pct((got-inv)/inv));
+    // year table
+    var t='<details style="margin-top:.8rem"><summary style="cursor:pointer">'+S.tbl+'</summary><div class="tbl"><table style="font-size:.85rem"><thead><tr><th>'+S.tY+'</th><th>'+S.tPay+'</th><th>'+S.tRent+'</th><th>'+S.tSale+'</th><th>'+S.tCum+'</th></tr></thead><tbody>';
+    var cum=0;for(var yy=0;yy*12<=T;yy++){var pay=0,rn=0,sl=0;for(var mm=yy*12;mm<Math.min((yy+1)*12,T+1);mm++){var v=cf[mm];if(mm===T){sl=netp;v-=netp;}if(v<0)pay-=v;else rn+=v;}
+      cum+=-pay+rn+sl;t+='<tr><td>'+(yy+1)+'</td><td>'+(pay?"−"+money(pay):"")+'</td><td>'+(rn?money(rn):"")+'</td><td>'+(sl?money(sl):"")+'</td><td>'+money(cum)+'</td></tr>';}
+    t+='</tbody></table></div></details>';
+    out.innerHTML=h+t;
+    var mi=g("y-mini");if(mi)mi.innerHTML=S.mini.replace("{i}",ia===null?"—":pct(ia)).replace("{n}",pct(y1.N/total));
+    window._y={irr:ia,total:total,y1:y1,netp:netp,inv:inv,got:got,cf:cf};
+  }
+  document.querySelectorAll("#yc input,#yc select").forEach(function(e){e.addEventListener("input",calc);e.addEventListener("change",calc);});
+  var mi=g("y-mini");if(mi)mi.addEventListener("click",function(){g("y-out").scrollIntoView({behavior:"smooth"});});
+  if("IntersectionObserver" in window&&mi){new IntersectionObserver(function(e){mi.style.visibility=e[0].isIntersecting?"hidden":"visible";}).observe(g("y-out"));}
+  calc();
+})();
+</script>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,H="MES DONNÉES DU CALCULATEUR DU SITE — utilise-les et ne demande que ce qui n’y figure pas ; si les documents joints montrent d’autres chiffres, signale l’écart :\n{list}\nLe calculateur du site a obtenu un TRI de {irr} par an — compare ton calcul avec lui ; si l’écart dépasse 0,2 point, trouve la raison.",Y="oui",N="non",R=new RegExp("^ÉTAPE 1\\.","m");function vis(e){while(e&&e.id!=="yc"){if(e.hidden)return false;e=e.parentElement;}return true;}var touched=false;function build(){if(!touched){t.value=T;return T;}var col=document.querySelector("#yc > div"),li=[];[].forEach.call(col.children,function(e){if(!vis(e))return;if(e.classList.contains("yg")){li.push("["+e.textContent.trim()+"]");return;}var c=e.querySelector("input,select"),l=e.querySelector("label");if(!c||!l)return;var lt=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim(),v;if(c.tagName==="SELECT")v=c.options[c.selectedIndex].text;else if(c.type==="checkbox")v=c.checked?Y:N;else v=c.value;li.push("— "+lt+": "+v);});var y=window._y,irr=y&&y.irr!==null&&y.irr!==undefined?(y.irr*100).toFixed(1)+"%":"—";if(true)irr=irr.replace(".",",");var h=H.replace("{list}",li.join("\n")).replace("{irr}",irr);var x=T.replace(R,function(m){return h+"\n\n"+m;});t.value=x;return x;}["input","change"].forEach(function(ev){document.getElementById("yc").addEventListener(ev,function(e){if(e.isTrusted)touched=true;setTimeout(build,0);});});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-yield-fr-"+document.getElementById("y-mode").value+(touched?"-calc":""),title:"Copy AI prompt (yield, fr)",event:true});}catch(e){}function done(){b.textContent="✓ Copié";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var bm=document.getElementById("ai-copy-m"),t=document.getElementById("ai-text"),L=bm.textContent,M="MODE MENTOR. Je veux apprendre à calculer les opérations moi-même. Ne calcule pas tout à ma place tout de suite. Rassemble d’abord les données (étape 1). Ensuite, pour les étapes 2 à 5 une par une, demande-moi comment je calculerais — le coût complet de l’achat, les revenus et charges de la première année, l’impôt, le produit net de la vente — montre ton calcul et explique où nous divergeons et pourquoi. Passe à l’étape suivante seulement après ma réponse. À la fin, donne le résultat selon le format de réponse ci-dessous et trois conclusions : ce qui influe le plus sur le rendement de cette opération.";bm.addEventListener("click",function(){var x=M+"\n\n"+t.value;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"copy-prompt-yield-fr-"+document.getElementById("y-mode").value+(t.value.indexOf("MES DONNÉES")>=0?"-calc":"")+"-mentor",title:"Copy AI prompt mentor (yield, fr)",event:true});}catch(e){}function done(){bm.textContent="✓ Copié";setTimeout(function(){bm.textContent=L;},2000);}function fb(){var ta=document.createElement("textarea");ta.value=x;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
+<script>(function(){var t=document.getElementById("ai-text");if(!t)return;var last=0,sent=false;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ai-copy,#ai-copy-m");if(b)last=Date.now();},true);document.addEventListener("copy",function(e){if(sent||Date.now()-last<2000)return;var a=document.activeElement,g=e.target,w=document.getElementById("ai-prompt");if(!(g===t||a===t||(w&&g&&g.nodeType&&w.contains(g))))return;var v=document.getElementById("y-mode");if(window.goatcounter&&goatcounter.count){sent=true;goatcounter.count({path:"copy-prompt-yield-fr-"+(v?v.value:"")+"-manual",title:"Manual copy AI prompt (yield, fr)",event:true});}});})();</script>
+</body>
+</html>

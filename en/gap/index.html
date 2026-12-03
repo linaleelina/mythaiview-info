@@ -7,7 +7,7 @@
 <meta name="description" content="AI technology versus the ability to govern it: events from 2017–2026 on two curves, from ChatGPT to the superintelligence threshold.">
 <script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a planning office's war-room ledger — sober, exact, every mark sourced.
    IDEA: a surveyor's chart of two survey lines drifting apart, pinned with dated events.
@@ -75,10 +75,66 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>.mtg{margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brick)}</style>
+<style>
+header.top{--h-ink:#16233b;--h-muted:#5a6478;--h-paper:#f4f6f9;--h-accent:#b9770e;--h-accent-soft:#fbf1df;--h-line:#d9dee7;--h-display:"Unbounded","Arial Black",system-ui,sans-serif;--h-body:"Golos Text","PT Sans","Segoe UI",system-ui,sans-serif;font-family:var(--h-body);font-size:17px;line-height:1.6;color:var(--h-ink);color-scheme:light}
+header.top a{color:inherit}
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top div.hbar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top div.hbar{padding-top:16px;padding-bottom:16px}}
+header.top .logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+header.top nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+header.top .lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+header.top .lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--h-muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+header.top .lang a:hover{color:var(--h-ink)}
+header.top .lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){header.top .lang{order:2}header.top nav.main{order:3}}
+header.top .hbar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+header.top .logo{font-family:var(--h-display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--h-ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+header.top .logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+header.top nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+header.top nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--h-muted);font-weight:500;font-size:.93rem}
+header.top nav.main a:hover{color:var(--h-ink);background:var(--h-paper)}
+header.top nav.main a[aria-current="page"]{color:var(--h-ink);background:var(--h-accent-soft);box-shadow:inset 0 -2px 0 var(--h-accent)}
+header.top .subbar{border-top:1px solid var(--h-line);background:var(--h-paper)}
+header.top .subbar[hidden]{display:none}
+header.top nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+header.top nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--h-muted);font-size:.88rem}
+header.top nav.sub a:hover{color:var(--h-ink)}
+header.top nav.sub a[aria-current="page"]{color:var(--h-ink);font-weight:600}
+header.top #subbar nav.sub a,header.top #subbar-prop nav.sub a,header.top #subbar-banks nav.sub a,header.top #subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+header.top .bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+header.top .bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+header.top .bars i{display:block;height:10px;border-radius:3px;background:var(--h-accent);min-width:1px}
+header.top .bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--h-muted)}
+header.top .hbar{flex-wrap:wrap;gap:8px}
+</style>
 </head>
 <body>
+<header class="top">
+  <div class="hbar">
+    <a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+    <nav class="main" aria-label="Sections">
+      <a href="../">Home</a>
+      <a href="../taxes/" data-group="taxes">Taxes</a>
+      <a href="../property/" data-group="property">Property</a>
+      <a href="../banks/" data-group="banks">Money</a>
+      <a href="../tourism/">Tourism</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../../zh/gap/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="../../fr/gap/" hreflang="fr" lang="fr">FR</a></nav>
+  </div>
+  <div class="subbar" id="subbar-analytics">
+    <nav class="sub" aria-label="Analytics">
+      <a href="../analytics/">Overview</a>
+      <a href="../consumption/">Consumption</a>
+      <a href="../focus/">Reclaim<br>attention</a>
+      <a href="../future/">Future<br>economy</a>
+      <a href="../asi/">ASI<br>filter</a>
+      <a aria-current="page" href="../gap/">Mind<br>the gap</a>
+      <a href="../survival/">Survival<br>model</a>
+    </nav>
+  </div>
+</header>
 <header class="band" style="padding-bottom:0">
-  <p style="margin:0 0 18px;font-size:14px"><span style="float:right"><a href="../../zh/gap/" hreflang="zh-Hans" lang="zh-Hans">中文</a> | <b>EN</b> | </span><a href="../">← My Thai View</a> · <a href="../asi/">ASI filter</a> · <a href="../analytics/">Analytics</a></p>
   <p class="mtg">Mind the gap</p>
   <h1>Technology is growing faster than our ability to govern it</h1>
   <p class="lede">Each event moves one of two curves: <b class="c">C(t)</b> — the power of AI technology, or <b>W(t)</b> — people's ability to govern it: laws, treaties, safety institutions. Both curves are levels from 0 to 5: ChatGPT is level 1, superintelligence (ASI) is level 5, the threshold from the model <a href="../asi/">“The ASI filter”</a>. Passing the filter means W reaching 5 no later than C.</p>
