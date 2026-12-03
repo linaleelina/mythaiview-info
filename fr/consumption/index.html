@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Consommation : comment fonctionne l'économie de consommation et ce qui ne va pas — My Thai View</title><link href="https://mythaiview.info/fr/consumption/" rel="canonical"/><link href="https://mythaiview.info/en/consumption/" hreflang="en" rel="alternate"/><link href="https://mythaiview.info/zh/consumption/" hreflang="zh-Hans" rel="alternate"/><link href="https://mythaiview.info/fr/consumption/" hreflang="fr" rel="alternate"/><link href="https://mythaiview.info/en/consumption/" hreflang="x-default" rel="alternate"/>
+<meta content="Consommation : comment fonctionne l'économie de consommation et ce qui ne va pas" name="description"/>
+<meta content="My Thai View" property="og:site_name"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script async="" data-goatcounter="https://linalee.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+
+
+
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="logo" href="../"><span class="mark">T</span>My Thai View</a>
+<nav aria-label="Sections" class="main"><a href="../">Accueil</a> <a data-group="taxes" href="../taxes/">Impôts</a> <a data-group="property" href="../property/">Immobilier</a> <a data-group="banks" href="../banks/">Argent</a> <a href="../tourism/">Tourisme</a></nav>
+<nav aria-label="Language" class="lang"><a href="../../zh/consumption/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../../en/consumption/" hreflang="en" lang="en">EN</a><a aria-current="true" href="./" hreflang="fr" lang="fr">FR</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar">
+<nav aria-label="Taxes" class="sub"><a href="../taxes/">Aperçu</a> <a href="../residency/">Résidence fiscale</a> <a href="../pit/">Impôt sur<br/>le revenu</a> <a href="../../en/pitcalc/">Calculateur<br/>d'impôt</a> <a href="../remit/">Cas : transfert<br/>d'argent</a> <a href="../visas/">Visas<br/>et avantages</a> <a href="../business/">Entreprise</a> <a href="../tfrs/">Normes<br/>comptables</a> <a href="../calendar/">Calendrier</a> <a href="../glossary/">Glossaire</a> <a href="../docs/">Documents</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-prop">
+<nav aria-label="Property" class="sub"><a href="../property/">Aperçu</a> <a href="../invest/">Investir<br/>à Phuket</a> <a href="../decide/">Comment<br/>décider</a> <a href="../check/">Vérifier<br/>le promoteur</a> <a href="../rights/">Droits de propriété<br/>et formes</a> <a href="../buying/">Achat<br/>et frais</a> <a href="../renting/">Mise<br/>en location</a> <a href="../../en/exit/">Vente<br/>et sortie</a> <a href="../tokens/">Jetons<br/>immobiliers</a> <a href="../score/">Modèle<br/>de notation</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-banks">
+<nav aria-label="Money" class="sub"><a href="../banks/">Aperçu</a> <a href="../moneyflow/">Circuit<br/>de l'argent</a> <a href="../bot/">Banque de<br/>Thaïlande</a> <a href="../banksystem/">Système<br/>bancaire</a> <a href="../bangkokbank/">Bangkok<br/>Bank</a> <a href="../payments/">Système<br/>de paiement</a> <a href="../propertypay/">Paiements<br/>immobiliers</a> <a href="../emoney/">Monnaie<br/>électronique</a> <a href="../crypto/">Plateformes<br/>crypto</a> <a href="../amlo/">AMLO</a></nav>
+</div>
+<div class="subbar" id="subbar-analytics">
+<nav aria-label="Analytics" class="sub"><a href="../analytics/">Aperçu</a> <a aria-current="page" href="./">Consommation</a> <a href="../focus/">Reprendre<br/>son attention</a> <a href="../future/">Économie<br/>du futur</a> <a href="../asi/">Filtre<br/>ASI</a> <a href="../../en/gap/">Mind<br/>the gap</a> <a href="../../en/survival/">Modèle<br/>de survie</a></nav>
+</div>
+</header>
+<main>
+<section class="view active" data-title="Consumption: how the consumer economy works and what is wrong with it" id="v-consumption">
+<span class="stamp">Données au 20 novembre 2026</span>
+<div class="prose">
+<h1>Consommation</h1>
+<div class="view-box"><p><b>MON AVIS :</b> consommer moins, c'est mieux comprendre ce qui est une dépense et ce qui est un investissement. On gère votre attention, mais la décision d'acheter reste la vôtre.</p><p class="sig">— Lina Lee</p></div>
+<h2>Comment fonctionne l'économie de consommation</h2>
+<p>L'économie de consommation est un modèle dans lequel le principal moteur de la croissance est la dépense des ménages en biens et services. Elle fonctionne en boucle fermée :</p>
+<ol>
+<li>Une personne travaille et reçoit un salaire.</li>
+<li>Elle le dépense en achats.</li>
+<li>Les entreprises réalisent un chiffre d'affaires, embauchent et versent des salaires.</li>
+<li>Les nouveaux salaires se transforment à nouveau en achats.</li>
+</ol>
+<p>Pour faire tourner la boucle plus vite, on ajoute le <b>crédit</b> : on achète aujourd'hui avec l'argent que l'on gagnera demain. Et <b>la publicité, la mode et la courte durée de vie des objets</b> poussent à acheter plus souvent que nécessaire. L'État a intérêt à cette boucle : il perçoit des impôts sur chaque achat et chaque salaire.</p>
+<p>L'exemple le plus frappant est celui des États-Unis : les dépenses des ménages y représentent environ <b>68 % du PIB</b>. Quand les Américains dépensent moins, toute l'économie mondiale le ressent, y compris le tourisme et les exportations de la Thaïlande.</p>
+<h2>Ce qui ne va pas aujourd'hui</h2>
+</div>
+<div class="tiles">
+<div class="tile"><div class="v num">45,5%</div><div class="k">de toutes les dépenses de consommation aux États-Unis proviennent des 10 % aux revenus les plus élevés (T1 2026)</div></div>
+<div class="tile"><div class="v num">19 100 milliards $</div><div class="k">Dette des ménages américains — un record (T3 2026)</div></div>
+<div class="tile"><div class="v num">3,8%</div><div class="k">du revenu, c'est ce qu'épargnent les Américains — près d'un plus bas sur quatre ans (septembre 2026)</div></div>
+<div class="tile"><div class="v num">85%</div><div class="k">du PIB — la dette des ménages thaïlandais (T2 2026)</div></div>
+</div>
+<div class="prose">
+<ol>
+<li><b>La consommation repose sur un petit groupe de personnes.</b> Selon Moody's Analytics, les 10 % d'Américains les plus riches représentent 45,5 % de toutes les dépenses, et les 20 % les plus riches environ 60 %. Il y a trente ans, la part des 10 % les plus riches était d'environ 36 %. Les plus aisés dépensent en partie grâce aux gains boursiers : si la bourse baisse, les dépenses chuteront fortement, et les 80 à 90 % restants de la population n'auront pas de quoi prendre le relais.</li>
+<li><b>La boucle tourne à crédit.</b> La dette des ménages américains a atteint le record de 19 100 milliards de dollars, et la dette sur cartes de crédit le record de 1 290 milliards. Depuis fin 2019, la dette a augmenté d'environ 5 000 milliards. Des chercheurs de la Fed de New York le disent clairement : la hausse de la dette traduit des difficultés financières.</li>
+<li><b>Les gens dépensent plus qu'ils ne peuvent se le permettre.</b> Pour maintenir leur niveau de vie face à la hausse des prix, les Américains épargnent de moins en moins : en septembre 2026, 3,8 % du revenu — moins de quatre cents par dollar.</li>
+<li><b>La Thaïlande a le même problème.</b> La dette des ménages représente environ 85 à 87 % du PIB. Les gens empruntent de plus en plus pour les dépenses courantes. Le ratio dette/PIB baisse, mais pas parce que les gens se sont enrichis : les banques ont simplement cessé de prêter, et les gens se tournent vers les coopératives et les prêteurs sur gages. La Banque de Thaïlande estime que la forte dette empêche l'économie de retrouver une croissance normale.</li>
+<li><b>Le lien « travail → salaire → achats » s'affaiblit.</b> L'automatisation et l'IA permettent de produire plus avec moins de travailleurs. Si les salaires cessent d'augmenter avec la production, il n'y aura plus personne pour acheter ce qui est produit. Plus de détails sur la page <a href="../future/">« L'économie du futur »</a>.</li>
+</ol>
+<p>Conclusion : l'économie de consommation croît encore, mais elle repose sur la dette, une épargne qui s'amenuise et les dépenses d'un petit groupe aisé. Ce n'est pas un flux d'argent durable, mais un flux vers l'endettement.</p>
+<h2 id="attention">Les gens et l'économie de l'attention</h2>
+<p>La consommation ne commence pas au magasin, mais avec notre attention. La publicité, les réseaux sociaux et les algorithmes des places de marché étudient les centres d'intérêt et suggèrent quoi acheter. Remises, soldes et paiements échelonnés peuvent donner l'impression d'une bonne affaire et pousser à un achat qui n'aurait pas eu lieu sans l'offre.</p>
+<p>L'IA amplifie cette influence : elle parle à la personne comme un conseiller personnel, répond aux questions et aide à lever les doutes. Un tel dialogue peut être utile, mais il peut aussi orienter discrètement vers un achat.</p>
+<p>C'est pourquoi il est important de comprendre où va votre revenu : dépenses nécessaires, achats impulsifs ou investissement dans l'avenir. La décision d'acheter doit rester à la personne — consciente et éclairée.</p>
+<h2 id="experiment">Une expérience de pensée : qui fait faillite en premier</h2>
+</div>
+<div class="cards">
+<div class="card"><b>Vous avez perdu votre emploi pour 5 ans</b><span>Imaginez : vous êtes sans travail et ne trouvez pas de nouvel emploi pendant cinq ans. Que ferez-vous ? D'abord, vous dépenserez votre épargne, puis vous commencerez à vendre ce que vous avez : la voiture, l'électronique, les bijoux, peut-être l'appartement. C'est alors qu'il devient clair lesquels de vos achats étaient des investissements et lesquels des dépenses : certaines choses se vendent, pour d'autres personne ne vous donnera rien.</span></div>
+<div class="card"><b>Vous avez cessé de consommer dès maintenant</b><span>Maintenant l'inverse : vous arrêtez d'aller au cinéma, à la salle de sport et au restaurant, vous n'achetez pas une énième paire de chaussures, un nouveau téléphone ou un abonnement de plus. Ce n'est pas vous qui faites faillite en premier, mais les entreprises qui vivent de vos dépenses. Votre argent reste chez vous.</span></div>
+</div>
+<div class="prose">
+<p>L'économie de consommation est organisée pour que l'acheteur porte le risque : il dépense aujourd'hui et le paie plus tard — par la dette, le manque d'épargne, la vente de ses biens au mauvais moment. En cessant de dépenser pour ce dont vous n'avez pas besoin, vous renvoyez ce risque vers les entreprises.</p>
+<h2 id="owner">Comment cesser d'être une ressource et devenir propriétaire</h2>
+<p>L'économie moderne est organisée pour qu'une personne soit à la fois travailleur, consommateur, source de données et objet d'attention. Les entreprises gagnent de l'argent sur chacune de ces ressources.</p>
+<p>Mais une personne peut changer de rôle : ne pas seulement créer du profit pour les autres, mais aussi participer à sa répartition. Pour cela, il est important d'agir à cinq niveaux.</p>
+<h3>1. Gérez votre attention</h3>
+<p>Votre attention est une ressource économique. Plus vous passez de temps sur les plateformes, dans les magasins et sur les réseaux sociaux, plus les entreprises ont d'occasions de gagner de l'argent sur vous.</p>
+<ul>
+<li>Désactivez les notifications inutiles.</li>
+<li>Désabonnez-vous des envois publicitaires.</li>
+<li>Ne prenez pas de décision d'achat sous la pression de l'urgence et de la rareté artificielle.</li>
+<li>Appliquez une règle de pause avant tout achat non prévu.</li>
+<li>Ne laissez pas les algorithmes définir vos désirs.</li>
+</ul>
+<h3>2. Gérez votre argent</h3>
+<p>Chaque achat est une décision sur qui reçoit votre revenu et quelle activité économique vous soutenez.</p>
+<ul>
+<li>Évitez les crédits à la consommation pour les achats non essentiels.</li>
+<li>Ne payez pas trop cher le confort s'il n'a pas de réelle valeur pour vous.</li>
+<li>Comparez les prix et les conditions d'achat.</li>
+<li>Soutenez les petites entreprises et les commerces locaux quand c'est dans votre intérêt.</li>
+<li>Constituez une épargne et une réserve financière.</li>
+</ul>
+<h3>3. Passez de la consommation à la propriété</h3>
+<p>C'est le niveau suivant de l'indépendance économique.</p>
+<p>Tant que vous ne faites qu'acheter des biens et des services, vous participez à la création des profits des entreprises en tant que consommateur. Mais vous pouvez aussi devenir propriétaire d'une partie d'une entreprise.</p>
+<p>Les actions, obligations, parts de sociétés et fonds indiciels permettent de participer à l'économie non seulement par la consommation mais aussi par la détention de capital<sup><a href="#fn-securities" style="text-decoration:none;color:inherit">¹</a></sup>.</p>
+<p>Une personne peut ainsi rester acheteuse des produits d'une entreprise tout en tirant un avantage économique de la détention d'une partie de celle-ci.</p>
+<h3>4. Protégez vos droits et vos données</h3>
+<p>Vos données personnelles, votre activité numérique et vos droits de consommateur ont une valeur économique.</p>
+<ul>
+<li>Contrôlez vos consentements au traitement des données personnelles.</li>
+<li>Limitez la communication d'informations inutiles pour obtenir un service.</li>
+<li>Exercez votre droit de refuser l'usage publicitaire de vos données.</li>
+<li>Exigez le respect des garanties et des droits des consommateurs.</li>
+<li>Laissez des avis honnêtes et signalez les infractions.</li>
+</ul>
+<h3>5. Participez à l'élaboration des règles de l'économie</h3>
+<p>Une personne peut gérer son propre comportement, mais les règles du marché se forment collectivement.</p>
+<p>La concurrence, la régulation antitrust, la protection des données personnelles, la transparence publicitaire et les droits des consommateurs déterminent l'équité de la répartition des opportunités économiques.</p>
+<p>Participer à des initiatives citoyennes, soutenir des entreprises transparentes et faire des choix éclairés en tant que citoyen permettent d'influer sur ces règles.</p>
+<div class="rule-box"><p style="margin-top:0"><b>LE PRINCIPE ESSENTIEL :</b> ne vous limitez pas au rôle de consommateur. Devenez propriétaire d'actifs, gérez vos ressources, protégez vos droits et participez aux processus économiques.</p>
+<p style="margin-bottom:0">Votre objectif n'est pas simplement de donner moins aux grandes entreprises, mais de construire votre propre résilience économique et de participer à la répartition de la valeur créée.</p></div>
+<h2 id="antimarketing">L'anti-marketing : une entreprise sans manipulation<sup><a href="#fn-antimarketing" style="text-decoration:none;color:inherit">²</a></sup></h2>
+<p>Le marketing cherche à influencer la décision d'une personne. L'anti-marketing propose un autre modèle : non pas gérer les désirs du consommateur, mais gagner sa confiance.</p>
+<p>Dans le modèle marketing traditionnel, la tâche de l'entreprise est de stimuler la demande, d'attirer l'attention et de la transformer en ventes. On utilise pour cela la publicité, les offres personnalisées, l'urgence artificielle, les déclencheurs émotionnels et la création de nouveaux besoins.</p>
+<p>L'anti-marketing remet en question la nécessité même de ces outils lorsqu'ils limitent la liberté de choix d'une personne.</p>
+<h3>Deux modèles de relation avec le consommateur</h3>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>Marketing traditionnel</th><th>Anti-marketing</th></tr></thead>
+<tbody>
+<tr><td>Créer l'envie d'acheter</td><td>Aider à comprendre le besoin</td></tr>
+<tr><td>Attirer l'attention à tout prix</td><td>Respecter l'attention de la personne</td></tr>
+<tr><td>Mettre en avant les avantages</td><td>Montrer les avantages et les inconvénients</td></tr>
+<tr><td>Créer un sentiment d'urgence</td><td>Laisser le temps de décider</td></tr>
+<tr><td>Vendre au public le plus large possible</td><td>Proposer le produit à ceux à qui il convient vraiment</td></tr>
+<tr><td>Viser la vente</td><td>Viser la confiance à long terme</td></tr>
+</tbody>
+</table></div>
+<div class="prose">
+<h3>Comment cela fonctionne en pratique</h3>
+<p>Imaginez un promoteur qui vend des villas à Phuket.</p>
+<p><b>Le marketing classique dit :</b></p>
+<ul>
+<li>Une vie de luxe au bord de la mer !</li>
+<li>Des rendements élevés !</li>
+<li>Dernière chance d'acheter à un prix exceptionnel !</li>
+</ul>
+<p><b>L'anti-marketing dit :</b></p>
+<ul>
+<li>La plage est à 20 minutes en voiture.</li>
+<li>Certaines zones peuvent être inondées à la saison des pluies.</li>
+<li>Le rendement dépend de l'occupation, des frais de gestion et de la concurrence.</li>
+<li>Si vous cherchez un logement à distance de marche de la mer, ce projet ne vous conviendra probablement pas.</li>
+</ul>
+<p>Le second modèle peut générer moins de demandes, mais il aide à construire une demande plus éclairée et une confiance durable.</p>
+<h3>Les principes de l'anti-marketing</h3>
+<ol>
+<li>Ne pas créer de besoins artificiels.</li>
+<li>Ne pas utiliser la peur de rater l'occasion pour faire pression sur l'acheteur.</li>
+<li>Ne pas cacher les défauts du produit.</li>
+<li>Ne pas promettre des résultats impossibles à garantir.</li>
+<li>Ne pas vendre à quelqu'un ce qui ne lui convient pas.</li>
+<li>Respecter le droit d'une personne de renoncer à l'achat.</li>
+</ol>
+<p><b>Ce n'est pas seulement une question d'éthique.</b> En Thaïlande, la publicité est encadrée par le <a href="https://www.wipo.int/wipolex/en/legislation/details/6820" rel="noopener" target="_blank">Consumer Protection Act B.E. 2522 (1979)</a>. L'article 22 interdit les affirmations fausses ou exagérées, ainsi que celles qui induisent en erreur sur les qualités essentielles des biens ou des services. Son application relève de l'Office of the Consumer Protection Board (สคบ., OCPB). En 2025, il a averti les blogueurs et les vendeurs en ligne que des formules comme « ventes record » ou « vendu en un instant » peuvent être considérées comme de la publicité mensongère. En Thaïlande, les principes 2 et 4 ne sont donc pas qu'une question d'éthique, mais aussi une exigence légale.</p>
+<h3>À qui cela profite-t-il ?</h3>
+<p>À l'acheteur, parce qu'il décide en connaissant les avantages comme les inconvénients et regrette moins souvent ses achats. À l'entreprise, parce qu'à long terme ce modèle réduit les risques de réputation, fidélise et fonde la relation client sur la confiance.</p>
+<p>L'entreprise gagne de l'argent grâce à la valeur de son produit, et non grâce à son habileté à gérer le comportement des consommateurs.</p>
+<p>Comment un acheteur peut reconnaître une manipulation et s'en protéger est expliqué sur la page <a href="../decide/">« Comment prendre une décision »</a>.</p>
+<p class="rule-box"><b>LE PRINCIPE ESSENTIEL DE L'ANTI-MARKETING :</b> ne pas persuader quelqu'un d'acheter ce dont il n'a pas besoin, mais lui donner la possibilité de comprendre par lui-même la valeur de ce que vous proposez.</p>
+<p class="rule-box"><b>RÈGLE :</b> chaque fois, avant de dépenser 1 dollar, demandez-vous : est-ce un investissement ou une dépense inutile ?</p>
+<p id="fn-securities" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">¹ Le marché des titres est un risque à part. Le prix des actions et des parts de fonds peut baisser, parfois longtemps ; des sociétés peuvent faire faillite, et des émetteurs d'obligations ne pas rembourser leurs dettes. Les investissements peuvent être déficitaires, jusqu'à la perte de tout l'argent investi. N'investissez que l'argent dont vous n'aurez pas besoin dans les prochaines années, après avoir constitué une réserve financière, et répartissez-le entre différents actifs. Ceci n'est pas une recommandation d'investissement.</p>
+<p id="fn-antimarketing" style="font-size:.88rem;color:var(--muted)">² Dans le contexte de ce site, l'anti-marketing est un modèle de relation entre une entreprise et un acheteur sans manipulation : une information honnête sur les avantages et les inconvénients d'un produit, du temps pour décider et le respect du droit de ne pas acheter. Ce n'est pas le « démarketing » ou le « contre-marketing » des manuels de marketing (P. Kotler), qui vise à réduire la demande de biens rares ou nuisibles.</p>
+<p style="font-size:.88rem;color:var(--muted)">Sources : <a href="https://www.newyorkfed.org/newsevents/news/research/2026/20261110" rel="noopener" target="_blank">Fed de New York — dette des ménages, T3 2026</a> ; <a href="https://bea.gov/news/2026/personal-income-and-outlays-september-2026" rel="noopener" target="_blank">BEA — revenus et dépenses des ménages, septembre 2026</a> ; <a href="https://fred.stlouisfed.org/series/DPCERE1A156NBEA" rel="noopener" target="_blank">FRED — part de la consommation dans le PIB américain</a> ; estimations de Moody's Analytics (selon la presse) ; <a href="https://www.bot.or.th/" rel="noopener" target="_blank">Banque de Thaïlande</a> et <a href="https://www.scbeic.com/en/detail/product/HouseholdDebt-230726" rel="noopener" target="_blank">SCB EIC</a> — dette des ménages thaïlandais.</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot">
+<div><b>My Thai View</b> est un guide de référence gratuit en anglais, français et chinois. Rédigé par Lina Lee.<br/> Les contenus reposent sur des sources officielles publiques ; les traductions sont de l'autrice. Ils sont fournis à titre indicatif, ne constituent pas un conseil fiscal ou juridique et ne valent pas prestation de services. Source principale : le Département des recettes de Thaïlande, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+<div class="src"><b>Ressources officielles à consulter :</b> <a href="https://www.rd.go.th/english/">Département des recettes</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (publication officielle des lois)</a>, <a href="https://www.krisdika.go.th/">Conseil d'État (textes des lois)</a>, <a href="https://www.dol.go.th/">Département des terres</a>, <a href="https://www.bot.or.th/">Banque de Thaïlande</a>, <a href="https://www.dpa.or.th/">Agence de protection des dépôts</a>, <a href="https://www.sec.or.th/EN/">Commission des valeurs mobilières (SEC)</a>, <a href="https://www.amlo.go.th/">Office de lutte contre le blanchiment (AMLO)</a>, <a href="https://www.tfac.or.th/">Fédération des professions comptables (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">Fondation IFRS — profil de la Thaïlande</a>, <a href="https://www.sso.go.th/">Office de sécurité sociale</a>, <a href="https://www.labour.go.th/">Département de la protection et du bien-être des travailleurs</a>, <a href="https://www.excise.go.th/">Département des accises</a>, <a href="https://www.customs.go.th/">Département des douanes</a>, <a href="https://www.boi.go.th/">Board of Investment (BOI)</a>, <a href="https://www.dmf.go.th/">Département des combustibles minéraux</a>, <a href="https://www.reic.or.th/">REIC — centre d'information immobilière de la Government Housing Bank</a>.</div>
+</div>
+</footer>
+</body>
+</html>
